@@ -43,6 +43,11 @@ updated first (see "Go-live steps").
 2. **Publisher update: done** on Claude-LinkedIn branch `drafts/site-astro` (`044d7a4`, not pushed yet). 42 tests pass; a test article rendered into this site builds to `/blog/<slug>.html` with OG image, canonical and generator tags, and the link check is clean.
 3. **Go live** (see below).
 
+## REST API server (planned)
+
+See [API-PLAN.md](API-PLAN.md): Hetzner VPS at `api.shibajichakraborty.science`, one FastAPI container per
+package (XRAP and SCUBAS first), Caddy for HTTPS. Draft for review; nothing bought or built yet.
+
 ## Go-live steps (in order)
 
 1. Done (`drafts/site-astro`, needs push + PR + merge in Claude-LinkedIn). `site.py` writes `src/content/writing/<slug>.md` (frontmatter: `title, dek, date, tags,
