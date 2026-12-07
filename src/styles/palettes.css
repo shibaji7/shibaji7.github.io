@@ -1,0 +1,72 @@
+/* Colour themes ("palettes"). Independent of light/dark: each palette has both.
+   Set on <html data-palette="...">; the default (no attribute) is the Ionosphere palette in global.css.
+   Only surfaces, text, borders and the accent change; chart data colours stay the house figure palette. */
+
+/* Aurora: cool green */
+:root[data-palette='aurora'] {
+  --bg: #f3f8f6; --surface: #ffffff; --surface-2: #e6f1ed; --border: #d4e3dd; --border-strong: #b6ccc4; --text: #0c1f1a; --text-2: #3f5a52; --muted: #566b63; --accent: #0b7461; --accent-soft: #daf1ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette='aurora']:not([data-theme='light']) {
+  --bg: #07120f; --surface: #0c1c17; --surface-2: #122720; --border: #1d382f; --border-strong: #2b5044; --text: #e3f2ed; --text-2: #afcbc2; --muted: #82a198; --accent: #5fd3b5; --accent-soft: #103128;
+}
+}
+:root[data-palette='aurora'][data-theme='dark'] {
+  --bg: #07120f; --surface: #0c1c17; --surface-2: #122720; --border: #1d382f; --border-strong: #2b5044; --text: #e3f2ed; --text-2: #afcbc2; --muted: #82a198; --accent: #5fd3b5; --accent-soft: #103128;
+}
+
+/* Solar: warm amber */
+:root[data-palette='solar'] {
+  --bg: #faf6f0; --surface: #ffffff; --surface-2: #f3ebdf; --border: #e8dccb; --border-strong: #d4c2a6; --text: #221808; --text-2: #5a4a33; --muted: #6c5c45; --accent: #a64b05; --accent-soft: #fbe8d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette='solar']:not([data-theme='light']) {
+  --bg: #130f09; --surface: #1c160e; --surface-2: #282014; --border: #3a2d1c; --border-strong: #564329; --text: #f4ebdd; --text-2: #d0c0a6; --muted: #a3927a; --accent: #f6a75a; --accent-soft: #3a2512;
+}
+}
+:root[data-palette='solar'][data-theme='dark'] {
+  --bg: #130f09; --surface: #1c160e; --surface-2: #282014; --border: #3a2d1c; --border-strong: #564329; --text: #f4ebdd; --text-2: #d0c0a6; --muted: #a3927a; --accent: #f6a75a; --accent-soft: #3a2512;
+}
+
+/* Plasma: violet */
+:root[data-palette='plasma'] {
+  --bg: #f7f6fc; --surface: #ffffff; --surface-2: #eeebf9; --border: #e0dbf1; --border-strong: #c7bfe4; --text: #17122e; --text-2: #4b4468; --muted: #625b80; --accent: #5636c0; --accent-soft: #ece6fd;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette='plasma']:not([data-theme='light']) {
+  --bg: #0c0a17; --surface: #141128; --surface-2: #1d1937; --border: #2a254f; --border-strong: #3f3970; --text: #ebe8fb; --text-2: #bdb6de; --muted: #918ab3; --accent: #b3a2ff; --accent-soft: #231c48;
+}
+}
+:root[data-palette='plasma'][data-theme='dark'] {
+  --bg: #0c0a17; --surface: #141128; --surface-2: #1d1937; --border: #2a254f; --border-strong: #3f3970; --text: #ebe8fb; --text-2: #bdb6de; --muted: #918ab3; --accent: #b3a2ff; --accent-soft: #231c48;
+}
+
+/* Paper: ink and oxblood */
+:root[data-palette='paper'] {
+  --bg: #f6f4ee; --surface: #fffdf8; --surface-2: #eeebe2; --border: #e0dcd0; --border-strong: #c9c3b3; --text: #1c1b18; --text-2: #4a4740; --muted: #65615a; --accent: #97300f; --accent-soft: #f6e4dc;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette='paper']:not([data-theme='light']) {
+  --bg: #121212; --surface: #1a1a1a; --surface-2: #232323; --border: #323232; --border-strong: #4a4a4a; --text: #ececea; --text-2: #c4c3bf; --muted: #999893; --accent: #f0a48a; --accent-soft: #38211a;
+}
+}
+:root[data-palette='paper'][data-theme='dark'] {
+  --bg: #121212; --surface: #1a1a1a; --surface-2: #232323; --border: #323232; --border-strong: #4a4a4a; --text: #ececea; --text-2: #c4c3bf; --muted: #999893; --accent: #f0a48a; --accent-soft: #38211a;
+}
+
+/* Picker in the nav */
+.palette-menu { position: fixed; inset: auto; margin: 0; min-width: 190px; padding: 6px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); box-shadow: 0 10px 30px rgb(0 0 0 / .18); }
+.palette-head { margin: 4px 8px 6px; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.palette-opt { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px; border: 0; border-radius: 8px; background: none; color: var(--text); font: inherit; font-size: .9rem; text-align: left; cursor: pointer; }
+.palette-opt:hover { background: var(--surface-2); }
+.palette-opt[aria-checked='true'] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.palette-sw { width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--border-strong); flex: none; }
+
+/* Narrow phones: four nav buttons plus the name need tighter spacing */
+@media (max-width: 420px) {
+  .nav { gap: 10px; }
+  .nav-tools { gap: 4px; }
+  .nav-tools .icon-btn { min-width: 34px; height: 34px; padding: 0 7px; }
+  .brand { font-size: .95rem; gap: 8px; min-width: 0; }
+}
+@media (max-width: 380px) { .brand { font-size: .86rem; } .brand img { width: 26px; height: 26px; } .nav-tools .icon-btn { min-width: 32px; padding: 0 6px; } }

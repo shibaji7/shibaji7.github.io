@@ -1,5 +1,15 @@
 ---
 import '../styles/global.css';
+import '../styles/palettes.css';
+
+// Colour themes (see src/styles/palettes.css). sw = swatch colours [background, accent].
+const PALETTES: [string, string, [string, string]][] = [
+  ['', 'Ionosphere', ['#0f1a2a', '#7ea8ff']],
+  ['aurora', 'Aurora', ['#0c1c17', '#5fd3b5']],
+  ['solar', 'Solar', ['#1c160e', '#f6a75a']],
+  ['plasma', 'Plasma', ['#141128', '#b3a2ff']],
+  ['paper', 'Paper', ['#f6f4ee', '#97300f']],
+];
 import Icon from '../components/Icon.astro';
 
 interface Props {
@@ -66,7 +76,7 @@ const current = (href: string) => {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
   <script is:inline>
-    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; const p = localStorage.getItem('palette'); if (p) document.documentElement.dataset.palette = p; } catch (e) {}
   </script>
 </head>
 <body>
@@ -80,6 +90,15 @@ const current = (href: string) => {
         </div>
         <div class="nav-tools">
           <button class="icon-btn" id="search-open" type="button" aria-label="Search"><Icon name="search" size={17} /><span class="search-label kbd">⌘K</span></button>
+          <button class="icon-btn" id="palette-open" type="button" aria-label="Colour theme" popovertarget="palette-menu"><Icon name="palette" size={17} /></button>
+          <div id="palette-menu" class="palette-menu" popover role="menu" aria-label="Colour theme">
+            <p class="palette-head">Colour theme</p>
+            {PALETTES.map(([id, label, [a, b]]) => (
+              <button type="button" role="menuitemradio" class="palette-opt" data-palette-id={id}>
+                <span class="palette-sw" style={`background: linear-gradient(135deg, ${a} 50%, ${b} 50%)`}></span>{label}
+              </button>
+            ))}
+          </div>
           <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode"><Icon name="moon" size={17} /></button>
           <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><Icon name="menu" size={18} /></button>
         </div>
@@ -120,6 +139,27 @@ const current = (href: string) => {
       try { localStorage.setItem('theme', next); } catch (e) {}
       window.dispatchEvent(new Event('themechange'));
     });
+
+    // colour theme picker
+    const menu = document.getElementById('palette-menu');
+    const opener = document.getElementById('palette-open');
+    const mark = () => menu?.querySelectorAll<HTMLElement>('.palette-opt').forEach((b) =>
+      b.setAttribute('aria-checked', String((b.dataset.paletteId || '') === (root.dataset.palette || ''))));
+    mark();
+    menu?.addEventListener('toggle', () => {
+      // place the menu under its button (popovers open in the top layer, not in the nav)
+      const r = opener!.getBoundingClientRect();
+      menu.style.top = `${r.bottom + 6}px`;
+      menu.style.left = `${Math.max(8, Math.min(r.right - menu.offsetWidth, innerWidth - menu.offsetWidth - 8))}px`;
+    });
+    menu?.querySelectorAll<HTMLElement>('.palette-opt').forEach((b) => b.addEventListener('click', () => {
+      const id = b.dataset.paletteId || '';
+      if (id) root.dataset.palette = id; else delete root.dataset.palette;
+      try { id ? localStorage.setItem('palette', id) : localStorage.removeItem('palette'); } catch (e) {}
+      mark();
+      (menu as any).hidePopover?.();
+      window.dispatchEvent(new Event('themechange'));
+    }));
 
     const menuBtn = document.getElementById('menu-toggle');
     const mobile = document.getElementById('mobile-nav');
