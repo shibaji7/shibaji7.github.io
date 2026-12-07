@@ -17,5 +17,25 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: Internal links and anchors
+      - name: Internal links and anchors (server build)
+        run: node tools/linkcheck.mjs dist/client
+      - run: rm -rf dist && npm run build:static
+      - name: Internal links and anchors (static mirror)
         run: node tools/linkcheck.mjs dist
+
+  docker:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build server image
+        run: docker build --build-arg GIT_SHA=${{ github.sha }} -t website:ci .
+      - name: Run it and check pages
+        run: |
+          docker run -d --name web -p 4321:4321 website:ci
+          for i in $(seq 1 30); do curl -sf localhost:4321/api/health.json && break; sleep 1; done
+          curl -sf localhost:4321/api/health.json | grep '"mode":"server"'
+          for p in / /publications.html /blog/solar-burps.html /explore/live.html /explore/cable-voltage.html; do
+            curl -sf -o /dev/null -w "%{http_code} $p\n" localhost:4321$p
+          done
+          docker logs web

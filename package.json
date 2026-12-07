@@ -4,11 +4,14 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && pagefind --site dist",
+    "build": "astro build && pagefind --site $(test -d dist/client && echo dist/client || echo dist)",
+    "build:static": "STATIC_MIRROR=1 npm run build",
+    "start": "node dist/server/entry.mjs",
     "preview": "astro preview",
-    "check:links": "node tools/linkcheck.mjs dist"
+    "check:links": "node tools/linkcheck.mjs"
   },
   "dependencies": {
+    "@astrojs/node": "^11.1.15",
     "@astrojs/preact": "^6.1.6",
     "@astrojs/sitemap": "^3.7.7",
     "@observablehq/plot": "^0.6.19",

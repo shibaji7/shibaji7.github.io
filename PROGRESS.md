@@ -14,7 +14,7 @@ Last updated: 2026-12-06.
 | Backup | the old site as it was before the domain change: branch `legacy-site` (`7da608a`, pushed) |
 | New domain | `shibajichakraborty.science` (Cloudflare Registrar), set as `cname` in `deploy.yml` |
 | Preview | `make preview`, then http://localhost:4321 (`make stop` to stop) |
-| Checks | `make check` (build plus internal link and anchor check); `make check-external` |
+| Checks | `make check` (server build plus internal link and anchor check); `make build-static` (GitHub Pages mirror); `make check-external` |
 
 **Publisher:** Claude-LinkedIn PR https://github.com/shibaji7/scicomm-studio/pull/3 must be merged before the next article is published.
 
@@ -46,7 +46,7 @@ updated first (see "Go-live steps").
 ## Dynamic website + REST API server (planned)
 
 See [PLATFORM-PLAN.md](PLATFORM-PLAN.md): one Hetzner VPS (Ashburn) for the dynamic website (admin, live pages, contact form, analytics) and the APIs; one FastAPI container per
-package (XRAP and SCUBAS first), Caddy for HTTPS. Draft for review; nothing bought or built yet.
+package (XRAP and SCUBAS first), Caddy for HTTPS. Agreed 2026-12-06. **Step 1 done** (website builds as a Node server in hybrid mode plus the static mirror; `Dockerfile`; CI builds the image). Next: step 2 (content collections + Keystatic admin).
 
 ## Go-live steps (in order)
 

@@ -32,7 +32,8 @@ help:
 	echo "  make install             install Node dependencies (npm ci)"
 	echo "  make serve [PORT=4321]   live dev server (astro dev), background"
 	echo "  make preview [PORT=4321] build the real site and serve dist/, background"
-	echo "  make build               build dist/ (Astro + Pagefind search index)"
+	echo "  make build               build the server version (dist/client + dist/server)"
+	echo "  make build-static        build the static GitHub Pages mirror (dist/)"
 	echo "  make check               build, then check internal links and anchors"
 	echo "  make check-external      also check external links (slow)"
 	echo "  make stop  [PORT=4321]   stop the background server"
@@ -50,10 +51,13 @@ build: node_modules
 	@npm run build
 
 check: build
-	@node tools/linkcheck.mjs dist
+	@node tools/linkcheck.mjs
+
+build-static: node_modules
+	@npm run build:static
 
 check-external: build
-	@node tools/linkcheck.mjs dist --external
+	@node tools/linkcheck.mjs --external
 
 # ── serve / preview / stop ────────────────────────────────────
 define start_bg

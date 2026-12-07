@@ -21,10 +21,11 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Build (Astro + Pagefind)
+      - name: Build static site (Astro + Pagefind)
+        # GitHub Pages serves the static build. Once the server is live this becomes the backup mirror.
         run: |
           npm ci
-          npm run build
+          npm run build:static
 
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4

@@ -3,7 +3,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const root = path.resolve(process.argv[2] || 'dist');
+// Default root: dist/client for the server build, dist for the static mirror build.
+const arg = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : '';
+const root = path.resolve(arg || (fs.existsSync('dist/client') ? 'dist/client' : 'dist'));
 const external = process.argv.includes('--external');
 const files = [];
 (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); fs.statSync(p).isDirectory() ? (f !== 'pagefind' && walk(p)) : p.endsWith('.html') && files.push(p); } })(root);
