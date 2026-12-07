@@ -74,6 +74,8 @@ and keep its export script in `tools/explorers/`. Ideas, not yet checked in deta
 | GIC case studies: pick a historic storm, see geoelectric field and transformer GIC | GeoPulse (public) | `~/Research/CodeBase/GeoPulse/examples/case_studies/` (Hydro-Québec 1989, Halloween 2003, Gannon 2024, …) | Cite the source study of each case |
 | Coronal-hole boundaries: choose a date, see CHIPS boundaries on the EUV disk | pyCHIPS (public) | `~/Research/CodeBase/pyCHIPS` | SDO/AIA images are public domain |
 | TIDs in SuperDARN: wave fronts over time | LWS_AGW_TID (public) | `~/Research/Individual_Studies/LWS_AGW_TID_Analysis` | Use only published intervals |
+| Cable power-feed stress: storm-driven voltage against the power-feed equipment's margin | BOLTS | `~/Research/CodeBase/BOLTS` | **Blocked:** `clearance = "unpublished"`. Needs Shibaji's approval or publication first; could build on the SCUBAS explorer |
+| ADS-B link outages: ionospheric irregularities against aircraft position-message (squitter) loss | SQUITTER (alpha) | `~/Research/CodeBase/SQUITTER` | **Blocked:** `clearance = "unpublished"`. Needs Shibaji's approval or publication first |
 
 ## How to add things later
 
