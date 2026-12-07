@@ -18,8 +18,8 @@ export const EXPLORERS: Explorer[] = [
     image: '/assets/img/explore/goes_xrs_2017-09-06.png',
   },
   {
-    id: 'd-region', title: 'D-region profiles', icon: 'wave', tone: 'violet', status: 'planned',
-    summary: 'Electron density, collision frequency and absorption versus altitude, before and at flare peak, for different chemistry schemes.',
+    id: 'd-region', title: 'D-region profiles', icon: 'wave', tone: 'violet', status: 'live',
+    summary: 'Electron density, collision frequency and absorption versus altitude through the 11 March 2015 X2.2 flare, for four dispersion formulations.',
     href: '/explore/d-region.html', source: 'Code: raidpy',
   },
   {

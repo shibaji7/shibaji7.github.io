@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import DRegionExplorer from '../../components/DRegionExplorer.tsx';
+import '../../styles/explorer.css';
+---
+<Base title="D-region profiles during a solar flare" description="Electron density, collision frequency and HF absorption versus altitude over Ottawa during the X2.2 flare of 11 March 2015, computed with raidpy for four dispersion formulations.">
+  <div class="wrap">
+    <header class="page-head narrow" style="max-width:820px">
+      <div class="crumbs"><a href="/explore.html">Explore</a> /</div>
+      <h1>D-region profiles during a flare</h1>
+      <p class="lede">What happens inside the absorbing layer. On 11 March 2015 an X2.2 flare raised the modeled electron density over Ottawa by up to about 50 times between 65 and 85 km, within about 20 minutes. This explorer shows the altitude profiles behind the 30 MHz absorption measured by the Ottawa riometer, from the physics-based model in Chakraborty et al. (2021).</p>
+    </header>
+    <DRegionExplorer client:visible />
+    <div class="narrow prose" style="margin-top:28px;max-width:820px">
+      <h2>How to read it</h2>
+      <p>HF absorption needs two things at the same height: free electrons, and collisions between those electrons and neutral molecules that take energy out of the wave. In this run the flare's X-rays add electrons between about 65 and 85 km and leave the density above 90 km almost unchanged. That is low enough that collisions are frequent, so absorption per kilometre peaks near 78 km, mostly between 69 and 84 km. The column total is the area under that curve.</p>
+      <p>The four formulations differ in how they treat the collision frequency (Schunk–Nagy, Chapman–Cowling and Maxwell–Boltzmann averages within Appleton–Hartree theory, or the Sen–Wyller generalization with a monoenergetic collision frequency). Same electrons, different physics of the wave–plasma interaction, so different absorption. Comparing them against riometer data was the point of the 2021 paper.</p>
+      <p>These are model profiles, not measurements. See <a href="/explore/flare-absorption.html">the flare absorption explorer</a> for a global view of a larger flare with simpler empirical models.</p>
+    </div>
+  </div>
+</Base>
