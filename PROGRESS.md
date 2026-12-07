@@ -9,14 +9,16 @@ Last updated: 2026-12-06.
 
 | | |
 |---|---|
-| Branch | `overhaul-astro` (local only; **not pushed**, not merged) |
-| Live site | still the old hand-written site on `master`, now served at **shibajichakraborty.science** (since 2026-12-06, commit `f9e58a1`); shibaji7.github.io redirects there |
+| Branch | `overhaul-astro`, fast-forwarded into `main` and pushed to `master` on 2026-12-06 (`ee72fa3`) |
+| Live site | **the new Astro site is live** (since 2026-12-06). The domain has served the site since **shibajichakraborty.science** (since 2026-12-06, commit `f9e58a1`); shibaji7.github.io redirects there |
 | Backup | the old site as it was before the domain change: branch `legacy-site` (`7da608a`, pushed) |
 | New domain | `shibajichakraborty.science` (Cloudflare Registrar), set as `cname` in `deploy.yml` |
 | Preview | `make preview`, then http://localhost:4321 (`make stop` to stop) |
 | Checks | `make check` (build plus internal link and anchor check); `make check-external` |
 
-**Do not merge to `master` yet.** On the new site `blog.html` is built by Astro, so the
+**Publisher:** Claude-LinkedIn PR https://github.com/shibaji7/scicomm-studio/pull/3 must be merged before the next article is published.
+
+(Historical note:) On the new site `blog.html` is built by Astro, so the
 SciComm Studio publisher (`~/Claude-LinkedIn/py/scistudio/site.py`) would break. It has to be
 updated first (see "Go-live steps").
 
