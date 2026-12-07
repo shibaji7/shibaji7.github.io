@@ -1,0 +1,37 @@
+---
+// Placeholder pages for explorers not yet ported. Each shows the real static output that exists today.
+import Base from '../../layouts/Base.astro';
+import { EXPLORERS, type Explorer } from '../../data/explorers';
+
+const STATIC: Record<string, { src: string; caption: string }[]> = {
+  'flare-absorption': [
+    { src: '/assets/img/explore/goes_xrs_2017-09-06.png', caption: 'GOES XRS soft X-ray flux, 6 September 2017.' },
+    { src: '/assets/img/explore/absorption_2017-09-06_10MHz_models.png', caption: '10 MHz one-way D-region absorption at 20°N 30°E, XRAP and DRAP2 models.' },
+  ],
+  'd-region': [],
+  'cable-voltage': [
+    { src: '/assets/img/GMD.png', caption: 'Induced voltage along a transoceanic cable during a geomagnetic storm, computed with SCUBAS.' },
+  ],
+};
+
+export function getStaticPaths() {
+  return EXPLORERS.filter((e) => e.status === 'planned').map((e) => ({ params: { id: e.id }, props: { e } }));
+}
+const { e } = Astro.props as { e: Explorer };
+const figs = STATIC[e.id] ?? [];
+---
+<Base title={e.title} description={e.summary} image={figs[0]?.src}>
+  <div class="wrap narrow">
+    <header class="page-head">
+      <div class="crumbs"><a href="/explore.html">Explore</a> /</div>
+      <h1>{e.title}</h1>
+      <p class="lede">{e.summary}</p>
+      <p class="li-meta"><span class="chip plain">Interactive version in progress</span><span>{e.source}</span></p>
+    </header>
+    {figs.length > 0 && (
+      <div class="figures" style="grid-template-columns:1fr">
+        {figs.map((f) => <figure><img src={f.src} alt={f.caption} /><figcaption>{f.caption}</figcaption></figure>)}
+      </div>
+    )}
+  </div>
+</Base>

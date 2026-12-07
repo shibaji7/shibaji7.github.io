@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import '../styles/legacy.css';
+import raw from '../legacy/cv.html?raw';
+import { stats } from '../lib/site';
+const body = raw.replace('{{JOURNAL_COUNT}}', String(stats().papers));
+---
+<Base title="Curriculum Vitae" description="Curriculum vitae of Shibaji Chakraborty: appointments, education, funding, publications and service.">
+  <div class="wrap narrow">
+    <header class="page-head">
+      <p class="eyebrow">Curriculum vitae</p>
+      <h1>CV</h1>
+      <div class="hero-actions print-bar" style="margin-top:14px">
+        <a class="btn btn-primary" href="/assets/pdf/Chakraborty.pdf"><Icon name="download" size={17} />PDF</a>
+        <a class="btn" href="/assets/pdf/Chakraborty.docx" download><Icon name="download" size={17} />DOCX</a>
+        <a class="btn" href="/cv-1page.html">1-page</a>
+        <a class="btn" href="/cv-2page.html">2-page</a>
+      </div>
+    </header>
+    <div class="legacy" set:html={body} />
+  </div>
+</Base>

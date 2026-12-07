@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { EXPLORERS } from '../data/explorers';
+---
+<Base title="Explore" description="Interactive explorers built from real data and my own research code: publications, flare-driven HF absorption, D-region profiles and submarine-cable voltages.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Explore</p>
+      <h1>Interactive explorers</h1>
+      <p class="lede">Each explorer is built from real observations run through the same open-source code used in the papers. Every one lists the data source, code and command used.</p>
+    </header>
+    <div class="grid grid-2">
+      {EXPLORERS.map((e) => (
+        <a class={`card tone-${e.tone}`} href={e.href}>
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:center">
+            <span class="theme-icon"><Icon name={e.icon} /></span>
+            <span class={e.status === 'live' ? 'chip' : 'chip plain'}>{e.status === 'live' ? 'Interactive' : 'Coming next'}</span>
+          </div>
+          <h3>{e.title}</h3>
+          <p>{e.summary}</p>
+          <div class="tools">{e.source}</div>
+          {e.image && <img src={e.image} alt="" loading="lazy" style="margin-top:14px;border-radius:10px;background:#fff" />}
+        </a>
+      ))}
+    </div>
+  </div>
+</Base>

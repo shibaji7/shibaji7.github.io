@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PaperItem from '../components/PaperItem.astro';
+import PostItem from '../components/PostItem.astro';
+import { THEMES } from '../data/themes';
+import { SOFTWARE } from '../data/software';
+import { loadPapers, journalArticles } from '../lib/bib';
+import { getPosts, stats } from '../lib/site';
+
+const s = stats();
+const latest = journalArticles(loadPapers()).slice(0, 4);
+const posts = (await getPosts()).slice(0, 3);
+const featured = SOFTWARE.filter((x) => ['scubas', 'xrap', 'pynasonde'].includes(x.id));
+---
+<Base title="Shibaji Chakraborty" description="Shibaji Chakraborty, Research Scientist at SAIL, Embry-Riddle Aeronautical University. Space weather, ionospheric physics, HF radio and geomagnetic induction.">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Space weather · ionosphere · HF radio</p>
+        <h1>How solar flares, eclipses and geomagnetic storms change the ionosphere, and what that does to radio and the cables we depend on.</h1>
+        <p class="who">Research Scientist, Space and Atmospheric Instrumentation Lab (SAIL) · Embry-Riddle Aeronautical University, Daytona Beach, FL</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/explore.html">Explore the data <Icon name="arrow" size={18} /></a>
+          <a class="btn" href="/publications.html">Publications</a>
+          <a class="btn" href="/assets/pdf/Chakraborty.pdf"><Icon name="download" size={18} />CV</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>{s.papers}</b><span>journal articles</span></div>
+          <div class="stat"><b>{s.firstAuthor}</b><span>first-author</span></div>
+          <div class="stat"><b>{s.tools}</b><span>open-source tools</span></div>
+          <div class="stat"><b>{THEMES.length}</b><span>research themes</span></div>
+        </div>
+      </div>
+      <a class="card hero-fig" href="/explore/flare-absorption.html">
+        <img src="/assets/img/explore/absorption_2017-09-06_10MHz_models.png" alt="10 MHz one-way D-region absorption at 20°N 30°E during the 6 September 2017 X9.3 flare, XRAP and DRAP2 models" width="1080" height="480" />
+        <p class="small" style="margin-top:10px">10 MHz absorption during the X9.3 flare of 6 September 2017, from the XRAP and DRAP2 models (XRAP code, GOES X-ray input).</p>
+        <p class="small" style="margin-top:6px;color:var(--accent)">Open the flare explorer →</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Research themes</h2><a href="/research.html">All research →</a></div>
+      <div class="grid grid-3">
+        {THEMES.map((t) => (
+          <a class={`card tone-${t.tone}`} href={`/research/${t.id}.html`}>
+            <span class="theme-icon"><Icon name={t.icon} /></span>
+            <h3>{t.short}</h3>
+            <p>{t.summary}</p>
+            <div class="tools">{t.tools}</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid grid-2" style="gap:clamp(24px,4vw,48px)">
+      <div>
+        <div class="section-head"><h2>Latest papers</h2><a href="/publications.html">All {s.papers} →</a></div>
+        <div class="list">{latest.map((p) => <PaperItem paper={p} />)}</div>
+      </div>
+      <div>
+        <div class="section-head"><h2>Latest writing</h2><a href="/blog.html">All writing →</a></div>
+        <div class="list">{posts.map((p) => <PostItem post={p} compact />)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Software</h2><a href="/projects.html">All software →</a></div>
+      <div class="grid grid-3">
+        {featured.map((x) => (
+          <a class="card" href={`/software/${x.id}.html`}>
+            <span class="chip plain">{x.role}</span>
+            <h3>{x.name}</h3>
+            <p>{x.tagline}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>About</h2>
+      <div class="prose">
+        <p>I study how solar flares, geomagnetic storms and solar eclipses reshape Earth's upper atmosphere, and I turn those observations into estimates of risk for the technology that depends on it: HF radio, satellite navigation, and the submarine fiber-optic cables that carry most transcontinental internet traffic.</p>
+        <p>At SAIL, Embry-Riddle Aeronautical University, I use SuperDARN HF radars, satellite observations, physics-based models (WACCM-X, TIE-GCM) and machine learning to characterize ionospheric disturbances. I also build the tools that make the science usable: <a href="/software/scubas.html">SCUBAS</a> estimates geomagnetically induced voltages in submarine cables, and <a href="/software/pynasonde.html">pynasonde</a> processes ionosonde data for the space weather community.</p>
+        <p>I hold a Ph.D. in Electrical Engineering from <a href="https://vtechworks.lib.vt.edu/items/52e921bd-78e4-4bad-aaec-cd7aecacb862">Virginia Tech</a> (2021) and spent five years in software R&amp;D before academia.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero-fig img { border-radius: 10px; background: #fff; }
+  .hero-fig:hover { transform: none; }
+</style>

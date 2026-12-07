@@ -1,0 +1,18 @@
+---
+import { fmtDate, readMinutes, type Post } from '../lib/site';
+interface Props { post: Post; compact?: boolean }
+const { post, compact = false } = Astro.props;
+const d = post.data;
+---
+<a class="list-item post-row" href={`/blog/${post.id}.html`} data-tags={d.tags.join('|').toLowerCase()} data-series={d.series ?? ''}>
+  {d.image ? <img src={d.image} alt="" loading="lazy" width="96" height="64" /> : <span />}
+  <div>
+    <div class="li-title">{d.title}</div>
+    {!compact && d.dek && <p class="small muted" style="margin:4px 0 0">{d.dek}</p>}
+    <div class="li-meta">
+      <span>{fmtDate(d.date, 'month')}</span>
+      <span>· {readMinutes(post.body)} min read</span>
+      {d.series && <span class="chip">Series: {d.series}</span>}
+    </div>
+  </div>
+</a>

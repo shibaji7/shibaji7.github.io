@@ -1,0 +1,16 @@
+---
+import { shortAuthors, isMe, type Paper } from '../lib/bib';
+interface Props { paper: Paper; showVenue?: boolean }
+const { paper: p, showVenue = true } = Astro.props;
+const authors = shortAuthors(p, 6);
+---
+<a class="list-item" href={`/papers/${p.slug}.html`}>
+  <div class="li-title">{p.title}</div>
+  <div class="li-meta">
+    <span class="authors">{authors.map((a, i) => <>{i > 0 && ', '}<span class={isMe(a) ? 'me' : undefined}>{a}</span></>)}</span>
+  </div>
+  <div class="li-meta">
+    {showVenue && <span class="chip plain">{p.venue || p.type} · {p.year}</span>}
+    {p.firstAuthor && <span class="chip">First author</span>}
+  </div>
+</a>

@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { THEMES, papersFor } from '../data/themes';
+import { loadPapers } from '../lib/bib';
+const papers = loadPapers();
+---
+<Base title="Research" description="Research themes: solar flares and HF radio, eclipses, gravity waves and TIDs, geomagnetic induction in submarine cables, coronal holes, and data science for space weather.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Research</p>
+      <h1>Transient space weather and the ionosphere</h1>
+      <p class="lede">My research characterizes and predicts how transient solar activity affects near-Earth space, with emphasis on how those effects reach HF radio, satellite navigation, power grids and submarine cables. I combine observations (mainly the SuperDARN HF radar network), physics-based models and machine learning.</p>
+    </header>
+    <div class="grid grid-2" style="margin-bottom:24px">
+      {THEMES.map((t) => {
+        const n = papersFor(t, papers).length;
+        return (
+          <a class={`card tone-${t.tone}`} href={`/research/${t.id}.html`} id={t.id}>
+            <div style="display:flex;gap:14px;align-items:flex-start">
+              <span class="theme-icon"><Icon name={t.icon} /></span>
+              <div>
+                <h3 style="margin-top:4px">{t.title}</h3>
+                <p>{t.summary}</p>
+                <div class="tools">{t.tools} · {n} paper{n === 1 ? '' : 's'}</div>
+              </div>
+            </div>
+            {t.figures[0] && <img src={t.figures[0].src} alt="" loading="lazy" style="margin-top:14px;border-radius:10px;background:#fff;max-height:220px;width:100%;object-fit:contain" />}
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</Base>

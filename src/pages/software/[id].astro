@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import PaperItem from '../../components/PaperItem.astro';
+import { SOFTWARE, type Software } from '../../data/software';
+import { THEMES } from '../../data/themes';
+import { paperByDoi } from '../../lib/site';
+
+export function getStaticPaths() {
+  return SOFTWARE.map((s) => ({ params: { id: s.id }, props: { s } }));
+}
+const { s } = Astro.props as { s: Software };
+const papers = s.dois.map(paperByDoi).filter((p) => !!p);
+const themes = THEMES.filter((t) => s.themes.includes(t.id));
+---
+<Base title={`${s.name}: ${s.tagline}`} description={s.description} image={s.figure?.src}>
+  <div class="wrap narrow">
+    <header class="page-head">
+      <div class="crumbs"><a href="/projects.html">Software</a> /</div>
+      <h1>{s.name}</h1>
+      <p class="lede">{s.description}</p>
+      <div class="li-meta"><span class="chip plain">{s.role}</span>{s.tags.map((t) => <span class="chip plain">{t}</span>)}</div>
+      <div class="hero-actions" style="margin-top:20px">
+        <a class="btn btn-primary" href={s.repo}><Icon name="github" size={17} />Repository</a>
+        {s.docs && <a class="btn" href={s.docs}><Icon name="book" size={17} />Documentation</a>}
+        {s.pypi && <a class="btn" href={s.pypi}><Icon name="code" size={17} />PyPI</a>}
+      </div>
+    </header>
+    {s.figure && <figure class="figures" style="grid-template-columns:1fr"><figure><img src={s.figure.src} alt={s.figure.caption} /><figcaption>{s.figure.caption}</figcaption></figure></figure>}
+    {papers.length > 0 && <section><h2>Papers</h2><div class="list">{papers.map((p) => <PaperItem paper={p!} />)}</div></section>}
+    {themes.length > 0 && <section style="margin-top:28px"><h2>Used in</h2><div class="list">{themes.map((t) => <a class="list-item" href={`/research/${t.id}.html`}><div class="li-title">{t.title}</div><div class="li-meta">{t.summary}</div></a>)}</div></section>}
+  </div>
+</Base>

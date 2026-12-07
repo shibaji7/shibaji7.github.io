@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import PaperItem from '../../components/PaperItem.astro';
+import PostItem from '../../components/PostItem.astro';
+import { THEMES, papersFor, type Theme } from '../../data/themes';
+import { SOFTWARE } from '../../data/software';
+import { loadPapers } from '../../lib/bib';
+import { getPosts } from '../../lib/site';
+
+export function getStaticPaths() {
+  return THEMES.map((t) => ({ params: { theme: t.id }, props: { t } }));
+}
+const { t } = Astro.props as { t: Theme };
+const papers = papersFor(t, loadPapers());
+const software = SOFTWARE.filter((s) => t.software.includes(s.id));
+const words = new RegExp(t.pattern.source, 'i');
+const posts = (await getPosts()).filter((p) => words.test(`${p.data.title} ${p.data.tags.join(' ')} ${p.data.dek}`));
+---
+<Base title={t.title} description={t.summary} image={t.figures[0]?.src}>
+  <div class="wrap">
+    <header class="page-head narrow">
+      <div class="crumbs"><a href="/research.html">Research</a> /</div>
+      <span class={`theme-icon tone-${t.tone}`}><Icon name={t.icon} /></span>
+      <h1 style="margin-top:12px">{t.title}</h1>
+      <p class="lede">{t.summary}</p>
+    </header>
+    <div class="narrow prose" set:html={t.body} />
+    {t.figures.length > 0 && (
+      <div class="figures">
+        {t.figures.map((f) => (
+          <figure><img src={f.src} alt={f.caption} loading="lazy" /><figcaption>{f.caption}</figcaption></figure>
+        ))}
+      </div>
+    )}
+    <div class="grid grid-2" style="gap:clamp(24px,4vw,48px);margin-top:32px">
+      <section>
+        <h2>Papers ({papers.length})</h2>
+        <div class="list">{papers.map((p) => <PaperItem paper={p} />)}</div>
+      </section>
+      <section>
+        {software.length > 0 && <>
+          <h2>Software</h2>
+          <div class="list" style="margin-bottom:28px">
+            {software.map((s) => <a class="list-item" href={`/software/${s.id}.html`}><div class="li-title">{s.name}</div><div class="li-meta">{s.tagline}</div></a>)}
+          </div>
+        </>}
+        {posts.length > 0 && <>
+          <h2>Writing</h2>
+          <div class="list">{posts.map((p) => <PostItem post={p} compact />)}</div>
+        </>}
+      </section>
+    </div>
+  </div>
+</Base>

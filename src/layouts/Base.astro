@@ -1,0 +1,163 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;          // site-absolute path or full URL
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  published?: string;      // YYYY-MM-DD
+  extraHead?: string;      // raw meta tags (e.g. generator)
+  noindex?: boolean;
+}
+const { title, description = 'Shibaji Chakraborty — space weather, ionospheric physics and HF radio. Research, publications, software and writing.', image = '/assets/img/headshot.png', imageAlt = 'Shibaji Chakraborty', type = 'website', published, extraHead, noindex } = Astro.props;
+const site = Astro.site!.toString().replace(/\/$/, '');
+const path = Astro.url.pathname;
+const canonical = site + path;
+const ogImage = image.startsWith('http') ? image : site + image;
+const fullTitle = path === '/' || path === '/index.html' ? 'Shibaji Chakraborty — space weather research' : `${title} — Shibaji Chakraborty`;
+
+const NAV = [
+  ['Research', '/research.html'],
+  ['Publications', '/publications.html'],
+  ['Software', '/projects.html'],
+  ['Explore', '/explore.html'],
+  ['Writing', '/blog.html'],
+  ['Teaching', '/teaching.html'],
+  ['CV', '/cv.html'],
+];
+const section = '/' + (path.split('/')[1] || '');
+const current = (href: string) => {
+  const map: Record<string, string[]> = {
+    '/research.html': ['/research.html', '/research'],
+    '/publications.html': ['/publications.html', '/papers'],
+    '/projects.html': ['/projects.html', '/software'],
+    '/explore.html': ['/explore.html', '/explore'],
+    '/blog.html': ['/blog.html', '/blog'],
+  };
+  return (map[href] ?? [href]).some((p) => section === p || path === p);
+};
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml" />
+  <meta property="og:type" content={type} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content="Shibaji Chakraborty" />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:alt" content={imageAlt} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="author" content="Shibaji Chakraborty" />
+  {published && <meta property="article:published_time" content={published} />}
+  {noindex && <meta name="robots" content="noindex" />}
+  <Fragment set:html={extraHead ?? ''} />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <script is:inline>
+    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="sr-only" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <nav class="nav" aria-label="Main">
+        <a class="brand" href="/"><img src="/assets/img/headshot.png" alt="" width="30" height="30" />Shibaji Chakraborty</a>
+        <div class="nav-links">
+          {NAV.map(([label, href]) => <a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a>)}
+        </div>
+        <div class="nav-tools">
+          <button class="icon-btn" id="search-open" type="button" aria-label="Search"><Icon name="search" size={17} /><span class="search-label kbd">⌘K</span></button>
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode"><Icon name="moon" size={17} /></button>
+          <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><Icon name="menu" size={18} /></button>
+        </div>
+      </nav>
+      <div class="mobile-nav" id="mobile-nav" data-open="false">
+        {NAV.map(([label, href]) => <a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a>)}
+      </div>
+    </div>
+  </header>
+
+  <main id="content" data-pagefind-body>
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <span>© {new Date().getFullYear()} Shibaji Chakraborty · SAIL, Embry-Riddle Aeronautical University</span>
+      <div class="socials">
+        <a href="mailto:chakras4@erau.edu">Email</a>
+        <a href="https://github.com/shibaji7">GitHub</a>
+        <a href="https://orcid.org/0000-0001-6792-0037">ORCID</a>
+        <a href="https://www.linkedin.com/in/shibaji-chakraborty-48bb4065">LinkedIn</a>
+        <a href="https://x.com/shibaji22">X</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="search" id="search-dialog" aria-label="Search the site">
+    <div id="search-ui"><p class="muted small">Loading search…</p></div>
+  </dialog>
+
+  <script>
+    const root = document.documentElement;
+    const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      window.dispatchEvent(new Event('themechange'));
+    });
+
+    const menuBtn = document.getElementById('menu-toggle');
+    const mobile = document.getElementById('mobile-nav');
+    menuBtn?.addEventListener('click', () => {
+      const open = mobile!.dataset.open !== 'true';
+      mobile!.dataset.open = String(open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    const dlg = document.getElementById('search-dialog') as HTMLDialogElement;
+    let loaded = false;
+    async function openSearch() {
+      dlg.showModal();
+      if (loaded) { (dlg.querySelector('input') as HTMLInputElement | null)?.focus(); return; }
+      loaded = true;
+      const ui = document.getElementById('search-ui')!;
+      try {
+        const css = document.createElement('link');
+        css.rel = 'stylesheet'; css.href = '/pagefind/pagefind-ui.css';
+        document.head.appendChild(css);
+        await new Promise<void>((res, rej) => {
+          const s = document.createElement('script');
+          s.src = '/pagefind/pagefind-ui.js'; s.onload = () => res(); s.onerror = () => rej();
+          document.head.appendChild(s);
+        });
+        ui.innerHTML = '';
+        // @ts-ignore global from pagefind-ui.js
+        new PagefindUI({ element: '#search-ui', showSubResults: true, autofocus: true });
+      } catch {
+        ui.innerHTML = '<p class="muted small">Search is built with the site (npm run build). It is not available in dev mode.</p>';
+      }
+    }
+    document.getElementById('search-open')?.addEventListener('click', openSearch);
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); }
+      if (e.key === '/' && !(e.target as HTMLElement).closest('input,textarea')) { e.preventDefault(); openSearch(); }
+    });
+    dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  </script>
+</body>
+</html>

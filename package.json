@@ -1,0 +1,21 @@
+{
+  "name": "chakraborty-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist",
+    "preview": "astro preview",
+    "check:links": "node tools/linkcheck.mjs dist"
+  },
+  "dependencies": {
+    "@astrojs/preact": "^6.1.6",
+    "@astrojs/sitemap": "^3.7.7",
+    "@observablehq/plot": "^0.6.19",
+    "astro": "^7.4.14",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "pagefind": "^1.6.0"
+  }
+}

@@ -15,10 +15,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build (Astro + Pagefind)
+        run: |
+          npm ci
+          npm run build
+
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./
+          publish_dir: ./dist
           publish_branch: gh-pages
-          exclude_assets: '.github,serve.sh,.server.pid,.server.log'
+          # cname: <your-domain>   # add when the custom domain is set up

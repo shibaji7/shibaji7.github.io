@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/legacy.css';
+import body from '../legacy/teaching.html?raw';
+---
+<Base title="Teaching" description="Courses, mentoring and outreach.">
+  <div class="wrap narrow">
+    <header class="page-head">
+      <p class="eyebrow">Teaching</p>
+      <h1>Teaching and mentoring</h1>
+    </header>
+    <div class="legacy" set:html={body} />
+  </div>
+</Base>

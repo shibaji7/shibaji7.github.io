@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { loadPapers, isMe, type Paper } from '../../lib/bib';
+import { themesFor } from '../../data/themes';
+import { SOFTWARE } from '../../data/software';
+
+export function getStaticPaths() {
+  return loadPapers().map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Paper };
+const themes = themesFor(p);
+const software = SOFTWARE.filter((s) => p.doi && s.dois.some((d) => d.toLowerCase() === p.doi!.toLowerCase()));
+const cite = `${p.authors.length > 3 ? p.authors[0] + ' et al.' : p.authors.join(', ')} (${p.year}). ${p.title}. ${p.venue}${p.volume ? ', ' + p.volume : ''}${p.pages ? ', ' + p.pages : ''}.${p.doi ? ' https://doi.org/' + p.doi : ''}`;
+const pdf = p.pdf && /^https?:/.test(p.pdf) ? p.pdf : undefined;
+---
+<Base title={p.title} description={p.abstract ? p.abstract.slice(0, 200) + (p.abstract.length > 200 ? '…' : '') : `${p.venue}, ${p.year}.`} type="article">
+  <div class="wrap narrow">
+    <header class="page-head">
+      <div class="crumbs"><a href="/publications.html">Publications</a> / {p.year}</div>
+      <h1 style="font-size:clamp(1.5rem,3.2vw,2.1rem)">{p.title}</h1>
+      <p class="authors" style="color:var(--text-2);margin:8px 0">{p.authors.map((a, i) => <>{i > 0 && ', '}<span class={isMe(a) ? 'me' : undefined}>{a}</span></>)}</p>
+      <div class="li-meta" style="font-size:.9rem"><span class="chip plain">{p.venue}{p.volume ? `, ${p.volume}` : ''}{p.pages ? `, ${p.pages}` : ''} · {p.year}</span>{p.firstAuthor && <span class="chip">First author</span>}</div>
+      <div class="hero-actions" style="margin-top:20px">
+        {p.doi && <a class="btn btn-primary" href={`https://doi.org/${p.doi}`}><Icon name="external" size={17} />Read at the journal</a>}
+        {!p.doi && p.url && <a class="btn btn-primary" href={p.url}><Icon name="external" size={17} />Read</a>}
+        {pdf && <a class="btn" href={pdf}><Icon name="download" size={17} />PDF</a>}
+        <button class="btn" type="button" id="copy-bib"><Icon name="copy" size={17} /><span>Copy BibTeX</span></button>
+      </div>
+    </header>
+
+    {p.abstract && <section><h2>Abstract</h2><div class="prose"><p>{p.abstract}</p></div></section>}
+    {p.keywords.length > 0 && <p class="li-meta">{p.keywords.map((k) => <span class="chip plain">{k}</span>)}</p>}
+
+    {(themes.length > 0 || software.length > 0) && (
+      <section style="margin-top:28px">
+        <h2>Related</h2>
+        <div class="list">
+          {themes.map((t) => <a class="list-item" href={`/research/${t.id}.html`}><div class="li-title">{t.title}</div><div class="li-meta">Research theme</div></a>)}
+          {software.map((s) => <a class="list-item" href={`/software/${s.id}.html`}><div class="li-title">{s.name}</div><div class="li-meta">Software · {s.tagline}</div></a>)}
+        </div>
+      </section>
+    )}
+
+    <section style="margin-top:28px">
+      <h2>Cite</h2>
+      <p class="small" style="color:var(--text-2)">{cite}</p>
+      <details><summary class="small" style="cursor:pointer">BibTeX</summary><pre class="small" style="overflow-x:auto;background:var(--surface-2);padding:12px;border-radius:10px;border:1px solid var(--border)"><code id="bib">{p.raw.trim()}</code></pre></details>
+    </section>
+  </div>
+</Base>
+<script>
+  document.getElementById('copy-bib')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget as HTMLButtonElement;
+    const txt = document.getElementById('bib')?.textContent ?? '';
+    try { await navigator.clipboard.writeText(txt); btn.querySelector('span')!.textContent = 'Copied'; }
+    catch { (btn.nextElementSibling as HTMLElement | null); btn.querySelector('span')!.textContent = 'Copy failed'; }
+    setTimeout(() => (btn.querySelector('span')!.textContent = 'Copy BibTeX'), 1800);
+  });
+</script>

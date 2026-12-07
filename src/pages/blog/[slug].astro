@@ -1,0 +1,54 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPosts, fmtDate, readMinutes, type Post } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((p) => ({ params: { slug: p.id }, props: { post: p, all: posts } }));
+}
+const { post, all } = Astro.props as { post: Post; all: Post[] };
+const d = post.data;
+const { Content } = await render(post);
+const byId = new Map(all.map((p) => [p.id, p]));
+const seriesMembers = d.series ? all.filter((p) => p.data.series === d.series).sort((a, b) => a.data.date.getTime() - b.data.date.getTime()) : [];
+const ups = d.builds_on.map((id) => byId.get(id)).filter((p): p is Post => !!p);
+const downs = all.filter((p) => p.data.builds_on.includes(post.id));
+const related = d.related.map((id) => byId.get(id)).filter((p): p is Post => !!p);
+const extraHead = d.generator ? `<meta name="generator" content="${d.generator}">` : '';
+const iso = d.date.toISOString().slice(0, 10);
+---
+<Base title={d.title} description={d.dek} image={d.image} imageAlt={d.image_alt} type="article" published={iso} extraHead={extraHead}>
+  <article class="wrap narrow">
+    <header class="page-head">
+      <div class="crumbs"><a href="/blog.html">Writing</a> /</div>
+      <div class="li-meta" style="margin-bottom:12px">{d.tags.slice(0, 4).map((t) => <span class="chip">{t}</span>)}</div>
+      <h1 class="serif" style="font-weight:600">{d.title}</h1>
+      {d.dek && <p class="lede">{d.dek}</p>}
+      <div class="li-meta" style="margin-top:14px;font-size:.9rem">
+        <img src="/assets/img/headshot.png" alt="" width="28" height="28" style="border-radius:50%;width:28px;height:28px;object-fit:cover" />
+        <strong style="color:var(--text)">Shibaji Chakraborty</strong>
+        <span>· {fmtDate(d.date)}</span>
+        <span>· {readMinutes(post.body)} min read</span>
+        {d.linkedin_url && <a href={d.linkedin_url}>· Discuss on LinkedIn</a>}
+      </div>
+    </header>
+
+    {d.series && (
+      <div class="thread-box"><span class="thread-label">Series · {d.series}</span>
+        <ol>{seriesMembers.map((p) => <li>{p.id === post.id ? <span class="here">{p.data.title} (this article)</span> : <a href={`/blog/${p.id}.html`}>{p.data.title}</a>}</li>)}</ol>
+      </div>
+    )}
+
+    <div class="prose"><Content /></div>
+
+    {(ups.length > 0 || downs.length > 0 || related.length > 0) && (
+      <div class="thread-box" style="margin-top:36px">
+        {ups.length > 0 && <><span class="thread-label">This builds on</span><ul>{ups.map((p) => <li><a href={`/blog/${p.id}.html`}>{p.data.title}</a></li>)}</ul></>}
+        {downs.length > 0 && <><span class="thread-label">Read next</span><ul>{downs.map((p) => <li><a href={`/blog/${p.id}.html`}>{p.data.title}</a></li>)}</ul></>}
+        {related.length > 0 && <><span class="thread-label">Related</span><ul>{related.map((p) => <li><a href={`/blog/${p.id}.html`}>{p.data.title}</a></li>)}</ul></>}
+      </div>
+    )}
+    <p style="margin-top:36px"><a href="/blog.html">← All writing</a></p>
+  </article>
+</Base>

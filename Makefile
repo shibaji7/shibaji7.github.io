@@ -1,9 +1,12 @@
-# Makefile — chakraborty.website
+# Makefile — chakraborty.website (Astro)
 # ─────────────────────────────────────────────────────────────
-#  make serve [PORT=8080]   start local dev server (background)
-#  make stop  [PORT=8080]   stop local dev server
-#  make sync  [MSG="..."]   stage → commit → push to GitHub Pages
-#  make help                show this message
+#  make serve   [PORT=4321]  live dev server (astro dev), background
+#  make preview [PORT=4321]  build the real site and serve dist/, background
+#  make build                build dist/ (Astro + Pagefind search index)
+#  make check                build, then check internal links and anchors
+#  make stop                 stop the background server
+#  make sync    [MSG="..."]  stage → commit → push to GitHub Pages
+#  make help                 show this message
 # ─────────────────────────────────────────────────────────────
 
 .DEFAULT_GOAL := help
@@ -12,13 +15,12 @@ SHELL         := /bin/bash
 .SHELLFLAGS   := -c
 
 SITE_DIR := $(shell pwd)
-PORT     ?= 8080
+PORT     ?= 4321
 PIDFILE  := $(SITE_DIR)/.server.pid
 MSG      ?=
 
-.PHONY: serve stop sync help
+.PHONY: install build check check-external serve preview stop sync help
 
-# symbols
 TICK := ✔
 CROSS := ✘
 
@@ -27,57 +29,55 @@ help:
 	@echo ""
 	echo "  chakraborty.website — available targets"
 	echo ""
-	echo "  make serve [PORT=8080]   start local dev server (background)"
-	echo "  make stop  [PORT=8080]   stop local dev server"
+	echo "  make install             install Node dependencies (npm ci)"
+	echo "  make serve [PORT=4321]   live dev server (astro dev), background"
+	echo "  make preview [PORT=4321] build the real site and serve dist/, background"
+	echo "  make build               build dist/ (Astro + Pagefind search index)"
+	echo "  make check               build, then check internal links and anchors"
+	echo "  make check-external      also check external links (slow)"
+	echo "  make stop  [PORT=4321]   stop the background server"
 	echo "  make sync  [MSG=\"...\"]   stage, commit, push to GitHub Pages"
 	echo ""
 
-# ── serve ─────────────────────────────────────────────────────
-serve:
-	@if [ -f "$(PIDFILE)" ]; then
-	  OLD_PID=$$(cat "$(PIDFILE)")
-	  if kill -0 "$$OLD_PID" 2>/dev/null; then
-	    echo "  $(CROSS) Stopping existing server (PID $$OLD_PID)..."
-	    kill "$$OLD_PID" 2>/dev/null
-	    sleep 0.5
-	  fi
-	  rm -f "$(PIDFILE)"
-	fi
-	fuser -k $(PORT)/tcp 2>/dev/null || true
-	echo ""
-	echo "  ╔══════════════════════════════════════════╗"
-	echo "  ║   chakraborty.website local server       ║"
-	echo "  ║   http://localhost:$(PORT)                   ║"
-	echo "  ║   run 'make stop' to stop                ║"
-	echo "  ╚══════════════════════════════════════════╝"
-	echo ""
-	cd "$(SITE_DIR)"
-	if command -v python3 >/dev/null 2>&1; then
-	  python3 -m http.server $(PORT) &
-	elif command -v python >/dev/null 2>&1; then
-	  python -m SimpleHTTPServer $(PORT) &
-	elif command -v node >/dev/null 2>&1; then
-	  npx serve -p $(PORT) . &
-	else
-	  echo "  $(CROSS) No suitable server found. Install Python 3 or Node.js." ; exit 1
-	fi
-	echo $$! > "$(PIDFILE)"
-	echo "  $(TICK) Server PID: $$(cat "$(PIDFILE)")"
-	echo ""
+# ── install / build / check ───────────────────────────────────
+install:
+	@npm ci
 
-# ── stop ──────────────────────────────────────────────────────
+node_modules:
+	@npm ci
+
+build: node_modules
+	@npm run build
+
+check: build
+	@node tools/linkcheck.mjs dist
+
+check-external: build
+	@node tools/linkcheck.mjs dist --external
+
+# ── serve / preview / stop ────────────────────────────────────
+define start_bg
+	@if [ -f "$(PIDFILE)" ] && kill -0 $$(cat "$(PIDFILE)") 2>/dev/null; then kill $$(cat "$(PIDFILE)"); sleep 0.5; fi
+	fuser -k $(PORT)/tcp 2>/dev/null || true
+	cd "$(SITE_DIR)"
+	nohup $(1) --port $(PORT) > .server.log 2>&1 &
+	echo $$! > "$(PIDFILE)"
+	echo ""
+	echo "  $(TICK) http://localhost:$(PORT)   (log: .server.log, stop: make stop)"
+	echo ""
+endef
+
+serve: node_modules
+	$(call start_bg,npx astro dev)
+
+preview: build
+	$(call start_bg,npx astro preview)
+
 stop:
-	@if [ -f "$(PIDFILE)" ]; then
-	  OLD_PID=$$(cat "$(PIDFILE)")
-	  if kill -0 "$$OLD_PID" 2>/dev/null; then
-	    echo "  $(CROSS) Stopping server (PID $$OLD_PID)..."
-	    kill "$$OLD_PID" 2>/dev/null
-	    sleep 0.5
-	  fi
-	  rm -f "$(PIDFILE)"
-	  echo "  $(TICK) Server stopped."
+	@if [ -f "$(PIDFILE)" ] && kill -0 $$(cat "$(PIDFILE)") 2>/dev/null; then
+	  kill $$(cat "$(PIDFILE)"); echo "  $(TICK) Server stopped."
 	else
-	  echo "  $(CROSS) No server PID file found."
+	  echo "  $(CROSS) No running server found."
 	fi
 	fuser -k $(PORT)/tcp 2>/dev/null || true
 

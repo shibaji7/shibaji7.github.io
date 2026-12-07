@@ -1,0 +1,44 @@
+/* Styles for CV and Teaching content ported from the old site (class names kept). */
+.legacy .page-header { display: none; }
+.legacy .section-label, .legacy .cv-section > h2 { font-size: 1.2rem; font-weight: 650; margin: 2.2rem 0 .8rem; padding-bottom: 6px; border-bottom: 1px solid var(--border); text-transform: none; letter-spacing: 0; color: var(--text); }
+.legacy .cv-entry { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px 18px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: .94rem; }
+.legacy .cv-entry:last-child { border-bottom: 0; }
+@media (max-width: 560px) { .legacy .cv-entry { grid-template-columns: minmax(0, 1fr); } }
+.legacy .cv-date { color: var(--muted); font-size: .84rem; line-height: 1.45; }
+.legacy .cv-body { line-height: 1.55; }
+.legacy .cv-body strong, .legacy .cv-body b { color: var(--text); }
+.legacy .cv-org, .legacy .cv-loc { color: var(--text-2); font-size: .88rem; }
+.legacy .cv-header-card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 0; padding: 18px 22px; margin: 0 0 1.5rem; }
+.legacy .cv-header-card h2 { margin: 0 0 4px; font-size: 1.3rem; }
+.legacy .cv-header-card p { margin: 0; color: var(--text-2); font-size: .92rem; }
+.legacy .cv-contact-row { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: .86rem; color: var(--text-2); }
+.legacy .agency { font-size: .7rem; font-weight: 650; background: var(--accent-soft); color: var(--accent); border-radius: 4px; padding: 1px 6px; margin-left: 4px; vertical-align: middle; }
+.legacy .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.legacy .pill { background: var(--surface-2); border-radius: 999px; padding: 2px 10px; font-size: .78rem; color: var(--text-2); }
+.legacy .ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 8px; }
+.legacy .ref-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; font-size: .86rem; }
+.legacy .ref-card strong { display: block; margin-bottom: 2px; }
+.legacy .ref-info { color: var(--muted); font-size: .8rem; line-height: 1.55; }
+.legacy .pub-mini { font-size: .88rem; line-height: 1.6; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.legacy .pub-mini .me { font-weight: 650; color: var(--text); }
+.legacy .pub-mini em { color: var(--muted); }
+.legacy .stat-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0; }
+.legacy .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 16px; text-align: center; min-width: 96px; }
+.legacy .stat-box .n { font-size: 1.5rem; font-weight: 700; color: var(--accent); line-height: 1.1; }
+.legacy .stat-box .lbl { font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-top: 2px; }
+.legacy .btn-sm { height: 34px; padding: 0 12px; font-size: .85rem; }
+.legacy .btn-outline { background: var(--surface); }
+.legacy .btn-primary { background: var(--text); color: var(--bg); }
+.legacy .teaching-block { margin-bottom: 1.5rem; }
+.legacy .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); margin: 8px 0 18px; }
+.legacy table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: .9rem; }
+.legacy th, .legacy td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.legacy th { color: var(--muted); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; background: var(--surface-2); }
+.legacy .cols-2-resp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 640px) { .legacy .cols-2-resp { grid-template-columns: minmax(0, 1fr); } }
+.legacy p, .legacy li { color: var(--text-2); }
+.legacy ul { padding-left: 1.3em; }
+@media print {
+  .site-header, .site-footer, .print-bar { display: none !important; }
+  body { background: #fff; color: #000; }
+}

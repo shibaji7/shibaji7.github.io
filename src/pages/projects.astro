@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SOFTWARE } from '../data/software';
+---
+<Base title="Software" description="Open-source software for space weather research: SCUBAS, GeoPulse, XRAP, pynasonde, TRACE, pyCHIPS and pyDARN.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Software</p>
+      <h1>Open-source tools</h1>
+      <p class="lede">Python packages I lead or contribute to. Each one is used in published work; the figures on this site are made with them.</p>
+    </header>
+    <div class="grid grid-3">
+      {SOFTWARE.map((s) => (
+        <a class="card" href={`/software/${s.id}.html`}>
+          <div class="li-meta" style="margin:0"><span class="chip plain">{s.role}</span></div>
+          <h3>{s.name}</h3>
+          <p>{s.tagline}</p>
+          <div class="li-meta">{s.tags.map((t) => <span class="chip plain">{t}</span>)}</div>
+        </a>
+      ))}
+    </div>
+    <p class="small muted" style="margin-top:24px"><Icon name="github" size={16} /> More on <a href="https://github.com/shibaji7">GitHub</a>.</p>
+  </div>
+</Base>

@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PubExplorer from '../components/PubExplorer.tsx';
+import { loadPapers } from '../lib/bib';
+import { THEMES, themesFor } from '../data/themes';
+import { stats } from '../lib/site';
+
+const s = stats();
+const rows = loadPapers().map((p) => ({
+  slug: p.slug, title: p.title, authors: p.authors, year: p.year, venue: p.venue, type: p.type,
+  firstAuthor: p.firstAuthor, themes: themesFor(p).map((t) => t.id), doi: p.doi, keywords: p.keywords,
+}));
+---
+<Base title="Publications" description={`${s.papers} peer-reviewed journal articles on space weather, the ionosphere, HF radio and geomagnetic induction. Search and filter by theme, year and authorship.`}>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Publications</p>
+      <h1>{s.papers} journal articles</h1>
+      <p class="lede">{s.firstAuthor} as first author. Search, filter by theme, or click a year. Each paper has its own page with the abstract, links and BibTeX. Full list as <a href="/assets/pdf/papers.bib">BibTeX</a> or in the <a href="/assets/pdf/Chakraborty.pdf">CV (PDF)</a>; also on <a href="https://orcid.org/0000-0001-6792-0037">ORCID</a>.</p>
+    </header>
+    <PubExplorer client:load papers={rows} themes={THEMES.map((t) => ({ id: t.id, short: t.short }))} />
+  </div>
+</Base>
+
+<style is:global>
+  .pub-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 10px; align-items: center; margin-bottom: 18px; }
+  @media (max-width: 767px) { .pub-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .pub-controls input[type=search] { grid-column: 1 / -1; } }
+  .pub-controls input[type=search], .pub-controls select { height: 42px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-size: .92rem; padding: 0 12px; min-width: 0; }
+  .pub-controls input[type=search]:focus, .pub-controls select:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+  .toggle { display: inline-flex; gap: 8px; align-items: center; font-size: .9rem; color: var(--text-2); white-space: nowrap; cursor: pointer; }
+  .toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
+  .pub-chart-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 12px 16px 6px; margin-bottom: 14px; }
+  .pub-chart { min-height: 150px; }
+  .pub-chart svg { max-width: 100%; overflow: visible; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: 0; }
+  .linkish { background: none; border: 0; color: var(--accent); font: inherit; cursor: pointer; padding: 0; }
+</style>
