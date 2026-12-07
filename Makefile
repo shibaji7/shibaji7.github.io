@@ -19,7 +19,7 @@ PORT     ?= 4321
 PIDFILE  := $(SITE_DIR)/.server.pid
 MSG      ?=
 
-.PHONY: install build check check-external serve preview stop sync help
+.PHONY: merge-papers install build check check-external serve preview stop sync help
 
 TICK := ✔
 CROSS := ✘
@@ -36,6 +36,7 @@ help:
 	echo "  make build-static        build the static GitHub Pages mirror (dist/)"
 	echo "  make check               build, then check internal links and anchors"
 	echo "  make check-external      also check external links (slow)"
+	echo "  make merge-papers        move papers added in the web admin into papers.bib"
 	echo "  make stop  [PORT=4321]   stop the background server"
 	echo "  make sync  [MSG=\"...\"]   stage, commit, push to GitHub Pages"
 	echo ""
@@ -58,6 +59,9 @@ build-static: node_modules
 
 check-external: build
 	@node tools/linkcheck.mjs --external
+
+merge-papers:
+	@node tools/merge_papers.mjs
 
 # ── serve / preview / stop ────────────────────────────────────
 define start_bg

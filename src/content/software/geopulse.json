@@ -1,0 +1,19 @@
+{
+  "order": 20,
+  "id": "geopulse",
+  "name": "GeoPulse",
+  "tagline": "Geomagnetically induced current engine",
+  "description": "A Python package for geomagnetically induced current calculations, published on PyPI with documentation on Read the Docs.",
+  "repo": "https://github.com/shibaji7/geopulse",
+  "docs": "https://geopulse.readthedocs.io/en/latest/",
+  "pypi": "https://pypi.org/project/geopulse/",
+  "role": "Lead developer",
+  "tags": [
+    "Python",
+    "GIC"
+  ],
+  "dois": [],
+  "themes": [
+    "gic-submarine-cables"
+  ]
+}

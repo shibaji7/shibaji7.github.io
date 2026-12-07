@@ -1,0 +1,20 @@
+{
+  "order": 40,
+  "id": "pynasonde",
+  "name": "pynasonde",
+  "tagline": "Ionosonde data processing",
+  "description": "A Python toolkit for ingesting, analyzing and visualizing ionosonde data from DIGISONDE DPS4D and VIPIR systems.",
+  "repo": "https://github.com/shibaji7/pynasonde",
+  "docs": "https://pynasonde.readthedocs.io/en/latest/",
+  "role": "Lead developer",
+  "tags": [
+    "Python",
+    "Ionosonde"
+  ],
+  "dois": [
+    "10.1016/j.softx.2026.102617"
+  ],
+  "themes": [
+    "eclipses"
+  ]
+}

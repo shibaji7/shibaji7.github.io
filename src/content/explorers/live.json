@@ -1,0 +1,11 @@
+{
+  "order": 10,
+  "id": "live",
+  "title": "The Sun right now",
+  "icon": "sun",
+  "tone": "amber",
+  "status": "live",
+  "summary": "Live GOES X-ray flux and flare class from NOAA, refreshed every minute, with an XRAP map of the HF absorption it causes now.",
+  "href": "/explore/live.html",
+  "source": "Code: XRAP · Data: NOAA SWPC (live)"
+}

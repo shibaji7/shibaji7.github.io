@@ -1,0 +1,30 @@
+{
+  "order": 50,
+  "id": "solar-features",
+  "title": "Coronal holes and solar features",
+  "short": "Solar features",
+  "icon": "circle-half",
+  "tone": "teal",
+  "tools": "Coronal holes · CHIPS",
+  "summary": "Probabilistic identification of coronal holes and their boundaries in solar EUV images.",
+  "body": "<p>Part of the COSPAR ISWAT coronal-hole team. CHIPS (Coronal Hole Identification using Probabilistic Scheme) identifies coronal holes and their boundaries in solar EUV images and assigns a probability to each detection.</p>\n<p>The uncertainty estimates matter for comparing observed and modeled coronal holes, which is how magnetic models of the corona are tested and refined.</p>",
+  "figures": [
+    {
+      "src": "/assets/img/chipsimage01.png",
+      "caption": "CHIPS output for a 19.3 nm 4k FITS image at stages of the identification pipeline."
+    },
+    {
+      "src": "/assets/img/chipsimage02.png",
+      "caption": "Coronal-hole regions and probabilities for four thresholds."
+    }
+  ],
+  "dois": [],
+  "pattern": "coronal hole",
+  "software": [
+    "pychips"
+  ],
+  "oldPages": [
+    "R04"
+  ],
+  "patternFlags": "i"
+}

@@ -1,0 +1,11 @@
+{
+  "order": 20,
+  "id": "publications",
+  "title": "Publications explorer",
+  "icon": "chart",
+  "tone": "blue",
+  "status": "live",
+  "summary": "Search and filter every paper by theme, year and authorship; papers-per-year chart.",
+  "href": "/publications.html",
+  "source": "Data: papers.bib"
+}

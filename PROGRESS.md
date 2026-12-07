@@ -46,7 +46,7 @@ updated first (see "Go-live steps").
 ## Dynamic website + REST API server (planned)
 
 See [PLATFORM-PLAN.md](PLATFORM-PLAN.md): one Hetzner VPS (Ashburn) for the dynamic website (admin, live pages, contact form, analytics) and the APIs; one FastAPI container per
-package (XRAP and SCUBAS first), Caddy for HTTPS. Agreed 2026-12-06. **Step 1 done** (website builds as a Node server in hybrid mode plus the static mirror; `Dockerfile`; CI builds the image). Next: step 2 (content collections + Keystatic admin).
+package (XRAP and SCUBAS first), Caddy for HTTPS. Agreed 2026-12-06. **Step 1 done** (website builds as a Node server in hybrid mode plus the static mirror; `Dockerfile`; CI builds the image). **Step 2 done**: software, themes and explorers are JSON files in `src/content/`; web admin (Keystatic) at `/keystatic` in `npm run dev` (local mode; GitHub mode with `PUBLIC_KEYSTATIC_GITHUB=1` once on the server); papers can be added as BibTeX in the admin (`src/content/papers-inbox/`), `make merge-papers` folds them into `papers.bib`. Next: step 3 (`research-api` repo with the XRAP service).
 
 ## Go-live steps (in order)
 

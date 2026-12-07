@@ -1,0 +1,30 @@
+{
+  "order": 60,
+  "id": "data-science",
+  "title": "Data science for space weather",
+  "short": "Data science and ML",
+  "icon": "chart",
+  "tone": "green",
+  "tools": "Storm forecasting · uncertainty",
+  "summary": "Probabilistic forecasting of geomagnetic activity and anomaly detection in radar time series.",
+  "body": "<p>A two-layer model forecasts the Kp index 3 hours ahead with uncertainty bounds: a deterministic classifier separates storm (Kp ≥ 5⁻) from non-storm conditions, and probabilistic regressors predict Kp. Adding solar X-ray flux as an input, a proxy for transient solar activity, improves skill at storm onset.</p>",
+  "figures": [
+    {
+      "src": "/assets/img/2LayerModel.png",
+      "caption": "Model architecture: deterministic classifier (threshold Kp = 5) and probabilistic regressors."
+    },
+    {
+      "src": "/assets/img/2LayerOutput.png",
+      "caption": "Three-hour forecast of storm probability and Kp, 22–31 July 2004."
+    }
+  ],
+  "dois": [
+    "10.1051/swsc/2020037"
+  ],
+  "pattern": "neural|machine learning|probabilistic prediction|mutual information",
+  "software": [],
+  "oldPages": [
+    "Da01"
+  ],
+  "patternFlags": "i"
+}

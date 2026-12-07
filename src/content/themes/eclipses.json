@@ -1,0 +1,34 @@
+{
+  "order": 20,
+  "id": "eclipses",
+  "title": "Solar eclipses and the ionosphere",
+  "short": "Eclipses",
+  "icon": "moon",
+  "tone": "violet",
+  "tools": "2017, 2023 and 2024 eclipses",
+  "summary": "How the ionosphere responds when the Moon’s shadow switches off solar EUV over North America.",
+  "body": "<p>During a solar eclipse the drop in solar radiation reduces ionization, which changes the plasma density of the ionosphere. NSF award #2412294 (2024–2027, PI) studies the ionospheric response to the October 2023 and April 2024 eclipses observed by HF sounding, and compares it with the August 2017 eclipse.</p>\n<h2>Science questions</h2>\n<ul>\n<li>What is the relative importance of the reduced EUV flux, thermospheric winds, and photoelectron transport and heating for the variation of the F-region height hmF2?</li>\n<li>What controls the formation, magnitude and duration of the ionospheric G-condition (NmF1 ≥ NmF2), and how does it change with latitude, longitude, local time and magnetic field orientation?</li>\n<li>How do these changes affect HF propagation through the bottomside ionosphere, and how does that depend on frequency?</li>\n</ul>\n<h2>Observations and models</h2>\n<p>The campaign combines NSF-supported HF facilities (SuperDARN and the HamSCI citizen-science network) and ionosondes with numerical simulations used to interpret the observations.</p>",
+  "figures": [
+    {
+      "src": "/assets/img/TSEGAE.png",
+      "caption": "Paths of the CONUS eclipses (90% occultation for October 2023, totality for the others), ionosonde locations, and SuperDARN fields of view."
+    },
+    {
+      "src": "/assets/img/TSE2017-Impact.png",
+      "caption": "Line-of-sight velocity from beam 7 of the Christmas Valley West SuperDARN radar during the August 2017 eclipse."
+    }
+  ],
+  "dois": [
+    "10.1029/2023GL106432",
+    "10.1029/2024EA004007"
+  ],
+  "pattern": "eclipse",
+  "software": [
+    "pynasonde",
+    "trace"
+  ],
+  "oldPages": [
+    "R03"
+  ],
+  "patternFlags": "i"
+}

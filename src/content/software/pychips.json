@@ -1,0 +1,22 @@
+{
+  "order": 60,
+  "id": "pychips",
+  "name": "pyCHIPS",
+  "tagline": "Coronal hole identification",
+  "description": "Coronal Hole Identification using Probabilistic Scheme: finds coronal holes and their boundaries in solar EUV images and estimates detection probabilities.",
+  "repo": "https://github.com/shibaji7/pyCHIPS",
+  "docs": "https://pychips.readthedocs.io/en/latest/",
+  "role": "Lead developer",
+  "tags": [
+    "Python",
+    "Solar EUV"
+  ],
+  "dois": [],
+  "themes": [
+    "solar-features"
+  ],
+  "figure": {
+    "src": "/assets/img/chipsimage02.png",
+    "caption": "Coronal-hole regions and probabilities for four thresholds."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "order": 40,
+  "id": "gic-submarine-cables",
+  "title": "Geomagnetic induction and submarine cables",
+  "short": "GIC and submarine cables",
+  "icon": "bolt",
+  "tone": "red",
+  "tools": "SCUBAS · GeoPulse",
+  "summary": "Geoelectric fields and induced voltages along submarine fiber-optic cables during geomagnetic disturbances.",
+  "body": "<p>Geomagnetic disturbances induce geoelectric fields in the Earth and in seawater. These drive geomagnetically induced currents (GICs) and voltages in long conductors, including the power-feed systems of submarine fiber-optic cables.</p>\n<p>SCUBAS (Submarine Cables Upset by Auroral Streams) is an open-source Python model that estimates the underwater geoelectric field and the voltage along a cable from ground magnetometer records. It uses a generalized thin-sheet analysis, implemented as a transmission-line representation of the conductive and resistive layers (series impedance Z, parallel admittance Y).</p>\n<h2>Monitoring</h2>\n<p>Current work extends SCUBAS from event studies toward routine monitoring of induced voltages along cable routes: ingesting near-real-time magnetometer data, computing route voltages, and building a validation set across storms and regions.</p>",
+  "figures": [
+    {
+      "src": "/assets/img/Thinsheet-Model.png",
+      "caption": "Thin-sheet model used in SCUBAS, with the layered seafloor represented as a transmission line."
+    },
+    {
+      "src": "/assets/img/GMD.png",
+      "caption": "Induced voltage along a transoceanic cable during a geomagnetic storm, computed with SCUBAS."
+    },
+    {
+      "src": "/assets/img/submarine_cables.png",
+      "caption": "Global submarine cable network."
+    }
+  ],
+  "dois": [
+    "10.3389/fphy.2022.1022475",
+    "10.4236/ijg.2023.148041",
+    "10.1029/2023SW003687"
+  ],
+  "pattern": "submarine|cable|geoelectric|induced current|induction|GIC",
+  "software": [
+    "scubas",
+    "geopulse"
+  ],
+  "oldPages": [
+    "R02",
+    "Da04"
+  ],
+  "patternFlags": "i"
+}

@@ -1,0 +1,54 @@
+{
+  "order": 10,
+  "id": "flares-hf-radio",
+  "title": "Solar flares and HF radio",
+  "short": "Flares and HF radio",
+  "icon": "sun",
+  "tone": "amber",
+  "tools": "SuperDARN · XRAP · raidpy",
+  "summary": "Shortwave fadeout, the Doppler flash and ionospheric sluggishness driven by solar X-ray and EUV radiation.",
+  "body": "<p>Solar flares disrupt High Frequency (HF, 3–30 MHz) radio propagation. The best-known effect is enhanced absorption of HF signals in the D region, called shortwave fadeout (SWF). Using SuperDARN HF radar observations and first-principles modeling, this work characterizes and models flare-induced HF absorption.</p>\n<h2>The Doppler flash</h2>\n<p>Before the absorption sets in, flares cause sudden phase and frequency shifts in HF signals, the \"Doppler flash\". Its sources were investigated with the NCAR WACCM-X model and HF ray tracing.</p>\n<h2>Ionospheric sluggishness</h2>\n<p>Sluggishness is the characteristic time lag of the ionospheric response to a flare. This work examined how it varies with flare intensity and what it says about D-region ion chemistry.</p>\n<h2>Ionospheric electrodynamics</h2>\n<p>HF radars observed decameter-scale field-aligned irregularities appearing near the dawn terminator shortly after the X9.3 flare of 6 September 2017, with line-of-sight Doppler velocities near 300 m/s aligned with equatorward reverse convection. Follow-up work in Japan was supported by a JSPS Postdoctoral Fellowship (short-term) and an ISEE International Joint Research Fellowship (Nagoya University).</p>\n<h2>Detection and monitoring</h2>\n<p>Two probabilistic anomaly-detection schemes (modified Z-score and a nonlinear energy operator) identify SWF events in SuperDARN backscatter counts; the monthly flare and SWF counts correlate at about 0.73 (IEEE WiSEE 2021 Best Paper). The methods feed a monitoring tool that summarizes flare-driven SWF across the North American SuperDARN radars, with modeled absorption maps at flare peak.</p>",
+  "figures": [
+    {
+      "src": "/assets/img/SWF.png",
+      "caption": "Shortwave fadeout (SWF) event in SuperDARN observations."
+    },
+    {
+      "src": "/assets/img/DF.png",
+      "caption": "Doppler flash: modeled (a) and observed (b) Doppler velocity at the Blackstone radar at 22:08 UT."
+    },
+    {
+      "src": "/assets/img/Slugg.png",
+      "caption": "Ionospheric sluggishness at the Ottawa riometer during the 11 March 2015 flare, from three estimation methods."
+    },
+    {
+      "src": "/assets/img/swf_anomaly_event.png",
+      "caption": "SWF detection applied to Blackstone radar data on 11 March 2015 (Z-score in red, NEO in blue)."
+    },
+    {
+      "src": "/assets/img/SWF_monitoring.png",
+      "caption": "GOES X-ray irradiance and SuperDARN ground scatter from the BKS/FHE/FHW radars, with flare and blackout times marked."
+    }
+  ],
+  "dois": [
+    "10.1002/2017RS006488",
+    "10.1029/2020JA028813",
+    "10.1029/2021RS007285",
+    "10.1029/2021JA029300",
+    "10.1029/2022JA030342",
+    "10.1029/2025JA033824",
+    "10.1109/WiSEE50203.2021.9613835",
+    "10.1016/j.jastp.2022.105843"
+  ],
+  "pattern": "flare|fadeout|absorption|D[- ]region|X-ray",
+  "software": [
+    "xrap",
+    "pydarn"
+  ],
+  "oldPages": [
+    "R01",
+    "Da02",
+    "Da03"
+  ],
+  "patternFlags": "i"
+}

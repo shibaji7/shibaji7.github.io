@@ -1,0 +1,11 @@
+{
+  "order": 40,
+  "id": "d-region",
+  "title": "D-region profiles",
+  "icon": "wave",
+  "tone": "violet",
+  "status": "live",
+  "summary": "Electron density, collision frequency and absorption versus altitude through the 11 March 2015 X2.2 flare, for four dispersion formulations.",
+  "href": "/explore/d-region.html",
+  "source": "Code: raidpy"
+}

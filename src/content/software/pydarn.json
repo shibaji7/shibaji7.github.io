@@ -1,0 +1,20 @@
+{
+  "order": 70,
+  "id": "pydarn",
+  "name": "pyDARN",
+  "tagline": "SuperDARN data visualization",
+  "description": "The SuperDARN community Python library for range-time plots, fan plots and convection maps.",
+  "repo": "https://github.com/SuperDARN/pydarn",
+  "role": "Co-author and contributor",
+  "tags": [
+    "Python",
+    "SuperDARN"
+  ],
+  "dois": [
+    "10.3389/fspas.2022.1022690"
+  ],
+  "themes": [
+    "flares-hf-radio",
+    "gravity-waves-tids"
+  ]
+}

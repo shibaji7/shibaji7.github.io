@@ -1,0 +1,22 @@
+{
+  "order": 50,
+  "id": "trace",
+  "name": "TRACE",
+  "tagline": "HF ray tracing in Python",
+  "description": "A Python workflow for ionospheric density modeling, PHaRLAP coupling, and 2D and 3D HF ray-path analysis.",
+  "repo": "https://github.com/shibaji7/trace",
+  "docs": "https://pytrace.readthedocs.io/en/latest/",
+  "role": "Lead developer",
+  "tags": [
+    "Python",
+    "Ray tracing",
+    "HF propagation"
+  ],
+  "dois": [
+    "10.1029/2025RS008464"
+  ],
+  "themes": [
+    "gravity-waves-tids",
+    "eclipses"
+  ]
+}

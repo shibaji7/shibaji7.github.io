@@ -2,6 +2,8 @@ import { defineConfig } from 'astro/config';
 import preact from '@astrojs/preact';
 import sitemap from '@astrojs/sitemap';
 import node from '@astrojs/node';
+import react from '@astrojs/react';
+import keystatic from '@keystatic/astro';
 
 // One place for the public base URL (custom domain; shibaji7.github.io redirects here).
 export const SITE_URL = process.env.SITE_URL || 'https://shibajichakraborty.science';
@@ -24,6 +26,11 @@ export default defineConfig({
   // Keep the old URLs: /publications.html, /blog/<slug>.html, ...
   build: { format: 'file' },
   trailingSlash: 'ignore',
-  integrations: [preact(), sitemap(), ...(STATIC_MIRROR ? [prerenderEverything] : [])],
+  integrations: [
+    // Site components are Preact; React is only for the Keystatic admin UI (server build only).
+    preact({ include: ['**/src/components/**'] }),
+    sitemap({ filter: (page) => !page.includes('/keystatic') && !page.includes('/api/') }),
+    ...(STATIC_MIRROR ? [prerenderEverything] : [react({ include: ['**/node_modules/@keystatic/**'] }), keystatic()]),
+  ],
   ...(STATIC_MIRROR ? {} : { adapter: node({ mode: 'standalone' }) }),
 });

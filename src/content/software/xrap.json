@@ -1,0 +1,24 @@
+{
+  "order": 30,
+  "id": "xrap",
+  "name": "XRAP",
+  "tagline": "X-ray absorption prediction for HF radio",
+  "description": "Estimates solar-flare-driven HF absorption from GOES X-ray flux, solar zenith angle and frequency, with the data-optimized XRAP model (Fiori, Chakraborty & Nikitina 2022) and a DRAP2-style model for comparison.",
+  "repo": "https://github.com/shibaji7/XRAP",
+  "role": "Lead developer",
+  "tags": [
+    "Python",
+    "HF absorption",
+    "Solar flares"
+  ],
+  "dois": [
+    "10.1016/j.jastp.2022.105843"
+  ],
+  "themes": [
+    "flares-hf-radio"
+  ],
+  "figure": {
+    "src": "/assets/img/SWF_monitoring_model.png",
+    "caption": "Modeled absorption maps at the peak of the 31 December 2023 flare."
+  }
+}

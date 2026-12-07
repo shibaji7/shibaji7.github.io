@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export const BIB_PATH = path.resolve('assets/pdf/papers.bib');
+// Papers added in the web admin (/keystatic): one JSON file each, { "label", "bibtex" }.
+export const INBOX_DIR = path.resolve('src/content/papers-inbox');
 
 export interface Paper {
   key: string;        // original bib key
@@ -148,7 +150,19 @@ export function parseBib(text: string): Paper[] {
 
 let cache: Paper[] | null = null;
 export function loadPapers(): Paper[] {
-  if (!cache) cache = parseBib(fs.readFileSync(BIB_PATH, 'utf8'));
+  if (!cache) {
+    // Inbox entries are appended after papers.bib; a DOI already in papers.bib wins.
+    let text = fs.readFileSync(BIB_PATH, 'utf8');
+    if (fs.existsSync(INBOX_DIR)) {
+      const known = new Set(parseBib(text).map((p) => p.doi?.toLowerCase()).filter(Boolean));
+      for (const f of fs.readdirSync(INBOX_DIR).filter((f) => f.endsWith('.json')).sort()) {
+        const bib = String(JSON.parse(fs.readFileSync(path.join(INBOX_DIR, f), 'utf8')).bibtex || '');
+        const doi = parseBib(bib)[0]?.doi?.toLowerCase();
+        if (bib.trim() && !(doi && known.has(doi))) text += '\n' + bib;
+      }
+    }
+    cache = parseBib(text);
+  }
   return cache;
 }
 

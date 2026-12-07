@@ -1,0 +1,26 @@
+{
+  "order": 10,
+  "id": "scubas",
+  "name": "SCUBAS",
+  "tagline": "Induced voltages in submarine cables",
+  "description": "Submarine Cables Upset by Auroral Streams. Estimates the underwater geoelectric field and the voltage along submarine cables from ground magnetometer records, using a thin-sheet / transmission-line model of the seafloor.",
+  "repo": "https://github.com/shibaji7/SCUBAS",
+  "docs": "https://scubas.readthedocs.io/en/latest/",
+  "role": "Lead developer",
+  "tags": [
+    "Python",
+    "GIC",
+    "Submarine cables"
+  ],
+  "dois": [
+    "10.3389/fphy.2022.1022475",
+    "10.1029/2023SW003687"
+  ],
+  "themes": [
+    "gic-submarine-cables"
+  ],
+  "figure": {
+    "src": "/assets/img/Thinsheet-Model.png",
+    "caption": "Thin-sheet seafloor model used in SCUBAS."
+  }
+}
