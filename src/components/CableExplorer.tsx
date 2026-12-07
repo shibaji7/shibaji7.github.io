@@ -1,5 +1,8 @@
 /** @jsxImportSource preact */
 import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useTimeline, blend, lerp } from '../lib/useTimeline';
+
+const ptsCache = new WeakMap<number[], { key: string; pts: string }>();
 
 interface Section {
   id: string; kind: string; station: string; length_km: number; seawater_m: number;
@@ -25,7 +28,7 @@ function divColor(v: number, vmax: number) {
 }
 
 function TimeChart({ title, unit, times, ti, series, onSeek, height = 170 }: {
-  title: string; unit: string; times: string[]; ti: number; height?: number; onSeek: (k: number) => void;
+  title: string; unit: string; times: string[]; ti: number; /* fractional */ height?: number; onSeek: (k: number) => void;
   series: { y: number[]; color: string; width?: number; label: string }[];
 }) {
   const W = 600, H = height, mL = 60, mR = 10, mT = 10, mB = 26, T = times.length;
@@ -50,7 +53,11 @@ function TimeChart({ title, unit, times, ti, series, onSeek, height = 170 }: {
       <svg viewBox={`0 0 ${W} ${H}`} onClick={seek as any} role="img" aria-label={`${title} versus time`}>
         {yt.map((v) => <g><line x1={mL} x2={W - mR} y1={Y(v)} y2={Y(v)} class="grid" stroke-width={v === 0 ? 1.4 : 1} /><text x={mL - 6} y={Y(v) + 4} text-anchor="end">{v}</text></g>)}
         {xt.map(([k, t]) => <text x={X(k)} y={H - 6} text-anchor="middle">{+t.slice(11, 13) === 0 ? `${+t.slice(8, 10)} Mar` : t.slice(11, 13) + 'h'}</text>)}
-        {series.map((s) => <polyline points={s.y.map((v, k) => `${X(k).toFixed(1)},${Y(v).toFixed(1)}`).join(' ')} fill="none" stroke={s.color} stroke-width={s.width ?? 1.4} />)}
+        {series.map((s) => {
+          const key = `${lo},${hi},${H}`; let c = ptsCache.get(s.y);
+          if (!c || c.key !== key) { c = { key, pts: s.y.map((v, k) => `${X(k).toFixed(1)},${Y(v).toFixed(1)}`).join(' ') }; ptsCache.set(s.y, c); }
+          return <polyline points={c.pts} fill="none" stroke={s.color} stroke-width={s.width ?? 1.4} />;
+        })}
         <line x1={X(ti)} x2={X(ti)} y1={mT} y2={H - mB} class="cursor" />
       </svg>
     </figure>
@@ -60,9 +67,9 @@ function TimeChart({ title, unit, times, ti, series, onSeek, height = 170 }: {
 export default function CableExplorer() {
   const [d, setD] = useState<Data | null>(null);
   const [coast, setCoast] = useState<number[][][]>([]);
-  const [ti, setTi] = useState(0);
+  const { tf, setTf, ti, playing, setPlaying } = useTimeline(d?.times.length ?? 0, 40);
+  const setTi = (k: number) => setTf(k);
   const [sel, setSel] = useState(1);
-  const [playing, setPlaying] = useState(false);
   const [err, setErr] = useState('');
 
   useEffect(() => {
@@ -74,11 +81,6 @@ export default function CableExplorer() {
         setTi(k); setSel(sv.indexOf(Math.max(...sv)));
       }).catch(() => setErr('Could not load the data file.'));
   }, []);
-  useEffect(() => {
-    if (!playing || !d) return;
-    const id = setInterval(() => setTi((t) => (t + 3) % d.times.length), 80);
-    return () => clearInterval(id);
-  }, [playing, d]);
 
   const vmax = useMemo(() => d ? Math.max(...d.sections.flatMap((s) => s.v.map(Math.abs))) : 1, [d]);
   if (err) return <p class="muted">{err}</p>;
@@ -88,6 +90,8 @@ export default function CableExplorer() {
   const peak = (() => { const a = d.v_cable.map(Math.abs); return a.indexOf(Math.max(...a)); })();
   const seek = (k: number) => { setPlaying(false); setTi(k); };
   const totalKm = d.sections.reduce((a, x) => a + x.length_km, 0);
+  const [i0, i1, u] = blend(tf, T);
+  const vAt = (x: Section) => lerp(x.v[i0], x.v[i1], u); // map and bars blend between frames
 
   // map: equirectangular, North Atlantic
   const lon0 = -80, lon1 = 0, lat0 = 33, lat1 = 56;
@@ -121,7 +125,7 @@ export default function CableExplorer() {
               <g class="cv-sec" onClick={() => setSel(i)}>
                 <line x1={x0} y1={y0} x2={x1} y2={y1} stroke="transparent" stroke-width="18" />
                 {i === sel && <line x1={x0} y1={y0} x2={x1} y2={y1} class="cv-halo" stroke-width="11" />}
-                <line x1={x0} y1={y0} x2={x1} y2={y1} stroke={divColor(x.v[ti], vmax)} stroke-width="5.5" stroke-linecap="round" />
+                <line x1={x0} y1={y0} x2={x1} y2={y1} stroke={divColor(vAt(x), vmax)} stroke-width="5.5" stroke-linecap="round" />
               </g>
             );
           })}
@@ -148,7 +152,7 @@ export default function CableExplorer() {
 
         <div class="fx-play">
           <button class="icon-btn" onClick={() => setPlaying(!playing)} aria-label={playing ? 'Pause' : 'Play'}>{playing ? '❚❚' : '▶'}</button>
-          <input type="range" min={0} max={T - 1} step={1} value={ti} onInput={(e) => seek(+(e.target as HTMLInputElement).value)} aria-label="Time" />
+          <input type="range" min={0} max={T - 1} step="any" value={tf} onInput={(e) => { setPlaying(false); setTf(+(e.target as HTMLInputElement).value); }} aria-label="Time" />
           <button class="linkish small" onClick={() => seek(peak)}>Largest voltage</button>
         </div>
       </div>
@@ -165,7 +169,7 @@ export default function CableExplorer() {
       </p>
 
       <div class="cv-grid">
-        <TimeChart title="Cable voltage" unit="V" times={d.times} ti={ti} onSeek={seek} height={190}
+        <TimeChart title="Cable voltage" unit="V" times={d.times} ti={tf} onSeek={seek} height={190}
           series={[
             { y: d.v_cable, color: 'var(--text)', width: 2, label: 'end to end' },
             { y: d.u_west, color: C.a, label: 'west end' },
@@ -177,7 +181,7 @@ export default function CableExplorer() {
             <line x1={bL} x2={BW - 8} y1={BY(0)} y2={BY(0)} class="grid" stroke-width="1.4" />
             {[-vmax, vmax].map((v) => <text x={bL - 6} y={BY(v) + 4} text-anchor="end">{Math.round(v)}</text>)}
             {d.sections.map((x, i) => {
-              const v = x.v[ti], y = BY(Math.max(0, v)), h = Math.abs(BY(v) - BY(0));
+              const v = vAt(x), y = BY(Math.max(0, v)), h = Math.abs(BY(v) - BY(0));
               return (
                 <g class="cv-bar" onClick={() => setSel(i)}>
                   <rect x={bL + i * bw} y={bT} width={bw} height={BH - bT - bB} fill="transparent" />
@@ -188,9 +192,9 @@ export default function CableExplorer() {
             })}
           </svg>
         </figure>
-        <TimeChart title={`Magnetic field change at ${s.station}`} unit="nT" times={d.times} ti={ti} onSeek={seek}
+        <TimeChart title={`Magnetic field change at ${s.station}`} unit="nT" times={d.times} ti={tf} onSeek={seek}
           series={[{ y: st.dx_nt, color: C.c, label: 'north (X)' }, { y: st.dy_nt, color: C.d, label: 'east (Y)' }]} />
-        <TimeChart title={`Electric field along ${s.id}`} unit="mV/km" times={d.times} ti={ti} onSeek={seek}
+        <TimeChart title={`Electric field along ${s.id}`} unit="mV/km" times={d.times} ti={tf} onSeek={seek}
           series={[{ y: s.ex_mv_km, color: C.c, label: 'north (Ex)' }, { y: s.ey_mv_km, color: C.d, label: 'east (Ey)' }]} />
       </div>
       <p class="small muted">Times are UT, 13 March 00:00 to 14 March 12:00, 1989. Click any chart to jump. The cable is {Math.round(totalKm).toLocaleString('en-US')} km long in the model, split into {d.sections.length} sections.</p>

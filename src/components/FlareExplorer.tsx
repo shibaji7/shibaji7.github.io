@@ -1,5 +1,6 @@
 /** @jsxImportSource preact */
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useTimeline, blend } from '../lib/useTimeline';
 
 interface Meta {
   event: string; times: string[]; flux_wm2: number[]; peak_index: number;
@@ -30,6 +31,16 @@ const flareClass = (f: number) => {
   return `${cls[0]}${(Math.floor((f / (cls[1] as number)) * 10 + 1e-9) / 10).toFixed(1)}`; // NOAA truncates, X9.36 -> X9.3
 };
 const hhmm = (iso: string) => iso.slice(11, 16);
+// Subsolar point from the NOAA general solar-position formulas (declination, equation of time); ~0.1° accuracy.
+function subsolar(d: Date): [number, number] {
+  const y0 = Date.UTC(d.getUTCFullYear(), 0, 1), days = (d.getTime() - y0) / 864e5;
+  const g = (2 * Math.PI / 365) * days;
+  const decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  const eot = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g)); // minutes
+  const utMin = d.getUTCHours() * 60 + d.getUTCMinutes() + d.getUTCSeconds() / 60;
+  let lon = -(utMin + eot - 720) / 4; lon = ((lon + 540) % 360) - 180;
+  return [(decl * 180) / Math.PI, lon];
+}
 const ll = (lat: number, lon: number) => `${Math.abs(lat)}°${lat >= 0 ? 'N' : 'S'} ${Math.abs(lon)}°${lon >= 0 ? 'E' : 'W'}`;
 const niceMax = (v: number) => { const steps = [1, 2, 3, 5, 10, 20, 30, 50, 60, 100, 150, 200]; return steps.find((s) => s >= v) ?? Math.ceil(v); };
 
@@ -39,8 +50,8 @@ export default function FlareExplorer() {
   const [model, setModel] = useState('xrap');
   const [freq, setFreq] = useState(10);
   const [cube, setCube] = useState<Uint8Array | null>(null);
-  const [ti, setTi] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  const { tf, setTf, ti, playing, setPlaying } = useTimeline(meta?.times.length ?? 0, 8);
+  const setTi = (k: number) => setTf(k);
   const [pick, setPick] = useState<[number, number]>([20, 30]); // lat, lon
   const [err, setErr] = useState('');
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -62,12 +73,6 @@ export default function FlareExplorer() {
       const a = new Uint8Array(b); cache.current.set(key, a); setCube(a);
     }).catch(() => setErr('Could not load the absorption data.'));
   }, [meta, key]);
-
-  useEffect(() => {
-    if (!playing || !meta) return;
-    const id = setInterval(() => setTi((t) => (t + 1) % meta.times.length), 120);
-    return () => clearInterval(id);
-  }, [playing, meta]);
 
   const nLat = meta?.lats.length ?? 0, nLon = meta?.lons.length ?? 0;
   const vmax = meta ? niceMax(Math.min(meta.peak_db[key] ?? 1, meta.db_cap)) : 1;
@@ -103,16 +108,28 @@ export default function FlareExplorer() {
       ctx.fillStyle = css.getPropertyValue('--surface-2').trim() || '#eef1f6';
       ctx.fillRect(0, 0, w, h);
       if (cube) {
-        const img = new ImageData(nLon, nLat);
-        const o = ti * nLat * nLon;
-        for (let i = 0; i < nLat; i++) for (let j = 0; j < nLon; j++) {
-          const db = decode(cube[o + i * nLon + j]);
-          const p = ((nLat - 1 - i) * nLon + j) * 4; // north up
-          if (db < 0.05) { img.data[p + 3] = 0; continue; }
-          const [r, g, b] = ramp(Math.sqrt(Math.min(db, vmax) / vmax));
-          img.data[p] = r; img.data[p + 1] = g; img.data[p + 2] = b; img.data[p + 3] = 235;
+        // Display-only smoothing: bilinear between 4° grid points, linear between 2-min frames.
+        const U = 4, OW = nLon * U, OH = nLat * U, N = nLat * nLon, T = meta.times.length;
+        const [t0, t1, u] = blend(tf, T), o0 = t0 * N, o1 = t1 * N;
+        const lut = new Float32Array(256); for (let k = 0; k < 256; k++) lut[k] = decode(k);
+        const val = (i: number, j: number) => {
+          const q = i * nLon + ((j % nLon) + nLon) % nLon;
+          return lut[cube[o0 + q]] * (1 - u) + lut[cube[o1 + q]] * u;
+        };
+        const img = new ImageData(OW, OH);
+        for (let y = 0; y < OH; y++) {
+          const gi = Math.max(0, Math.min(nLat - 1, (nLat - 1) - ((y + 0.5) / U - 0.5))); // north up
+          const i0 = Math.min(nLat - 2, Math.floor(gi)), fi = gi - i0;
+          for (let x = 0; x < OW; x++) {
+            const gj = (x + 0.5) / U - 0.5, j0 = Math.floor(gj), fj = gj - j0;
+            const db = (val(i0, j0) * (1 - fj) + val(i0, j0 + 1) * fj) * (1 - fi) + (val(i0 + 1, j0) * (1 - fj) + val(i0 + 1, j0 + 1) * fj) * fi;
+            const p = (y * OW + x) * 4;
+            if (db < 0.02) continue;
+            const [r, g, b] = ramp(Math.sqrt(Math.min(db, vmax) / vmax));
+            img.data[p] = r; img.data[p + 1] = g; img.data[p + 2] = b; img.data[p + 3] = Math.round(235 * Math.min(1, db / 0.3));
+          }
         }
-        const off = document.createElement('canvas'); off.width = nLon; off.height = nLat;
+        const off = document.createElement('canvas'); off.width = OW; off.height = OH;
         off.getContext('2d')!.putImageData(img, 0, 0);
         ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
         ctx.drawImage(off, 0, 0, w, h);
@@ -129,7 +146,10 @@ export default function FlareExplorer() {
       }
       ctx.globalAlpha = 1;
       // subsolar point
-      const sx = X(meta.subsolar.lon[ti]), sy = Y(meta.subsolar.lat[ti]);
+      const [s0, s1, su] = blend(tf, meta.times.length);
+      const tms = Date.parse(meta.times[s0]) + (Date.parse(meta.times[s1]) - Date.parse(meta.times[s0])) * su;
+      const [slat, slon] = subsolar(new Date(tms));
+      const sx = X(slon), sy = Y(slat);
       ctx.strokeStyle = '#f2b24c'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sx, sy, 6, 0, Math.PI * 2); ctx.stroke();
       // picked location
       const px = X(meta.lons[pj]), py = Y(meta.lats[pi]);
@@ -139,7 +159,7 @@ export default function FlareExplorer() {
     draw();
     window.addEventListener('resize', draw); window.addEventListener('themechange', draw);
     return () => { window.removeEventListener('resize', draw); window.removeEventListener('themechange', draw); };
-  }, [meta, cube, ti, coast, pi, pj, vmax]);
+  }, [meta, cube, tf, coast, pi, pj, vmax]);
 
   const onMap = (e: MouseEvent) => {
     const cv = canvasRef.current!; const r = cv.getBoundingClientRect();
@@ -192,11 +212,11 @@ export default function FlareExplorer() {
           <span class="small muted">0</span>
           <span class="bar" style={{ background: `linear-gradient(90deg, ${[0, .25, .5, .75, 1].map((t) => `rgb(${ramp(t).join(',')})`).join(',')})` }} />
           <span class="small muted">{vmax}{(meta.peak_db[key] ?? 0) > vmax ? '+' : ''} dB</span>
-          <span class="small muted fx-hint">Colour scale is square-root. Click the map to pick a location. ◯ = subsolar point.</span>
+          <span class="small muted fx-hint">Colour scale is square-root; shading is interpolated between 4° grid points. Click the map to pick a location. ◯ = subsolar point.</span>
         </div>
         <div class="fx-play">
           <button class="icon-btn" onClick={() => setPlaying(!playing)} aria-label={playing ? 'Pause' : 'Play'}>{playing ? '❚❚' : '▶'}</button>
-          <input type="range" min={0} max={T - 1} step={1} value={ti} onInput={(e) => { setPlaying(false); setTi(+(e.target as HTMLInputElement).value); }} aria-label="Time" />
+          <input type="range" min={0} max={T - 1} step="any" value={tf} onInput={(e) => { setPlaying(false); setTf(+(e.target as HTMLInputElement).value); }} aria-label="Time" />
           <button class="linkish small" onClick={() => { setPlaying(false); setTi(meta.peak_index); }}>Flare peak</button>
         </div>
       </div>
@@ -210,7 +230,7 @@ export default function FlareExplorer() {
             ))}
             {ticks.map(([k, t]) => <text x={xs(k)} y={H - 6} text-anchor="middle">{hhmm(t)}</text>)}
             <polyline points={meta.flux_wm2.map((v, k) => `${xs(k)},${yf(v)}`).join(' ')} class="line-flux" />
-            <line x1={xs(ti)} x2={xs(ti)} y1={mT} y2={H - mB} class="cursor" />
+            <line x1={xs(tf)} x2={xs(tf)} y1={mT} y2={H - mB} class="cursor" />
           </svg>
         </figure>
         <figure class="card fx-chart">
@@ -221,7 +241,7 @@ export default function FlareExplorer() {
             ))}
             {ticks.map(([k, t]) => <text x={xs(k)} y={H - 6} text-anchor="middle">{hhmm(t)}</text>)}
             {series.length > 0 && <polyline points={series.map((v, k) => `${xs(k)},${ys(v)}`).join(' ')} class="line-abs" />}
-            <line x1={xs(ti)} x2={xs(ti)} y1={mT} y2={H - mB} class="cursor" />
+            <line x1={xs(tf)} x2={xs(tf)} y1={mT} y2={H - mB} class="cursor" />
           </svg>
         </figure>
       </div>

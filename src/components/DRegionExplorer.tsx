@@ -1,5 +1,6 @@
 /** @jsxImportSource preact */
 import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useTimeline, blend, lerpArr } from '../lib/useTimeline';
 
 interface Data {
   event: string; freq_mhz: number; alts_km: number[]; times: string[]; flux_wm2: number[];
@@ -53,9 +54,9 @@ function Profile({ title, unit, alts, series, xlog, xmin, xmax }: {
 
 export default function DRegionExplorer() {
   const [d, setD] = useState<Data | null>(null);
-  const [ti, setTi] = useState(0);
+  const { tf, setTf, ti, playing, setPlaying } = useTimeline(d?.times.length ?? 0, 6);
+  const setTi = (k: number) => setTf(k);
   const [form, setForm] = useState('ah_sn');
-  const [playing, setPlaying] = useState(false);
   const [err, setErr] = useState('');
 
   useEffect(() => {
@@ -63,11 +64,6 @@ export default function DRegionExplorer() {
       setD(j); setTi(j.flux_wm2.indexOf(Math.max(...j.flux_wm2)));
     }).catch(() => setErr('Could not load the data file.'));
   }, []);
-  useEffect(() => {
-    if (!playing || !d) return;
-    const id = setInterval(() => setTi((t) => (t + 1) % d.times.length), 150);
-    return () => clearInterval(id);
-  }, [playing, d]);
 
   const ranges = useMemo(() => {
     if (!d) return null;
@@ -87,6 +83,8 @@ export default function DRegionExplorer() {
   const T = d.times.length;
   const f = FORMS.find((x) => x.id === form)!;
   const peak = d.flux_wm2.indexOf(Math.max(...d.flux_wm2));
+  const [i0, i1, u] = blend(tf, T);
+  const at = (a: number[][]) => lerpArr(a[i0], a[i1], u); // profiles blended between 2-min frames
 
   // time-series panel (flux + beta)
   const W = 600, H = 200, mL = 50, mR = 80, mT = 12, mB = 32;
@@ -132,12 +130,12 @@ export default function DRegionExplorer() {
             <polyline points={d.beta_db[x.id].map((v, k) => `${xs(k)},${yb(v)}`).join(' ')} fill="none"
               stroke={x.color} stroke-width={x.id === form ? 2.4 : 1.1} opacity={x.id === form ? 1 : 0.55} />
           ))}
-          <line x1={xs(ti)} x2={xs(ti)} y1={mT} y2={H - mB} class="cursor" />
+          <line x1={xs(tf)} x2={xs(tf)} y1={mT} y2={H - mB} class="cursor" />
         </svg>
         <p class="small muted" style="margin:4px 0 0">Grey: GOES X-ray flux (left axis, W m⁻², log). Coloured: 30 MHz column absorption for each formulation (right axis). Click to jump.</p>
         <div class="fx-play">
           <button class="icon-btn" onClick={() => setPlaying(!playing)} aria-label={playing ? 'Pause' : 'Play'}>{playing ? '❚❚' : '▶'}</button>
-          <input type="range" min={0} max={T - 1} step={1} value={ti} onInput={(e) => { setPlaying(false); setTi(+(e.target as HTMLInputElement).value); }} aria-label="Time" />
+          <input type="range" min={0} max={T - 1} step="any" value={tf} onInput={(e) => { setPlaying(false); setTf(+(e.target as HTMLInputElement).value); }} aria-label="Time" />
           <button class="linkish small" onClick={() => { setPlaying(false); setTi(peak); }}>Flare peak</button>
         </div>
       </div>
@@ -146,15 +144,15 @@ export default function DRegionExplorer() {
         <Profile title="Electron density" unit="m⁻³ (log)" alts={d.alts_km} xlog xmin={ranges.ne[0]} xmax={ranges.ne[1]}
           series={[
             { x: d.log10_ne_m3[0], color: 'var(--muted)', dash: '4 3', width: 1.4 },
-            { x: d.log10_ne_m3[ti], color: f.color, width: 2.2 },
+            { x: at(d.log10_ne_m3), color: f.color, width: 2.2 },
           ]} />
         <Profile title="Collision frequency" unit="s⁻¹ (log)" alts={d.alts_km} xlog xmin={ranges.nu[0]} xmax={ranges.nu[1]}
-          series={FORMS.map((x) => ({ x: d.log10_nu_s1[x.nu][ti], color: x.color, width: x.id === form ? 2.4 : 1.1 }))} />
+          series={FORMS.map((x) => ({ x: at(d.log10_nu_s1[x.nu]), color: x.color, width: x.id === form ? 2.4 : 1.1 }))} />
         <Profile title="Absorption rate" unit="dB/km" alts={d.alts_km} xmin={0} xmax={ranges.k[1]}
           series={[
             { x: d.kappa_db_km[form][0], color: 'var(--muted)', dash: '4 3', width: 1.4 },
-            ...FORMS.filter((x) => x.id !== form).map((x) => ({ x: d.kappa_db_km[x.id][ti], color: x.color, width: 1, dash: '2 3' })),
-            { x: d.kappa_db_km[form][ti], color: f.color, width: 2.4 },
+            ...FORMS.filter((x) => x.id !== form).map((x) => ({ x: at(d.kappa_db_km[x.id]), color: x.color, width: 1, dash: '2 3' })),
+            { x: at(d.kappa_db_km[form]), color: f.color, width: 2.4 },
           ]} />
       </div>
       <p class="small muted">Altitude in km on the vertical axes. Dashed grey = {hhmm(d.times[0])} UT, before the flare. Solid = selected time and formulation.</p>
