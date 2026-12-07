@@ -23,8 +23,8 @@ export const EXPLORERS: Explorer[] = [
     href: '/explore/d-region.html', source: 'Code: raidpy',
   },
   {
-    id: 'cable-voltage', title: 'Submarine cable voltage', icon: 'bolt', tone: 'red', status: 'planned',
-    summary: 'Choose a cable segment and a published storm event; see the magnetic field input next to the induced voltage.',
+    id: 'cable-voltage', title: 'Submarine cable voltage', icon: 'bolt', tone: 'red', status: 'live',
+    summary: 'The TAT-8 trans-Atlantic cable in the March 1989 storm: magnetic field, seafloor electric field and induced voltage, section by section, from SCUBAS.',
     href: '/explore/cable-voltage.html', source: 'Code: SCUBAS · Data: ground magnetometers',
   },
 ];

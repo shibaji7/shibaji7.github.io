@@ -32,16 +32,12 @@ updated first (see "Go-live steps").
 
 ## Next
 
-1. **Explorer: Submarine cable voltage (SCUBAS).** Status `planned` in `src/data/explorers.ts`.
-   - Candidate event: **March 1989 storm, TAT-8 trans-Atlantic cable**. This is SCUBAS's own
-     example (`~/Research/CodeBase/SCUBAS/examples/network_1989.py`, data in
-     `examples/datasets/1989`, tutorial `docs/tutorial/1989.md`) and is published
-     (Chakraborty et al. 2022, Space Weather). SCUBAS is at commit `dd4ee93` (v0.2.0).
-   - To do: `tools/explorers/cable_voltage.py` (run SCUBAS, export B-field input, per-section
-     E-field and cable voltage to `public/data/cable-voltage/`), `src/components/CableExplorer.tsx`,
-     `src/pages/explore/cable-voltage.astro`, flip status to `live`.
-   - Not allowed: the Oct 2024 storm study (unpublished) and the Google / Meta / AJC cable
-     studies (`clearance = "embargo"` in `~/Claude-LinkedIn/knowledge/projects.toml`).
+1. **Explorer: Submarine cable voltage (SCUBAS): done** (2026-12-06, committed on `main`).
+   TAT-8 trans-Atlantic cable, 13–14 March 1989 storm, SCUBAS 0.2.0 (`dd4ee93`) run through its own
+   `examples/network_1989.py`. Data: `tools/explorers/cable_voltage.py` → `public/data/cable-voltage/tat8_1989.json`.
+   Largest end-to-end voltage in the window: −373 V at 01:36 UT on 14 March (sign as in SCUBAS's figure).
+   Not allowed in this explorer: the Oct 2024 storm study (unpublished) and the Google / Meta / AJC
+   cable studies (embargo).
 2. **Publisher update: done** on Claude-LinkedIn branch `drafts/site-astro` (`044d7a4`, not pushed yet). 42 tests pass; a test article rendered into this site builds to `/blog/<slug>.html` with OG image, canonical and generator tags, and the link check is clean.
 3. **Go live** (see below).
 

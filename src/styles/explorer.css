@@ -47,3 +47,22 @@
 .dr-panel svg { width: 100%; height: auto; margin-top: 6px; }
 @media (min-width: 768px) { .dr-ts text { font-size: 8px; } }
 @media (max-width: 640px) { .dr-ts text { font-size: 20px; } }
+/* Cable voltage explorer */
+.cv-map { cursor: default; background: var(--surface); }
+.cv-sea { fill: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
+.cv-coast { fill: none; stroke: var(--border-strong); stroke-width: 1; }
+.cv-sec { cursor: pointer; }
+.cv-halo { stroke: var(--text); opacity: .25; stroke-linecap: round; }
+.cv-stn path { fill: var(--muted); }
+.cv-stn.on path { fill: var(--text); }
+.cv-stn text, .cv-seclabel { font-size: 12px; fill: var(--muted); font-family: var(--sans); font-weight: 600; }
+.cv-stn.on text, .cv-seclabel { fill: var(--text); }
+.cv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
+@media (max-width: 767px) { .cv-grid { grid-template-columns: minmax(0, 1fr); } }
+.cv-cap { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.cv-keys { display: inline-flex; gap: 10px; margin-left: auto; color: var(--muted); }
+.cv-keys i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+.cv-bar { cursor: pointer; }
+@media (max-width: 640px) { .cv-stn text, .cv-seclabel { font-size: 16px; } .cv-secs { grid-template-columns: repeat(3, 1fr) !important; } .cv-secs button { text-align: center !important; border-left: 0 !important; } .cv-secs button:nth-child(-n+3) { border-top: 0 !important; } .cv-secs button:nth-child(n+3) { border-top: 1px solid var(--border); } }
+.fx-prov code { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .cv-stn text, .cv-seclabel { font-size: 24px; } .cv-legend .bar, .fx-legend .bar { width: 96px; } .cv-chart text { font-size: 22px; } }

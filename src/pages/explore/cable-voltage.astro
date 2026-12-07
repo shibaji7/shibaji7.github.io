@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import CableExplorer from '../../components/CableExplorer.tsx';
+import '../../styles/explorer.css';
+---
+<Base title="Submarine cable voltage in the March 1989 storm" description="The voltage induced along the TAT-8 trans-Atlantic cable during the geomagnetic storm of 13–14 March 1989, computed with SCUBAS from magnetometer records at Fredericksburg, St. John's and Hartland.">
+  <div class="wrap">
+    <header class="page-head narrow" style="max-width:820px">
+      <div class="crumbs"><a href="/explore.html">Explore</a> /</div>
+      <h1>Submarine cable voltage in a geomagnetic storm</h1>
+      <p class="lede">A fibre-optic cable carries light, but a copper conductor along it powers the repeaters, and a geomagnetic storm induces a voltage along that conductor. This explorer shows the voltage SCUBAS computes for the TAT-8 trans-Atlantic cable during the storm of 13–14 March 1989, from three land magnetometers and a layered model of the Earth under each part of the route.</p>
+    </header>
+    <CableExplorer client:visible />
+    <div class="narrow prose" style="margin-top:28px;max-width:820px">
+      <h2>How to read it</h2>
+      <p>Read the charts from the magnetic field upward. A changing magnetic field drives an electric field in the conducting Earth and ocean. Integrated along each section of the cable, that field gives a voltage (the bar chart), and the sections add up to the end-to-end voltage the power-feed equipment sees (the cable voltage chart).</p>
+      <p>The same magnetic change gives a much stronger electric field on the shallow continental shelves (CS-W, CS-E) than under 4–5 km of seawater, because the conducting ocean shields the seafloor. The long deep-ocean sections still add up to large voltages because of their length.</p>
+      <p>These are model values. SCUBAS has been compared with the voltages recorded on TAT-8 in March 1989 and on TAT-1 in February 1958 (Boteler et al., 2024; Chakraborty et al., 2026); the model does less well for fast, wave-like variations and when a single magnetometer has to represent the whole route, as in the 1958 case.</p>
+    </div>
+  </div>
+</Base>
