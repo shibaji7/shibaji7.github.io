@@ -10,7 +10,8 @@ Last updated: 2026-12-06.
 | | |
 |---|---|
 | Branch | `overhaul-astro` (local only; **not pushed**, not merged) |
-| Live site | still the old hand-written site on `master` at shibaji7.github.io |
+| Live site | still the old hand-written site on `master`, now served at **shibajichakraborty.science** (since 2026-12-06, commit `f9e58a1`); shibaji7.github.io redirects there |
+| Backup | the old site as it was before the domain change: branch `legacy-site` (`7da608a`, pushed) |
 | New domain | `shibajichakraborty.science` (Cloudflare Registrar), set as `cname` in `deploy.yml` |
 | Preview | `make preview`, then http://localhost:4321 (`make stop` to stop) |
 | Checks | `make check` (build plus internal link and anchor check); `make check-external` |
@@ -51,9 +52,9 @@ updated first (see "Go-live steps").
    `SCISTUDIO_SITE_URL` = `https://shibajichakraborty.science`.
    Tests: `conda activate scistudio && PYTHONPATH=py python -m pytest -q tests`.
 2. Shibaji reviews and merges `overhaul-astro` into `main`, then `make sync` (pushes `main:master`).
-3. Cloudflare DNS, all "DNS only": A `@` → 185.199.108.153, .109, .110, .111; AAAA `@` →
+3. Done 2026-12-06 (records added; switch them to "DNS only" if still Proxied). Cloudflare DNS, all "DNS only": A `@` → 185.199.108.153, .109, .110, .111; AAAA `@` →
    2606:50c0:8000::153 … 8003::153; CNAME `www` → `shibaji7.github.io`.
-4. GitHub repo → Settings → Pages: confirm custom domain, then tick **Enforce HTTPS**.
+4. Custom domain is set (via `cname:` in `deploy.yml`). Once GitHub has issued its certificate, tick **Enforce HTTPS** in repo Settings → Pages.
 
 ## Open questions for Shibaji
 
