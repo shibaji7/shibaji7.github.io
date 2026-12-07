@@ -40,18 +40,18 @@ updated first (see "Go-live steps").
      `src/pages/explore/cable-voltage.astro`, flip status to `live`.
    - Not allowed: the Oct 2024 storm study (unpublished) and the Google / Meta / AJC cable
      studies (`clearance = "embargo"` in `~/Claude-LinkedIn/knowledge/projects.toml`).
-2. **Publisher update** in `~/Claude-LinkedIn` on a `drafts/*` branch (see below).
+2. **Publisher update: done** on Claude-LinkedIn branch `drafts/site-astro` (`044d7a4`, not pushed yet). 42 tests pass; a test article rendered into this site builds to `/blog/<slug>.html` with OG image, canonical and generator tags, and the link check is clean.
 3. **Go live** (see below).
 
 ## Go-live steps (in order)
 
-1. `site.py` writes `src/content/writing/<slug>.md` (frontmatter: `title, dek, date, tags,
+1. Done (`drafts/site-astro`, needs push + PR + merge in Claude-LinkedIn). `site.py` writes `src/content/writing/<slug>.md` (frontmatter: `title, dek, date, tags,
    series, builds_on, related, image, image_alt, generator: scicomm-studio, linkedin_url`)
    and copies figures to `public/assets/img/blog/<slug>/`. Detect the Astro site by
    `astro.config.mjs`; keep the old renderer as the fallback. Base URL from env
    `SCISTUDIO_SITE_URL` = `https://shibajichakraborty.science`.
    Tests: `conda activate scistudio && PYTHONPATH=py python -m pytest -q tests`.
-2. Shibaji reviews and merges `overhaul-astro` into `main`, then `make sync` (pushes `main:master`).
+2. `main` is already merged into `overhaul-astro` (`a51d841`), so this is a fast-forward. Shibaji approves, then `overhaul-astro` goes into `main`, then `make sync` (pushes `main:master`).
 3. Done 2026-12-06 (records added; switch them to "DNS only" if still Proxied). Cloudflare DNS, all "DNS only": A `@` → 185.199.108.153, .109, .110, .111; AAAA `@` →
    2606:50c0:8000::153 … 8003::153; CNAME `www` → `shibaji7.github.io`.
 4. Custom domain is set (via `cname:` in `deploy.yml`). Once GitHub has issued its certificate, tick **Enforce HTTPS** in repo Settings → Pages.
