@@ -28,6 +28,8 @@ updated first (see "Go-live steps").
 |---|---|
 | `2059a16` | Astro rebuild: design system (light/dark, phone/tablet/desktop), nav and ⌘K search (Pagefind), Home, Research plus 6 theme pages, Publications explorer plus per-paper pages from `assets/pdf/papers.bib`, Software pages, Writing (4 essays ported), Teaching, CV, redirects for old `projects/R01…Da04.html` (Da04 generalised, no partner named), link checker, CI |
 | `bf45bd2` | **Explorer: Solar flare → HF absorption.** XRAP and DRAP2, 2017-09-06 X9.3 flare, 5–30 MHz maps. Data: `tools/explorers/flare_absorption.py` → `public/data/flare-absorption/`. Custom domain set |
+| `350571a` | **Explorer: Submarine cable voltage** (SCUBAS, TAT-8, March 1989). Live 2026-12-06 |
+| `6bd2042` | Smooth playback in all explorers (frame blending, gliding sliders); flare map interpolated between 4° grid points; subsolar marker from NOAA solar-position formulas. Live 2026-12-06 |
 | `1e69cee` | **Explorer: D-region profiles.** raidpy SWF pipeline, 2015-03-11 X2.2 flare over Ottawa, 30 MHz, four formulations. Data: `tools/explorers/d_region.py` → `public/data/d-region/profiles.json` |
 
 ## Next
