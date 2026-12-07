@@ -16,11 +16,29 @@ Last updated: 2026-12-06.
 | Preview | `make preview`, then http://localhost:4321 (`make stop` to stop) |
 | Checks | `make check` (server build plus internal link and anchor check); `make build-static` (GitHub Pages mirror); `make check-external` |
 
-**Publisher:** Claude-LinkedIn PR https://github.com/shibaji7/scicomm-studio/pull/3 must be merged before the next article is published.
+**Publisher:** Claude-LinkedIn PR https://github.com/shibaji7/scicomm-studio/pull/3 is merged (`858bb17`); the publisher writes Astro output for the new domain.
 
-(Historical note:) On the new site `blog.html` is built by Astro, so the
-SciComm Studio publisher (`~/Claude-LinkedIn/py/scistudio/site.py`) would break. It has to be
-updated first (see "Go-live steps").
+## Resume here (paused 2026-12-06)
+
+Live and pushed: the new site, four explorers plus the live GOES panel, the web admin
+(local only, `npm run dev` then `/keystatic`), five colour themes. Steps 1–2 of
+`PLATFORM-PLAN.md` are done.
+
+**Next for Claude, no server needed:** say "step 3".
+- Step 3: `research-api` repo (Caddy, Redis, XRAP service and tests), run locally with the website.
+- Step 4: SCUBAS and GeoPulse services; `/now` and parameterised explorer pages.
+- Step 5: `/contact` form (test mode) and Umami analytics.
+
+**Later, for Shibaji (steps 6–7, about 30–45 minutes), when steps 3–5 are done:**
+1. Hetzner account and payment method.
+2. Server: 2 vCPU / 4 GB, Ashburn, Ubuntu 24.04, with your SSH key; send Claude the IP. (Resize to 4 vCPU / 8 GB when raidpy is added.)
+3. Resend or Postmark account; add the DNS records it gives in Cloudflare.
+4. Cloudflare Turnstile site key (contact-form bot check).
+5. GitHub OAuth app (sign in to the admin on the live site).
+
+**Answers still needed:** contact-form email service and receiving inbox; OK to publish raidpy on GitHub;
+check the FRD/STJ/HAD station coordinates in the cable explorer.
+
 
 ## Done
 
