@@ -1,6 +1,9 @@
 # Plan: REST API server for Shibaji's research code
 
-Status: **draft for review** (2026-12-06). Nothing is built or bought yet.
+Status: **agreed with Shibaji 2026-12-06**; nothing built or bought yet.
+
+Decisions: server in **Ashburn, US**; API open to **anyone, rate-limited**; repository **public**;
+services **XRAP, SCUBAS, GeoPulse, raidpy, TRACE** (phased, see below).
 
 ## Goal
 
@@ -20,9 +23,11 @@ Browser ──► shibajichakraborty.science          static website (GitHub Pag
               Caddy  (HTTPS certificates, routing, rate limits, gzip)
                 ├─ /xrap/v1/...     FastAPI container  (xrap)
                 ├─ /scubas/v1/...   FastAPI container  (scubas)
-                ├─ /geopulse/v1/... FastAPI container  (later)
+                ├─ /geopulse/v1/... FastAPI container  (geopulse)
+                ├─ /raidpy/v1/...   FastAPI + worker  (raidpy; slow runs go through a job queue)
+                ├─ /trace/v1/...    see TRACE below
                 └─ /status          health of every service
-              Redis   (cache: GOES downloads, repeated requests)
+              Redis   (cache: GOES downloads, repeated requests; job queue for long runs)
 ```
 
 - **One container per package.** Each service pins its own package version and can be updated,
@@ -35,7 +40,7 @@ Browser ──► shibajichakraborty.science          static website (GitHub Pag
 
 | Item | Choice | Cost (approx., confirm at purchase) |
 |---|---|---|
-| Server | Hetzner Cloud, 2 vCPU / 4 GB, Ubuntu 24.04. Location: Ashburn, VA (closest to US users) or Falkenstein/Nuremberg (cheapest) | about €4–8 / month |
+| Server | Hetzner Cloud, Ashburn, VA, Ubuntu 24.04. Start at 2 vCPU / 4 GB for XRAP, SCUBAS, GeoPulse; resize to 4 vCPU / 8 GB when raidpy goes on (IRI + MSIS runs are CPU-heavy) | roughly €5–8 / month, then €12–20 (confirm at purchase) |
 | DNS | Cloudflare (already there): `api` A/AAAA → server IP, "DNS only" at first | free |
 | HTTPS | Caddy, automatic Let's Encrypt | free |
 | Images | GitHub Container Registry (ghcr.io) | free |
@@ -79,9 +84,28 @@ called, the data source, and the paper to cite. Same rule as the website: real c
   either a bundled event id or an uploaded 1-min magnetometer CSV (size and length capped) →
   per-section E-field and voltage, end potentials, total cable voltage.
 
-**Later (each needs its own check):** GeoPulse case studies; pynasonde ionogram processing
-(upload a file, get scaled parameters); raidpy when it is public; TRACE ray paths only as
-precomputed results (PHaRLAP itself is not redistributable).
+**GeoPulse** (public, PyPI)
+- `GET /geopulse/v1/earth-models` → built-in Earth conductivity models.
+- `GET /geopulse/v1/cases` and `GET /geopulse/v1/cases/{id}` → the published case studies in
+  `examples/case_studies` (Hydro-Québec 1989, Halloween 2003, Gannon 2024, …) with their source
+  papers. Exact endpoints follow GeoPulse's own `run`/`params` CLI once its API is reviewed.
+
+**raidpy** (marked public in projects.toml, but **not yet in git or on GitHub**)
+- `POST /raidpy/v1/swf` → submit a flare run (location, frequency, time window, formulation);
+  returns a job id. `GET /raidpy/v1/jobs/{id}` → status, then column absorption and the altitude
+  profiles (the D-region explorer, for any event). Runs take tens of seconds or more, so they go
+  through the Redis job queue with a worker container and a per-IP limit on queued jobs.
+- **Prerequisite:** put raidpy under git and publish it (it is marked public). A public API repo
+  cannot install unpublished code without publishing it inside the container image anyway.
+
+**TRACE / hfpytrace** (MIT, but ray tracing calls PHaRLAP through the **MATLAB Engine**)
+- Live ray tracing on the server needs MATLAB installed there and a licence that allows running
+  it as a web service; PHaRLAP's own terms also apply. Until that is settled:
+  `GET /trace/v1/library` and `GET /trace/v1/rays?...` serve **precomputed** ray-path sets
+  (run on Shibaji's machine with his licence), and any pure-Python parts of hfpytrace (e.g. the
+  FDTD examples) can run live after review.
+
+**Not in v1:** pynasonde (ionogram upload processing) can follow the same pattern later.
 
 ## Guard rails
 
@@ -103,7 +127,9 @@ precomputed results (PHaRLAP itself is not redistributable).
 | # | Who | What |
 |---|---|---|
 | 1 | Claude | Create `research-api` repo locally; XRAP service + tests; `docker compose up` works on this machine |
-| 2 | Claude | SCUBAS service + tests; Caddyfile; `/status`; provenance; limits |
+| 2 | Claude | SCUBAS and GeoPulse services + tests; Caddyfile; `/status`; provenance; limits |
+| 2b | Shibaji | raidpy: put it under git and publish it on GitHub (Claude can prepare the repo); TRACE: check whether your MATLAB licence allows server use |
+| 2c | Claude | raidpy service with job queue and worker; TRACE precomputed-library service |
 | 3 | Shibaji | Hetzner account, add SSH public key, create the server; tell Claude its IP |
 | 4 | Shibaji | Cloudflare: `api` A (and AAAA) record → server IP, DNS only |
 | 5 | Claude (with OK) | Bootstrap the server over SSH (user, firewall, Docker), first deploy, check HTTPS and docs pages |
@@ -119,9 +145,8 @@ precomputed results (PHaRLAP itself is not redistributable).
 - From a browser: `https://api.shibajichakraborty.science/xrap/docs` loads with a valid certificate;
   the live panel and explorers still work with the API stopped (fallback).
 
-## Decisions for Shibaji
+## Open questions for Shibaji
 
-1. Server location: Ashburn (US) or Germany (cheaper).
-2. Repository name and whether it is public (recommended: public, like the packages).
-3. Open the API to other sites and scripts, or to the website only.
-4. Which services first (recommended: XRAP, then SCUBAS).
+1. raidpy: OK to publish it on GitHub (needed before it can be served)?
+2. TRACE: does your MATLAB licence permit running it on a cloud server for public requests?
+   If not, v1 serves precomputed ray paths only.
