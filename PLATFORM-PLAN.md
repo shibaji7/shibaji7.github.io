@@ -77,7 +77,7 @@ api.shibajichakraborty.science
                 ├─ /scubas/v1/...   FastAPI container  (scubas)
                 ├─ /geopulse/v1/... FastAPI container  (geopulse)
                 ├─ /raidpy/v1/...   FastAPI + worker  (raidpy; slow runs go through a job queue)
-                ├─ /trace/v1/...    see TRACE below
+                ├─ /trace/v1/...    FastAPI + worker  (hfpytrace, pure-Python tracers only)
                 └─ /status          health of every service
               Redis   (cache: GOES downloads, repeated requests; job queue for long runs)
 ```
@@ -166,12 +166,19 @@ called, the data source, and the paper to cite. Same rule as the website: real c
 - **Prerequisite:** put raidpy under git and publish it (it is marked public). A public API repo
   cannot install unpublished code without publishing it inside the container image anyway.
 
-**TRACE / hfpytrace** (MIT, but ray tracing calls PHaRLAP through the **MATLAB Engine**)
-- Live ray tracing on the server needs MATLAB installed there and a licence that allows running
-  it as a web service; PHaRLAP's own terms also apply. Until that is settled:
-  `GET /trace/v1/library` and `GET /trace/v1/rays?...` serve **precomputed** ray-path sets
-  (run on Shibaji's machine with his licence), and any pure-Python parts of hfpytrace (e.g. the
-  FDTD examples) can run live after review.
+**TRACE / hfpytrace** (MIT) - **Python code only; no MATLAB and no PHaRLAP on the server**
+- The service installs hfpytrace's pure-Python parts: the 1-D and 2-D ray tracers
+  (`hfpytrace.model.rt1d`, `rt2d`), homing (`hfpytrace.homing`, finding launch angles that reach a
+  target), dispersion relations, and the FDTD solver (`hfpytrace.fdtd`). `pharlap.py`,
+  `plottrace.py` and the PHaRLAP-based 3-D tracer (`model/rt3d.py`) are left out, and the PHaRLAP
+  library download (`ensure_pharlap_lib`) is never called.
+- `POST /trace/v1/rays` → frequency, elevation/azimuth fan, location and time, background
+  ionosphere (IRI) → ray paths, ground range, group delay, virtual height.
+- `POST /trace/v1/homing` → transmitter and target → the propagation modes that connect them.
+- `POST /trace/v1/fdtd` (job queue) → small 2-D FDTD runs with capped grid size and run time.
+- Before launch: confirm the Python tracers' import path does not pull in `pharlap.py` or
+  `matlab` (an import test in CI enforces this), and compare one NVIS case with the existing
+  example output.
 
 **Not in v1:** pynasonde (ionogram upload processing) can follow the same pattern later.
 
@@ -208,7 +215,7 @@ called, the data source, and the paper to cite. Same rule as the website: real c
 | 8 | Claude (with OK) | Bootstrap the server (user, firewall, Docker), first deploy on `api.` and `stats.` only, check HTTPS |
 | 9 | Shibaji (with Claude) | Cut-over: Cloudflare apex and `www` records → server IP; check every old URL, then the publisher end to end |
 | 10 | Shibaji | Deploy secrets in GitHub so pushes deploy automatically |
-| 11 | Shibaji / Claude | raidpy published on GitHub, then its job-queue service; TRACE precomputed library (live only if MATLAB licence allows) |
+| 11 | Shibaji / Claude | raidpy published on GitHub, then its job-queue service; TRACE service on the pure-Python tracers (no MATLAB, no PHaRLAP) |
 | 12 | Claude | Uptime checks + ntfy alerts; failover runbook tested once; PROGRESS.md and README updated |
 
 ## Verification
@@ -230,5 +237,3 @@ called, the data source, and the paper to cite. Same rule as the website: real c
    inbox should receive messages (kept out of the page and the repo)?
 
 1. raidpy: OK to publish it on GitHub (needed before it can be served)?
-2. TRACE: does your MATLAB licence permit running it on a cloud server for public requests?
-   If not, v1 serves precomputed ray paths only.
