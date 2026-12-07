@@ -92,7 +92,7 @@ api.shibajichakraborty.science
 
 | Item | Choice | Cost (approx., confirm at purchase) |
 |---|---|---|
-| Server | Hetzner Cloud, Ashburn, VA, Ubuntu 24.04, **4 vCPU / 8 GB** (website + analytics database + APIs; raidpy runs are CPU-heavy). Hetzner backups add 20 % | roughly €12–20 / month (confirm at purchase) |
+| Server | Hetzner Cloud, Ashburn, VA, Ubuntu 24.04, **start at 2 vCPU / 4 GB** (website + analytics database + XRAP/SCUBAS/GeoPulse APIs). Resize to 4 vCPU / 8 GB when the CPU-heavy raidpy service is added (step 11; a few minutes of downtime). Hetzner backups add 20 % | small single-digit € / month to start, roughly €12–20 / month after resizing (confirm at purchase) |
 | Email delivery | Resend or Postmark free tier (domain verified in Cloudflare) | free at this volume |
 | Bot protection | Cloudflare Turnstile | free |
 | Backup site | GitHub Pages (static mirror of the pre-built pages) | free |
@@ -210,12 +210,12 @@ called, the data source, and the paper to cite. Same rule as the website: real c
 | 3 | Claude | `research-api` repo: Caddy, Redis, XRAP service + tests; compose runs the website and API together locally |
 | 4 | Claude | SCUBAS and GeoPulse services; `/now` and parameterised explorer pages using the XRAP API |
 | 5 | Claude | `/contact` with Turnstile and email delivery (test mode); Umami container |
-| 6 | Shibaji | Hetzner account, SSH key, create the 4 vCPU / 8 GB server in Ashburn; tell Claude its IP |
+| 6 | Shibaji | Hetzner account, SSH key, create a 2 vCPU / 4 GB server in Ashburn (resize at step 11); tell Claude its IP |
 | 7 | Shibaji | Accounts: Resend or Postmark (verify the domain with the DNS records they give), Cloudflare Turnstile site key; GitHub OAuth app for Keystatic (Claude walks through each) |
 | 8 | Claude (with OK) | Bootstrap the server (user, firewall, Docker), first deploy on `api.` and `stats.` only, check HTTPS |
 | 9 | Shibaji (with Claude) | Cut-over: Cloudflare apex and `www` records → server IP; check every old URL, then the publisher end to end |
 | 10 | Shibaji | Deploy secrets in GitHub so pushes deploy automatically |
-| 11 | Shibaji / Claude | raidpy published on GitHub, then its job-queue service; TRACE service on the pure-Python tracers (no MATLAB, no PHaRLAP) |
+| 11 | Shibaji / Claude | Resize the server to 4 vCPU / 8 GB; raidpy published on GitHub, then its job-queue service; TRACE service on the pure-Python tracers (no MATLAB, no PHaRLAP) |
 | 12 | Claude | Uptime checks + ntfy alerts; failover runbook tested once; PROGRESS.md and README updated |
 
 ## Verification
