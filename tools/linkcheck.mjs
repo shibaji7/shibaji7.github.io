@@ -38,7 +38,7 @@ for (const f of files) {
 }
 if (external) {
   for (const [url, from] of ext) {
-    if (/fonts\.(googleapis|gstatic)\.com|shibaji7\.github\.io/.test(url)) continue; // own site: covered by the internal check
+    if (/fonts\.(googleapis|gstatic)\.com|shibaji7\.github\.io|shibajichakraborty\.science/.test(url)) continue; // own site: covered by the internal check
     let code = 0;
     try { const r = await fetch(url, { method: 'GET', redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (linkcheck)' }, signal: AbortSignal.timeout(15000) }); code = r.status; } catch { code = -1; }
     const ok = (code >= 200 && code < 400) || code === 202;

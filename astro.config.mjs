@@ -2,8 +2,8 @@ import { defineConfig } from 'astro/config';
 import preact from '@astrojs/preact';
 import sitemap from '@astrojs/sitemap';
 
-// One place for the public base URL. Change it when the custom domain goes live.
-export const SITE_URL = process.env.SITE_URL || 'https://shibaji7.github.io';
+// One place for the public base URL (custom domain; shibaji7.github.io redirects here).
+export const SITE_URL = process.env.SITE_URL || 'https://shibajichakraborty.science';
 
 export default defineConfig({
   site: SITE_URL,

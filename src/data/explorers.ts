@@ -12,8 +12,8 @@ export const EXPLORERS: Explorer[] = [
     href: '/publications.html', source: 'Data: papers.bib',
   },
   {
-    id: 'flare-absorption', title: 'Solar flare → HF absorption', icon: 'sun', tone: 'amber', status: 'planned',
-    summary: 'Step through the 6 September 2017 X9.3 flare: GOES X-ray flux linked to 10 MHz absorption maps from the XRAP and DRAP2 models.',
+    id: 'flare-absorption', title: 'Solar flare → HF absorption', icon: 'sun', tone: 'amber', status: 'live',
+    summary: 'Step through the 6 September 2017 X9.3 flare: GOES X-ray flux linked to global 5–30 MHz absorption maps from the XRAP and DRAP2 models.',
     href: '/explore/flare-absorption.html', source: 'Code: XRAP · Data: GOES/XRS',
     image: '/assets/img/explore/goes_xrs_2017-09-06.png',
   },

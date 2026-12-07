@@ -1,4 +1,4 @@
-# shibaji7.github.io
+# shibajichakraborty.science
 
 Personal research website of Shibaji Chakraborty, built with [Astro](https://astro.build) (static output).
 
@@ -24,5 +24,5 @@ make check       # build + internal link/anchor check
 
 Old `projects/R01.html` … `Da04.html` URLs redirect to the matching research theme.
 
-Deploy: push to `master` → `.github/workflows/deploy.yml` builds and publishes `dist/` to `gh-pages`.
-The base URL is `SITE_URL` in `astro.config.mjs` (change it when the custom domain goes live).
+Deploy: push to `master` → `.github/workflows/deploy.yml` builds and publishes `dist/` to `gh-pages` with the custom domain `shibajichakraborty.science` (CNAME).
+The base URL is `SITE_URL` in `astro.config.mjs`.
