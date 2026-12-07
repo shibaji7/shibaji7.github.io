@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import LiveSun from '../../components/LiveSun.tsx';
+import '../../styles/explorer.css';
+---
+<Base title="The Sun's X-rays right now" description="Live GOES X-ray flux and flare class from NOAA, with an XRAP estimate of HF radio absorption across the dayside, updated every minute.">
+  <div class="wrap">
+    <header class="page-head narrow" style="max-width:820px">
+      <div class="crumbs"><a href="/explore.html">Explore</a> /</div>
+      <h1>The Sun's X-rays right now</h1>
+      <p class="lede">The live GOES X-ray record from NOAA, read by your browser every minute, and what XRAP says the current flux is doing to shortwave radio on the dayside. When a flare starts, the curve rises and the map lights up.</p>
+    </header>
+    <LiveSun client:load />
+    <div class="narrow prose" style="margin-top:28px;max-width:820px">
+      <h2>How to read it</h2>
+      <p>The flare class is set by the 0.1–0.8 nm flux: each letter (A, B, C, M, X) is ten times the one before. Flares of class M and above can cause shortwave fadeouts on the sunlit side of Earth within minutes, strongest where the Sun is overhead and at lower frequencies.</p>
+      <p>The map is a model estimate from the current flux, the same XRAP model as in the <a href="/explore/flare-absorption.html">2017 flare explorer</a>. Its colour scale is fixed at the level of an X1 flare, so a quiet Sun shows an almost empty map. That is the expected result, not a missing map.</p>
+    </div>
+  </div>
+</Base>

@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import PaperItem from '../components/PaperItem.astro';
 import PostItem from '../components/PostItem.astro';
+import LiveChip from '../components/LiveChip.tsx';
 import { THEMES } from '../data/themes';
 import { SOFTWARE } from '../data/software';
 import { loadPapers, journalArticles } from '../lib/bib';
@@ -17,6 +18,7 @@ const featured = SOFTWARE.filter((x) => ['scubas', 'xrap', 'pynasonde'].includes
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
+        <LiveChip client:idle />
         <p class="eyebrow">Space weather · ionosphere · HF radio</p>
         <h1>How solar flares, eclipses and geomagnetic storms change the ionosphere, and what that does to radio and the cables we depend on.</h1>
         <p class="who">Research Scientist, Space and Atmospheric Instrumentation Lab (SAIL) · Embry-Riddle Aeronautical University, Daytona Beach, FL</p>

@@ -198,3 +198,8 @@ dialog.search { --pagefind-ui-scale: .85; --pagefind-ui-primary: var(--accent); 
 .table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
 .table-scroll table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: .9rem; }
 .table-scroll th, .table-scroll td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+/* Live "Sun now" chip (home) */
+.live-chip { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--text-2); border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 5px 12px; margin-bottom: 14px; text-decoration: none; }
+.live-chip:hover { border-color: var(--border-strong); color: var(--text); }
+.live-chip i { width: 8px; height: 8px; border-radius: 50%; background: #1f9d55; flex: none; }
+.live-chip b { color: var(--text); }

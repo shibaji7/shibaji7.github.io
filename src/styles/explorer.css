@@ -66,3 +66,17 @@
 @media (max-width: 640px) { .cv-stn text, .cv-seclabel { font-size: 16px; } .cv-secs { grid-template-columns: repeat(3, 1fr) !important; } .cv-secs button { text-align: center !important; border-left: 0 !important; } .cv-secs button:nth-child(-n+3) { border-top: 0 !important; } .cv-secs button:nth-child(n+3) { border-top: 1px solid var(--border); } }
 .fx-prov code { overflow-wrap: anywhere; }
 @media (max-width: 640px) { .cv-stn text, .cv-seclabel { font-size: 24px; } .cv-legend .bar, .fx-legend .bar { width: 96px; } .cv-chart text { font-size: 22px; } }
+/* Live Sun panel */
+.live-class { font-size: 1.6rem !important; letter-spacing: .01em; }
+.live-stale { color: #bb3754; }
+.live-dot { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+.live-dot i { width: 8px; height: 8px; border-radius: 50%; background: #1f9d55; box-shadow: 0 0 0 3px color-mix(in srgb, #1f9d55 25%, transparent); animation: livepulse 2s ease-in-out infinite; }
+@keyframes livepulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .live-dot i { animation: none; } }
+.live-ts { cursor: crosshair; touch-action: pan-y; }
+.live-ts .live-band { font-weight: 700; fill: var(--text-2); }
+.live-flares { width: 100%; border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.live-flares th { text-align: left; font-weight: 500; color: var(--muted); border-bottom: 1px solid var(--border); padding: 4px 6px 6px 0; }
+.live-flares td { padding: 5px 6px 5px 0; border-bottom: 1px solid var(--border); }
+.cls-X { color: #bb3754; } .cls-M { color: #d98a1a; }
+@media (max-width: 640px) { .live-ts text { font-size: 20px; } .live-ts .live-band { font-size: 22px; } }

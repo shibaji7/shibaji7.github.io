@@ -7,6 +7,11 @@ export interface Explorer {
 
 export const EXPLORERS: Explorer[] = [
   {
+    id: 'live', title: 'The Sun right now', icon: 'sun', tone: 'amber', status: 'live',
+    summary: 'Live GOES X-ray flux and flare class from NOAA, refreshed every minute, with an XRAP map of the HF absorption it causes now.',
+    href: '/explore/live.html', source: 'Code: XRAP · Data: NOAA SWPC (live)',
+  },
+  {
     id: 'publications', title: 'Publications explorer', icon: 'chart', tone: 'blue', status: 'live',
     summary: 'Search and filter every paper by theme, year and authorship; papers-per-year chart.',
     href: '/publications.html', source: 'Data: papers.bib',
