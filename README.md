@@ -26,3 +26,5 @@ Old `projects/R01.html` … `Da04.html` URLs redirect to the matching research t
 
 Deploy: push to `master` → `.github/workflows/deploy.yml` builds and publishes `dist/` to `gh-pages` with the custom domain `shibajichakraborty.science` (CNAME).
 The base URL is `SITE_URL` in `astro.config.mjs`.
+
+Progress, next steps and backlog: see [PROGRESS.md](PROGRESS.md).

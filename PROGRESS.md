@@ -1,0 +1,92 @@
+# Website overhaul: progress tracker
+
+Read this first when picking the work back up. It records what is done, what is next,
+and the backlog of explorers, software pages and posts to add later.
+
+Last updated: 2026-12-06.
+
+## Where things stand
+
+| | |
+|---|---|
+| Branch | `overhaul-astro` (local only; **not pushed**, not merged) |
+| Live site | still the old hand-written site on `master` at shibaji7.github.io |
+| New domain | `shibajichakraborty.science` (Cloudflare Registrar), set as `cname` in `deploy.yml` |
+| Preview | `make preview`, then http://localhost:4321 (`make stop` to stop) |
+| Checks | `make check` (build plus internal link and anchor check); `make check-external` |
+
+**Do not merge to `master` yet.** On the new site `blog.html` is built by Astro, so the
+SciComm Studio publisher (`~/Claude-LinkedIn/py/scistudio/site.py`) would break. It has to be
+updated first (see "Go-live steps").
+
+## Done
+
+| Commit | What |
+|---|---|
+| `2059a16` | Astro rebuild: design system (light/dark, phone/tablet/desktop), nav and ⌘K search (Pagefind), Home, Research plus 6 theme pages, Publications explorer plus per-paper pages from `assets/pdf/papers.bib`, Software pages, Writing (4 essays ported), Teaching, CV, redirects for old `projects/R01…Da04.html` (Da04 generalised, no partner named), link checker, CI |
+| `bf45bd2` | **Explorer: Solar flare → HF absorption.** XRAP and DRAP2, 2017-09-06 X9.3 flare, 5–30 MHz maps. Data: `tools/explorers/flare_absorption.py` → `public/data/flare-absorption/`. Custom domain set |
+| `1e69cee` | **Explorer: D-region profiles.** raidpy SWF pipeline, 2015-03-11 X2.2 flare over Ottawa, 30 MHz, four formulations. Data: `tools/explorers/d_region.py` → `public/data/d-region/profiles.json` |
+
+## Next
+
+1. **Explorer: Submarine cable voltage (SCUBAS).** Status `planned` in `src/data/explorers.ts`.
+   - Candidate event: **March 1989 storm, TAT-8 trans-Atlantic cable**. This is SCUBAS's own
+     example (`~/Research/CodeBase/SCUBAS/examples/network_1989.py`, data in
+     `examples/datasets/1989`, tutorial `docs/tutorial/1989.md`) and is published
+     (Chakraborty et al. 2022, Space Weather). SCUBAS is at commit `dd4ee93` (v0.2.0).
+   - To do: `tools/explorers/cable_voltage.py` (run SCUBAS, export B-field input, per-section
+     E-field and cable voltage to `public/data/cable-voltage/`), `src/components/CableExplorer.tsx`,
+     `src/pages/explore/cable-voltage.astro`, flip status to `live`.
+   - Not allowed: the Oct 2024 storm study (unpublished) and the Google / Meta / AJC cable
+     studies (`clearance = "embargo"` in `~/Claude-LinkedIn/knowledge/projects.toml`).
+2. **Publisher update** in `~/Claude-LinkedIn` on a `drafts/*` branch (see below).
+3. **Go live** (see below).
+
+## Go-live steps (in order)
+
+1. `site.py` writes `src/content/writing/<slug>.md` (frontmatter: `title, dek, date, tags,
+   series, builds_on, related, image, image_alt, generator: scicomm-studio, linkedin_url`)
+   and copies figures to `public/assets/img/blog/<slug>/`. Detect the Astro site by
+   `astro.config.mjs`; keep the old renderer as the fallback. Base URL from env
+   `SCISTUDIO_SITE_URL` = `https://shibajichakraborty.science`.
+   Tests: `conda activate scistudio && PYTHONPATH=py python -m pytest -q tests`.
+2. Shibaji reviews and merges `overhaul-astro` into `main`, then `make sync` (pushes `main:master`).
+3. Cloudflare DNS, all "DNS only": A `@` → 185.199.108.153, .109, .110, .111; AAAA `@` →
+   2606:50c0:8000::153 … 8003::153; CNAME `www` → `shibaji7.github.io`.
+4. GitHub repo → Settings → Pages: confirm custom domain, then tick **Enforce HTTPS**.
+
+## Open questions for Shibaji
+
+- FOX Weather screenshot in the `internet-apocalypse` essay: copyright; replace or keep with permission.
+- raidpy has no public repo: the D-region page says "not yet public". Link it when it is.
+- raidpy README cites doi `10.1029/2021RS007256`; `papers.bib` has `10.1029/2021RS007285`. The bib is used.
+- XRAP and DRAP2 differ by about 10× at 10 MHz for the 2017 flare; the page shows both, unexplained.
+
+## Backlog: future explorers
+
+Each must run Shibaji's own public code on real, published data, ship a "Data and code" box,
+and keep its export script in `tools/explorers/`. Ideas, not yet checked in detail:
+
+| Idea | Code | Where to start | Notes |
+|---|---|---|---|
+| Ionogram viewer: step through ionograms, scaled foF2/hmF2, electron density profile | pynasonde (public; SoftwareX 2026) | `~/Research/CodeBase/pynasonde/examples/digisonde/` (`sao.py`, `edp.py`, `rsf.py`) and `examples/vipir/` | Pick an event from a published paper; check the station data licence |
+| HF ray paths: change frequency and elevation, see rays through an IRI ionosphere | TRACE / hfpytrace (public, PHaRLAP wrapper) | `~/Research/CodeBase/trace/examples/rtmodel_nvis_ox_iri_1d.py`, FDTD figures in `examples/` | PHaRLAP itself is not redistributable: precompute rays, ship only results |
+| GIC case studies: pick a historic storm, see geoelectric field and transformer GIC | GeoPulse (public) | `~/Research/CodeBase/GeoPulse/examples/case_studies/` (Hydro-Québec 1989, Halloween 2003, Gannon 2024, …) | Cite the source study of each case |
+| Coronal-hole boundaries: choose a date, see CHIPS boundaries on the EUV disk | pyCHIPS (public) | `~/Research/CodeBase/pyCHIPS` | SDO/AIA images are public domain |
+| TIDs in SuperDARN: wave fronts over time | LWS_AGW_TID (public) | `~/Research/Individual_Studies/LWS_AGW_TID_Analysis` | Use only published intervals |
+
+## How to add things later
+
+- **A paper:** add it to `assets/pdf/papers.bib` (keep the file there; Claude-LinkedIn reads it).
+  Pages, counts and the CV list update on build. To attach it to a theme, add its DOI or
+  extend the regex in `src/data/themes.ts`.
+- **A software project:** add an entry to `src/data/software.ts` (repo, docs, install line,
+  related DOIs). It gets `/software/<id>.html` and a card on `/projects.html`.
+  Check `clearance` in `projects.toml` first; only `public` projects go on the site.
+- **A research theme:** add it to `src/data/themes.ts`; `/research/<id>.html` is generated.
+- **An explorer:** add it to `src/data/explorers.ts` as `planned` (shows a placeholder page),
+  then write `tools/explorers/<id>.py`, a component in `src/components/`, and
+  `src/pages/explore/<id>.astro`, and flip it to `live`.
+- **A blog post / essay:** add `src/content/writing/<slug>.md` with the frontmatter above;
+  images go in `public/assets/img/blog/<slug>/`. After go-live the SciComm Studio publisher
+  does this automatically when a draft PR is merged.
