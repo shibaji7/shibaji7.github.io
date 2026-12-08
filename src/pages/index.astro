@@ -5,33 +5,27 @@ import PaperItem from '../components/PaperItem.astro';
 import PostItem from '../components/PostItem.astro';
 import LiveChip from '../components/LiveChip.tsx';
 import { THEMES } from '../data/themes';
-import { SOFTWARE } from '../data/software';
+import { EXPLORERS } from '../data/explorers';
 import { loadPapers, journalArticles } from '../lib/bib';
 import { getPosts, stats } from '../lib/site';
 
 const s = stats();
 const latest = journalArticles(loadPapers()).slice(0, 4);
 const posts = (await getPosts()).slice(0, 3);
-const featured = SOFTWARE.filter((x) => ['scubas', 'xrap', 'pynasonde'].includes(x.id));
+const liveExplorers = EXPLORERS.filter((e) => e.status === 'live').length;
 ---
-<Base title="Shibaji Chakraborty" description="Shibaji Chakraborty, Research Scientist at SAIL, Embry-Riddle Aeronautical University. Space weather, ionospheric physics, HF radio and geomagnetic induction.">
+<Base title="Shibaji Chakraborty" description="Shibaji Chakraborty, Research Scientist at SAIL, Embry-Riddle Aeronautical University. Space weather, ionospheric physics, HF radio and geomagnetic induction: research, open-source models, interactive explorers and research APIs.">
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
         <LiveChip client:idle />
-        <p class="eyebrow">Space weather · ionosphere · HF radio</p>
+        <p class="eyebrow">Space weather · ionosphere · HF radio · geomagnetic induction</p>
         <h1>How solar flares, eclipses and geomagnetic storms change the ionosphere, and what that does to radio and the cables we depend on.</h1>
         <p class="who">Research Scientist, Space and Atmospheric Instrumentation Lab (SAIL) · Embry-Riddle Aeronautical University, Daytona Beach, FL</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="/explore.html">Explore the data <Icon name="arrow" size={18} /></a>
-          <a class="btn" href="/publications.html">Publications</a>
+          <a class="btn btn-primary" href="/research.html">Explore the research <Icon name="arrow" size={18} /></a>
+          <a class="btn" href="/services.html">Services and APIs</a>
           <a class="btn" href="/assets/pdf/Chakraborty.pdf"><Icon name="download" size={18} />CV</a>
-        </div>
-        <div class="stats">
-          <div class="stat"><b>{s.papers}</b><span>journal articles</span></div>
-          <div class="stat"><b>{s.firstAuthor}</b><span>first-author</span></div>
-          <div class="stat"><b>{s.tools}</b><span>open-source tools</span></div>
-          <div class="stat"><b>{THEMES.length}</b><span>research themes</span></div>
         </div>
       </div>
       <a class="card hero-fig" href="/explore/flare-absorption.html">
@@ -40,20 +34,83 @@ const featured = SOFTWARE.filter((x) => ['scubas', 'xrap', 'pynasonde'].includes
         <p class="small" style="margin-top:6px;color:var(--accent)">Open the flare explorer →</p>
       </a>
     </div>
+    <div class="wrap" style="margin-top:clamp(28px,5vw,48px)">
+      <div class="metrics">
+        <div class="metric"><b>{s.papers}</b><span>peer-reviewed journal articles</span></div>
+        <div class="metric"><b>{s.firstAuthor}</b><span>as first author</span></div>
+        <div class="metric"><b>{s.tools}</b><span>open-source research tools</span></div>
+        <div class="metric"><b>{liveExplorers}</b><span>interactive data explorers</span></div>
+      </div>
+    </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <div class="section-head"><h2>Research themes</h2><a href="/research.html">All research →</a></div>
+      <div class="sec-row">
+        <div class="sec-intro">
+          <p class="eyebrow">Research</p>
+          <h2>Six themes, one question: how does the Sun reach our technology?</h2>
+          <p>Observations from HF radars, ionosondes and satellites, physics-based models and machine learning, applied to the systems that depend on the upper atmosphere.</p>
+        </div>
+        <a class="btn btn-sm" href="/research.html">All research <Icon name="arrow" size={16} /></a>
+      </div>
       <div class="grid grid-3">
         {THEMES.map((t) => (
-          <a class={`card tone-${t.tone}`} href={`/research/${t.id}.html`}>
+          <a class={`card feature tone-${t.tone}`} href={`/research/${t.id}.html`}>
             <span class="theme-icon"><Icon name={t.icon} /></span>
             <h3>{t.short}</h3>
             <p>{t.summary}</p>
             <div class="tools">{t.tools}</div>
+            <span class="more">Read more →</span>
           </a>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <div class="sec-intro">
+        <p class="eyebrow">Services</p>
+        <h2>The research, in a form you can use</h2>
+        <p>The models behind the papers are open source. They are also offered as interactive explorers and, from December 2026, as web APIs that anyone can call.</p>
+      </div>
+      <div class="grid grid-3">
+        <a class="card feature tone-blue" href="/services.html#apis">
+          <span class="theme-icon"><Icon name="code" /></span>
+          <span class="badge soon"><i></i>Launching December 2026</span>
+          <h3>Research APIs</h3>
+          <p>Flare-driven HF absorption (XRAP) for any time and place, with submarine-cable voltage (SCUBAS) and Earth conductivity models (GeoPulse) to follow. Free, rate-limited, and every answer cites its paper and code.</p>
+          <span class="more">See the APIs →</span>
+        </a>
+        <a class="card feature tone-teal" href="/explore.html">
+          <span class="theme-icon"><Icon name="chart" /></span>
+          <span class="badge ok"><i></i>Live</span>
+          <h3>Interactive explorers</h3>
+          <p>Flare absorption maps, D-region profiles, induced voltage on the TAT-8 cable in March 1989, and the Sun's X-ray output right now, all computed with the published code on real data.</p>
+          <span class="more">Open the explorers →</span>
+        </a>
+        <a class="card feature tone-violet" href="/contact.html">
+          <span class="theme-icon"><Icon name="compass" /></span>
+          <span class="badge"><i></i>By arrangement</span>
+          <h3>Collaboration</h3>
+          <p>Joint studies of specific events or networks, model runs on your data, student projects, talks and reviews.</p>
+          <span class="more">Start a conversation →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-intro">
+        <p class="eyebrow">How the work is done</p>
+        <h2>From observation to a number you can check</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Observe</h3><p>SuperDARN HF radars, ionosondes, GOES X-ray sensors and magnetometers record what the Sun does to the upper atmosphere.</p></div>
+        <div class="step"><h3>Model</h3><p>Physics-based and data-driven models (WACCM-X, TIE-GCM, XRAP, SCUBAS) explain the observations and estimate the effect on radio links and cables.</p></div>
+        <div class="step"><h3>Share</h3><p>Papers, open-source code, interactive explorers and APIs, each traceable to the code version and data it came from.</p></div>
       </div>
     </div>
   </section>
@@ -73,26 +130,15 @@ const featured = SOFTWARE.filter((x) => ['scubas', 'xrap', 'pynasonde'].includes
 
   <section class="section">
     <div class="wrap">
-      <div class="section-head"><h2>Software</h2><a href="/projects.html">All software →</a></div>
-      <div class="grid grid-3">
-        {featured.map((x) => (
-          <a class="card" href={`/software/${x.id}.html`}>
-            <span class="chip plain">{x.role}</span>
-            <h3>{x.name}</h3>
-            <p>{x.tagline}</p>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap narrow">
-      <h2>About</h2>
-      <div class="prose">
-        <p>I study how solar flares, geomagnetic storms and solar eclipses reshape Earth's upper atmosphere, and I turn those observations into estimates of risk for the technology that depends on it: HF radio, satellite navigation, and the submarine fiber-optic cables that carry most transcontinental internet traffic.</p>
-        <p>At SAIL, Embry-Riddle Aeronautical University, I use SuperDARN HF radars, satellite observations, physics-based models (WACCM-X, TIE-GCM) and machine learning to characterize ionospheric disturbances. I also build the tools that make the science usable: <a href="/software/scubas.html">SCUBAS</a> estimates geomagnetically induced voltages in submarine cables, and <a href="/software/pynasonde.html">pynasonde</a> processes ionosonde data for the space weather community.</p>
-        <p>I hold a Ph.D. in Electrical Engineering from <a href="https://vtechworks.lib.vt.edu/items/52e921bd-78e4-4bad-aaec-cd7aecacb862">Virginia Tech</a> (2021) and spent five years in software R&amp;D before academia.</p>
+      <div class="cta">
+        <div>
+          <h2>Working on an event, a network or a dataset?</h2>
+          <p>Questions about flares and HF radio, induced currents in cables and power grids, or the ionosphere during eclipses are welcome.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/contact.html">Start a conversation <Icon name="arrow" size={18} /></a>
+          <a class="btn" href="/about.html">About me</a>
+        </div>
       </div>
     </div>
   </section>

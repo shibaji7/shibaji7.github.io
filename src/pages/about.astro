@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { stats } from '../lib/site';
+const s = stats();
+---
+<Base title="About" description="About Shibaji Chakraborty, Research Scientist at SAIL, Embry-Riddle Aeronautical University: space weather, ionospheric physics, HF radio and geomagnetic induction.">
+  <div class="wrap">
+    <header class="page-head hero-grid" style="align-items:center">
+      <div>
+        <p class="eyebrow">About</p>
+        <h1>Shibaji Chakraborty</h1>
+        <p class="lede">Research Scientist, Space and Atmospheric Instrumentation Lab (SAIL), Embry-Riddle Aeronautical University, Daytona Beach, Florida.</p>
+        <div class="hero-actions" style="margin-top:20px">
+          <a class="btn btn-primary" href="/contact.html">Contact <Icon name="arrow" size={18} /></a>
+          <a class="btn" href="/cv.html">CV</a>
+          <a class="btn" href="/assets/pdf/Chakraborty.pdf"><Icon name="download" size={18} />CV (PDF)</a>
+        </div>
+      </div>
+      <img src="/assets/img/headshot.png" alt="Shibaji Chakraborty" width="320" height="320" style="width:min(260px,60vw);aspect-ratio:1;object-fit:cover;border-radius:24px;border:1px solid var(--border);justify-self:center" />
+    </header>
+  </div>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <div class="prose">
+        <p>I study how solar flares, geomagnetic storms and solar eclipses reshape Earth's upper atmosphere, and I turn those observations into estimates of risk for the technology that depends on it: HF radio, satellite navigation, and the submarine fiber-optic cables that carry most transcontinental internet traffic.</p>
+        <p>At SAIL, Embry-Riddle Aeronautical University, I use SuperDARN HF radars, satellite observations, physics-based models (WACCM-X, TIE-GCM) and machine learning to characterize ionospheric disturbances. I also build the tools that make the science usable: <a href="/software/scubas.html">SCUBAS</a> estimates geomagnetically induced voltages in submarine cables, and <a href="/software/pynasonde.html">pynasonde</a> processes ionosonde data for the space weather community.</p>
+        <p>I hold a Ph.D. in Electrical Engineering from <a href="https://vtechworks.lib.vt.edu/items/52e921bd-78e4-4bad-aaec-cd7aecacb862">Virginia Tech</a> (2021) and spent five years in software R&amp;D before academia.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid-3">
+        <a class="card feature tone-blue" href="/publications.html"><span class="theme-icon"><Icon name="book" /></span><h3>Publications</h3><p>{s.papers} journal articles, {s.firstAuthor} as first author, searchable by theme and year.</p><span class="more">Browse →</span></a>
+        <a class="card feature tone-teal" href="/teaching.html"><span class="theme-icon"><Icon name="compass" /></span><h3>Teaching</h3><p>Courses, mentoring and outreach.</p><span class="more">See teaching →</span></a>
+        <a class="card feature tone-violet" href="/projects.html"><span class="theme-icon"><Icon name="code" /></span><h3>Software</h3><p>{s.tools} open-source research tools, from HF absorption to cable induction.</p><span class="more">See software →</span></a>
+      </div>
+    </div>
+  </section>
+</Base>

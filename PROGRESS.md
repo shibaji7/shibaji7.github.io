@@ -41,6 +41,15 @@ Last updated: 2026-12-06.
 - [x] CI: unit + live tests, then the whole stack started and checked through Caddy.
 - [x] Pushed 2026-12-08; CI green: Caddy serves the website (server mode) and the API; Redis in use; `/xrap/v1/now` live from SWPC; 2017 archive run 54.0 dB; bad input refused (422); `www` redirects (301). Fixes on the way: the image needed SunPy's `net`, `timeseries` and `visualization` extras for archive data.
 - **Step 3 done.** Next: the redesign (company look, research first), then step 4.
+
+### Redesign status (2026-12-08)
+
+- [x] Navigation: Research · Services · Publications · Software · Writing · About, plus a Contact button; brand "Shibaji Chakraborty / Space weather research".
+- [x] Home, research first: hero, metrics strip, six research themes, Services band (APIs launching December 2026, explorers live, collaboration), how the work is done, latest papers and writing, contact call to action.
+- [x] New pages: `/services.html` (API cards with endpoints, real example response, explorers, principles), `/about.html` (bio, CV, teaching), `/contact.html` (topics, email until the form in step 5).
+- [x] Multi-column footer. Explore, Teaching and CV keep their URLs (reached from Services, About and the footer).
+- [x] Both builds pass, 0 broken links (83 pages); checked in light, dark and at phone width.
+- [ ] Push (needs Shibaji's OK).
 - Note for Shibaji: XRAP's GOES-16 data on the flare-class scale reads X10.2 at 12:02 UT on 2017-09-06; NOAA's official class is X9.3.
 
 ## Resume here (paused 2026-12-06)

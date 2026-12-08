@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+const TOPICS = [
+  ['wave', 'Research collaboration', 'Joint studies of flares, storms or eclipses and their effects on radio, navigation, cables and power grids.'],
+  ['chart', 'Model runs and data', 'XRAP, SCUBAS or GeoPulse runs for a specific event, network or dataset, and questions about the APIs.'],
+  ['book', 'Talks and reviews', 'Seminars, workshops, outreach talks, and journal or proposal reviews.'],
+  ['compass', 'Students', 'Questions about research projects in space weather and ionospheric physics.'],
+];
+---
+<Base title="Contact" description="Contact Shibaji Chakraborty about research collaborations, model runs and data, talks and student projects in space weather.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Contact</p>
+      <h1>Start a conversation</h1>
+      <p class="lede">Questions about a specific event, a network or a dataset are the easiest to answer: a date, a place and what you measured is a good start.</p>
+    </header>
+  </div>
+  <section class="section" style="padding-top:0">
+    <div class="wrap hero-grid" style="align-items:start">
+      <div class="grid grid-2">
+        {TOPICS.map(([icon, h, p]) => (
+          <div class="card feature tone-blue"><span class="theme-icon"><Icon name={icon} /></span><h3>{h}</h3><p>{p}</p></div>
+        ))}
+      </div>
+      <div class="card" style="padding:24px">
+        <h2 style="font-size:1.2rem">Email</h2>
+        <p class="muted small" style="margin:0 0 14px">A contact form arrives with the new server in December 2026.</p>
+        <a class="btn btn-primary" href="mailto:chakras4@erau.edu"><Icon name="mail" size={18} />chakras4@erau.edu</a>
+        <h2 style="font-size:1.2rem;margin-top:26px">Elsewhere</h2>
+        <div class="list">
+          <a class="list-item" href="https://github.com/shibaji7"><span class="li-title">GitHub</span><div class="li-meta">Code for every model on this site</div></a>
+          <a class="list-item" href="https://orcid.org/0000-0001-6792-0037"><span class="li-title">ORCID</span><div class="li-meta">0000-0001-6792-0037</div></a>
+          <a class="list-item" href="https://www.linkedin.com/in/shibaji-chakraborty-48bb4065"><span class="li-title">LinkedIn</span><div class="li-meta">Posts on new papers and explorers</div></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

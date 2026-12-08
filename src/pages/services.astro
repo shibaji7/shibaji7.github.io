@@ -1,0 +1,151 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { EXPLORERS } from '../data/explorers';
+
+const API = 'https://api.shibajichakraborty.science';
+const SERVICES = [
+  {
+    id: 'xrap', name: 'XRAP: flare HF absorption', icon: 'wave', tone: 'blue', status: 'soon', label: 'Launching December 2026',
+    text: 'D-region (HF radio) absorption during solar flares, from GOES X-ray flux, for any time since GOES records began and any place, at 2 to 30 MHz. XRAP and NOAA D-RAP2 formulations.',
+    endpoints: ['absorption: one place and time', 'timeseries: up to 3 days', 'map: global grid', 'now: current flux and map', 'flares: last 7 days'],
+    code: 'https://github.com/shibaji7/XRAP', cite: 'Fiori, Chakraborty and Nikitina (2022), JASTP', doi: '10.1016/j.jastp.2022.105843',
+  },
+  {
+    id: 'scubas', name: 'SCUBAS: submarine-cable voltage', icon: 'bolt', tone: 'red', status: 'dev', label: 'In development',
+    text: 'Electric fields and induced voltage along a submarine cable during geomagnetic storms, from magnetometer data and ocean-Earth conductivity profiles.',
+    endpoints: ['profiles: ocean-Earth conductivity', 'events: published storms (TAT-8, March 1989)', 'cable: your sections and storm'],
+    code: 'https://github.com/shibaji7/SCUBAS', cite: 'Chakraborty et al. (2022), Frontiers in Physics', doi: '10.3389/fphy.2022.1022475',
+  },
+  {
+    id: 'geopulse', name: 'GeoPulse: Earth conductivity models', icon: 'compass', tone: 'teal', status: 'dev', label: 'In development',
+    text: 'Earth conductivity models and published geomagnetic-induction case studies, for estimating geoelectric fields under power grids and cables.',
+    endpoints: ['earth-models: built-in models', 'cases: published case studies'],
+    code: 'https://github.com/shibaji7/geopulse', cite: null, doi: null,
+  },
+  {
+    id: 'later', name: 'Ray tracing and D-region chemistry', icon: 'sun', tone: 'violet', status: 'later', label: '2027',
+    text: 'HF ray tracing (TRACE, pure-Python tracers) and flare-time D-region chemistry runs (raidpy) as queued jobs.',
+    endpoints: [], code: null, cite: null, doi: null,
+  },
+];
+const live = EXPLORERS.filter((e) => e.status === 'live');
+---
+<Base title="Services" description="Research APIs and interactive explorers built on Shibaji Chakraborty's open-source space-weather models: flare HF absorption (XRAP), submarine-cable voltage (SCUBAS) and Earth conductivity (GeoPulse).">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Services</p>
+      <h1>Space-weather models you can call from your own code</h1>
+      <p class="lede">The models behind the papers, run on request: open source, free to use, rate-limited, and traceable. Each answer names the code version, the data it used and the paper to cite.</p>
+      <div class="hero-actions" style="margin-top:20px">
+        <a class="btn btn-primary" href="#apis">Research APIs <Icon name="arrow" size={18} /></a>
+        <a class="btn" href="#explorers">Interactive explorers</a>
+        <a class="btn" href="/contact.html">Collaborate</a>
+      </div>
+    </header>
+  </div>
+
+  <section class="section">
+    <div class="wrap hero-grid">
+      <div class="sec-intro" style="margin:0">
+        <p class="eyebrow">One request, one traceable answer</p>
+        <h2>Absorption during the X9.3 flare of 6 September 2017</h2>
+        <p>Ask for a time, a place and a frequency. The service fetches the GOES X-ray flux for that moment, computes the solar zenith angle and runs XRAP. The values on the right are from a real run of the service on 8 December 2026.</p>
+      </div>
+      <div class="code-panel" aria-label="Example request and response">
+        <div class="cp-head"><i></i><i></i><i></i><span style="margin-left:6px">request</span></div>
+        <pre><span class="c">$</span> curl -G {API}/xrap/v1/absorption \
+    -d time=2017-09-06T12:02Z -d lat=20 -d lon=30 -d freq=10
+
+{'{'}
+  <span class="k">"goes"</span>: {'{'} <span class="k">"class"</span>: <span class="s">"X10.2"</span>, <span class="k">"satellite"</span>: <span class="s">"GOES-16"</span> {'}'},
+  <span class="k">"sza_deg"</span>: <span class="n">33.007</span>,
+  <span class="k">"absorption_db"</span>: <span class="n">54.03</span>,
+  <span class="k">"provenance"</span>: {'{'}
+    <span class="k">"package"</span>: <span class="s">"xrap"</span>, <span class="k">"commit"</span>: <span class="s">"3294843"</span>,
+    <span class="k">"cite"</span>: <span class="s">"Fiori, Chakraborty &amp; Nikitina (2022) ..."</span>
+  {'}'}
+{'}'}</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="apis">
+    <div class="wrap">
+      <div class="sec-intro">
+        <p class="eyebrow">Research APIs</p>
+        <h2>Web services at api.shibajichakraborty.science</h2>
+        <p>Open to everyone, 60 requests per minute per address, no sign-up. Source code and server setup: <a href="https://github.com/shibaji7/research-api">github.com/shibaji7/research-api</a>.</p>
+      </div>
+      <div class="grid grid-2">
+        {SERVICES.map((x) => (
+          <article class={`card feature tone-${x.tone}`} id={x.id}>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+              <span class="theme-icon"><Icon name={x.icon} /></span>
+              <span class={`badge ${x.status === 'soon' ? 'soon' : ''}`}><i></i>{x.label}</span>
+            </div>
+            <h3>{x.name}</h3>
+            <p>{x.text}</p>
+            {x.endpoints.length > 0 && <ul>{x.endpoints.map((e) => <li>{e}</li>)}</ul>}
+            {(x.code || x.doi) && (
+              <p class="small muted" style="margin-top:6px">
+                {x.code && <a href={x.code}>Code</a>}{x.code && x.doi && ' · '}
+                {x.doi && <a href={`https://doi.org/${x.doi}`}>Cite: {x.cite}</a>}
+              </p>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="explorers">
+    <div class="wrap">
+      <div class="sec-row">
+        <div class="sec-intro">
+          <p class="eyebrow">Interactive explorers</p>
+          <h2>See the models at work, in the browser</h2>
+          <p>Each explorer is computed with the published code on real data, and lists the code, command and data source it used.</p>
+        </div>
+        <a class="btn btn-sm" href="/explore.html">All explorers <Icon name="arrow" size={16} /></a>
+      </div>
+      <div class="grid grid-3">
+        {live.map((e) => (
+          <a class={`card feature tone-${e.tone}`} href={e.href}>
+            <span class="theme-icon"><Icon name={e.icon} /></span>
+            <h3>{e.title}</h3>
+            <p>{e.summary}</p>
+            <div class="tools">{e.source}</div>
+            <span class="more">Open →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-intro">
+        <p class="eyebrow">Principles</p>
+        <h2>How the services are run</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Open</h3><p>Every model and the server setup are public on GitHub under open licences. Nothing is hidden behind the API.</p></div>
+        <div class="step"><h3>Traceable</h3><p>Responses carry the package version, code commit, data source and the paper to cite, so any number can be reproduced.</p></div>
+        <div class="step"><h3>Careful</h3><p>Inputs are checked, requests are rate-limited, and only published, cleared work is served. No personal data is kept.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>Need a run that the APIs do not cover?</h2>
+          <p>Specific events, other networks or your own measurements: get in touch about a collaboration.</p>
+        </div>
+        <div class="hero-actions"><a class="btn btn-primary" href="/contact.html">Start a conversation <Icon name="arrow" size={18} /></a></div>
+      </div>
+    </div>
+  </section>
+</Base>
