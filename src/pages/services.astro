@@ -12,16 +12,16 @@ const SERVICES = [
     code: 'https://github.com/shibaji7/XRAP', cite: 'Fiori, Chakraborty and Nikitina (2022), JASTP', doi: '10.1016/j.jastp.2022.105843',
   },
   {
-    id: 'scubas', name: 'SCUBAS: submarine-cable voltage', icon: 'bolt', tone: 'red', status: 'dev', label: 'In development',
-    text: 'Electric fields and induced voltage along a submarine cable during geomagnetic storms, from magnetometer data and ocean-Earth conductivity profiles.',
-    endpoints: ['profiles: ocean-Earth conductivity', 'events: published storms (TAT-8, March 1989)', 'cable: your sections and storm'],
+    id: 'scubas', name: 'SCUBAS: submarine-cable voltage', icon: 'bolt', tone: 'red', status: 'soon', label: 'Launching December 2026',
+    text: 'Electric fields and induced voltage along a submarine cable during geomagnetic storms, from magnetometer data and ocean-Earth conductivity profiles. Bundled event: the TAT-8 cable in the March 1989 storm.',
+    endpoints: ['profiles: ocean-Earth conductivity', 'events: TAT-8, March 1989, run as published', 'cable: your own sections under that storm'],
     code: 'https://github.com/shibaji7/SCUBAS', cite: 'Chakraborty et al. (2022), Frontiers in Physics', doi: '10.3389/fphy.2022.1022475',
   },
   {
-    id: 'geopulse', name: 'GeoPulse: Earth conductivity models', icon: 'compass', tone: 'teal', status: 'dev', label: 'In development',
-    text: 'Earth conductivity models and published geomagnetic-induction case studies, for estimating geoelectric fields under power grids and cables.',
-    endpoints: ['earth-models: built-in models', 'cases: published case studies'],
-    code: 'https://github.com/shibaji7/geopulse', cite: null, doi: null,
+    id: 'geopulse', name: 'GeoPulse: Earth conductivity and grid GIC', icon: 'compass', tone: 'teal', status: 'soon', label: 'Launching December 2026',
+    text: 'Earth conductivity models and their surface impedance, and geomagnetically induced currents in the EPRI21 test grid for a field you choose, checked against the published benchmark.',
+    endpoints: ['earth-models: built-in 1-D models', 'impedance: surface impedance and apparent resistivity', 'benchmarks/horton2012: substation GIC'],
+    code: 'https://github.com/shibaji7/geopulse', cite: 'Benchmark: Horton et al. (2012), IEEE Trans. Power Delivery', doi: '10.1109/TPWRD.2012.2206407',
   },
   {
     id: 'later', name: 'Ray tracing and D-region chemistry', icon: 'sun', tone: 'violet', status: 'later', label: '2027',
@@ -31,7 +31,7 @@ const SERVICES = [
 ];
 const live = EXPLORERS.filter((e) => e.status === 'live');
 ---
-<Base title="Services" description="Research APIs and interactive explorers built on Shibaji Chakraborty's open-source space-weather models: flare HF absorption (XRAP), submarine-cable voltage (SCUBAS) and Earth conductivity (GeoPulse).">
+<Base title="Services" description="Research APIs and interactive explorers built on Shibaji Chakraborty's open-source space-weather models: flare HF absorption (XRAP), submarine-cable voltage (SCUBAS) and geomagnetically induced currents (GeoPulse).">
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">Services</p>

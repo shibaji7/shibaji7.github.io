@@ -3,7 +3,7 @@
 Read this first when picking the work back up. It records what is done, what is next,
 and the backlog of explorers, software pages and posts to add later.
 
-Last updated: 2026-12-06.
+Last updated: 2026-12-08.
 
 ## Where things stand
 
@@ -24,7 +24,7 @@ Last updated: 2026-12-06.
 |---|---|---|
 | 8–10 Dec | 3: `research-api` repo, XRAP service, Caddy + Redis, runs locally with the website | Claude |
 | 10–13 Dec | Redesign: company-style look, **research first** on the home page, brand = "Shibaji Chakraborty" (mock shown 2026-12-08) | Claude |
-| 13–16 Dec | 4: SCUBAS + GeoPulse services, `/now` and parameterised explorer pages | Claude |
+| 13–16 Dec | 4: SCUBAS + GeoPulse services, `/now` and parameterised explorer pages (**built 8 Dec**, push pending) | Claude |
 | 16–18 Dec | 5: `/contact` (test mode) + Umami | Claude |
 | by 18 Dec | 6–7: rent Hetzner 2 vCPU / 4 GB (Ashburn); Resend, Turnstile, GitHub OAuth app | Shibaji |
 | 19–21 Dec | 8: server bootstrap; `api.` and `stats.` live | Claude, with OK |
@@ -52,18 +52,42 @@ Last updated: 2026-12-06.
 - [x] Pushed 8 Dec 2026 (45e9f98); deploy and site check green, live.
 - Note for Shibaji: XRAP's GOES-16 data on the flare-class scale reads X10.2 at 12:02 UT on 2017-09-06; NOAA's official class is X9.3.
 
-## Resume here (paused 2026-12-06)
+### Step 4 status (2026-12-08)
 
-Live and pushed: the new site, four explorers plus the live GOES panel, the web admin
-(local only, `npm run dev` then `/keystatic`), five colour themes. Steps 1–2 of
-`PLATFORM-PLAN.md` are done.
+- [x] **SCUBAS service** (`research-api/services/scubas`, SCUBAS pinned to `dd4ee93`, the commit the cable explorer used):
+  `profiles`, `events`, `events/tat8-1989` (run exactly as SCUBAS's `examples/network_1989.py`), `POST cable` (your own
+  sections under the 1989 storm). 10 tests; every value compared with SCUBAS run directly. Magnetometer upload: not yet.
+  Per-minute peak of the TAT-8 cable voltage: −392.7 V at 01:37 UT on 14 March 1989 (the explorer's 2-minute samples
+  peak at −373 V, 01:36).
+- [x] **GeoPulse service** (`services/geopulse`, GeoPulse pinned to `d0d5546`, 0.3.0a3): `earth-models`,
+  `earth-models/{id}/impedance`, `benchmarks/horton2012?e_north=&e_east=` (EPRI21 grid, next to Horton et al. 2012
+  Table VII; every substation within 1 %). 8 tests. GeoPulse's case studies are **not** served: most run on synthetic
+  stand-ins for magnetometer data. GeoPulse's `quebec_7layer` values are flagged in its own code as still to be
+  verified; the API repeats that note.
+- [x] Caddy routes `/scubas/*`, `/geopulse/*`; compose adds both containers (512 MB each) and gives the website
+  `API_XRAP/API_SCUBAS/API_GEOPULSE`; CI runs the three test suites and checks both services and both new pages
+  through Caddy.
+- [x] Website: **`/now.html`** (server-rendered: GOES class and flux, XRAP map, last 7 days of flares, frequency and
+  model choice; 60 s cache) and **`/explore/flare-map.html?time=&freq=&model=`** (any time: XRAP map plus GOES flux
+  and subsolar absorption ±3 h). Both draw an SVG map on the server (no JavaScript). In the static mirror `/now`
+  falls back to the browser live panel and the flare map says it needs the server. Bad input 400, API failure 502.
+- [x] Services page: SCUBAS and GeoPulse cards now "Launching December 2026" with their real endpoints; GeoPulse cites
+  Horton et al. (2012), doi:10.1109/TPWRD.2012.2206407 (checked on Crossref).
+- [x] Link checker counts on-request pages (`prerender = false`) as present. Server and static builds: 0 problems.
+- [ ] Push `research-api` (CI is the only place the Docker stack runs) and the website (needs Shibaji's OK).
+- Note for Shibaji: XRAP's archive also reads X6.2 and X6.0 for the 3 Oct 2024 and 14 May 2024 flares, which NOAA
+  lists as X9.0 and X8.7 (same scaling question as X10.2 vs X9.3 in 2017). The flare map's example links therefore
+  name dates, not classes.
 
-**Next for Claude, no server needed:** say "step 3".
-- Step 3: `research-api` repo (Caddy, Redis, XRAP service and tests), run locally with the website.
-- Step 4: SCUBAS and GeoPulse services; `/now` and parameterised explorer pages.
-- Step 5: `/contact` form (test mode) and Umami analytics.
+## Resume here
 
-**Later, for Shibaji (steps 6–7, about 30–45 minutes), when steps 3–5 are done:**
+Live and pushed: the new site with the redesign, four explorers plus the live GOES panel, the web admin (local only,
+`npm run dev` then `/keystatic`), five colour themes. Platform steps 1–3 are done; step 4 is built and committed
+locally (see above).
+
+**Next for Claude, no server needed:** step 5, the `/contact` form (test mode) and Umami analytics.
+
+**For Shibaji (steps 6–7, about 30–45 minutes, by 18 December):**
 1. Hetzner account and payment method.
 2. Server: 2 vCPU / 4 GB, Ashburn, Ubuntu 24.04, with your SSH key; send Claude the IP. (Resize to 4 vCPU / 8 GB when raidpy is added.)
 3. Resend or Postmark account; add the DNS records it gives in Cloudflare.
@@ -71,7 +95,8 @@ Live and pushed: the new site, four explorers plus the live GOES panel, the web 
 5. GitHub OAuth app (sign in to the admin on the live site).
 
 **Answers still needed:** contact-form email service and receiving inbox; OK to publish raidpy on GitHub;
-check the FRD/STJ/HAD station coordinates in the cable explorer.
+check the FRD/STJ/HAD station coordinates in the cable explorer (the SCUBAS API uses the same ones);
+how to present XRAP's flare-class scale against NOAA's official classes.
 
 
 ## Done
@@ -92,7 +117,7 @@ check the FRD/STJ/HAD station coordinates in the cable explorer.
    Largest end-to-end voltage in the window: −373 V at 01:36 UT on 14 March (sign as in SCUBAS's figure).
    Not allowed in this explorer: the Oct 2024 storm study (unpublished) and the Google / Meta / AJC
    cable studies (embargo).
-2. **Publisher update: done** on Claude-LinkedIn branch `drafts/site-astro` (`044d7a4`, not pushed yet). 42 tests pass; a test article rendered into this site builds to `/blog/<slug>.html` with OG image, canonical and generator tags, and the link check is clean.
+2. **Publisher update: done and merged** (scicomm-studio PR #3, `858bb17`).
 3. **Go live** (see below).
 
 ## Dynamic website + REST API server (planned)
@@ -102,7 +127,7 @@ package (XRAP and SCUBAS first), Caddy for HTTPS. Agreed 2026-12-06. **Step 1 do
 
 ## Go-live steps (in order)
 
-1. Done (`drafts/site-astro`, needs push + PR + merge in Claude-LinkedIn). `site.py` writes `src/content/writing/<slug>.md` (frontmatter: `title, dek, date, tags,
+1. Done (merged in scicomm-studio PR #3). `site.py` writes `src/content/writing/<slug>.md` (frontmatter: `title, dek, date, tags,
    series, builds_on, related, image, image_alt, generator: scicomm-studio, linkedin_url`)
    and copies figures to `public/assets/img/blog/<slug>/`. Detect the Astro site by
    `astro.config.mjs`; keep the old renderer as the fallback. Base URL from env

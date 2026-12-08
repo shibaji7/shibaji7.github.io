@@ -1,0 +1,141 @@
+---
+// /explore/flare-map.html?time=2017-09-06T12:02Z&freq=10&model=xrap
+// HF absorption for any time since GOES records began, computed on request by the XRAP API and
+// drawn on the server. Link to a moment and the page shows it. The static mirror cannot call the
+// API and says so.
+export const prerender = false;
+
+import Base from '../../layouts/Base.astro';
+import AbsorptionMap from '../../components/AbsorptionMap.astro';
+import { api, flareClass, STATIC } from '../../lib/api';
+import { niceMax } from '../../lib/colormap';
+import { subsolar } from '../../lib/solar';
+import '../../styles/explorer.css';
+
+const DEFAULT = '2017-09-06T12:02Z';
+const q = STATIC ? new URLSearchParams() : Astro.url.searchParams;
+const rawTime = q.get('time') || DEFAULT;
+const t = new Date(/Z$|[+-]\d\d:?\d\d$/.test(rawTime) ? rawTime : rawTime + 'Z');
+const timeOk = !isNaN(t.getTime());
+const freqQ = Number(q.get('freq') || 10);
+const freq = Number.isFinite(freqQ) ? Math.min(30, Math.max(2, freqQ)) : 10;
+const model = q.get('model') === 'drap2' ? 'drap2' : 'xrap';
+const iso = timeOk ? t.toISOString().slice(0, 16) + 'Z' : rawTime;
+
+let map: any = null, series: any = null, error = '';
+if (!STATIC && timeOk) {
+  const [ss0, ss1] = subsolar(t);
+  const pad = 3 * 3600e3;
+  const start = new Date(t.getTime() - pad).toISOString().slice(0, 16) + 'Z';
+  const end = new Date(Math.min(t.getTime() + pad, Date.now())).toISOString().slice(0, 16) + 'Z';
+  const [m, s] = await Promise.all([
+    api('xrap', 'map', { time: iso, freq, model, res: 2 }, 45_000),
+    api('xrap', 'timeseries', { start, end, lat: ss0.toFixed(2), lon: ss1.toFixed(2), freq, model }, 45_000),
+  ]);
+  if (m.ok) map = m.data; else { error = m.detail; Astro.response.status = m.status >= 400 && m.status < 500 ? m.status : 502; }
+  if (s.ok) series = s.data;
+} else if (!timeOk) { error = `Could not read the time "${rawTime}". Use ISO format, e.g. ${DEFAULT}.`; Astro.response.status = 400; }
+
+const vmax = map ? niceMax(Math.max(1, map.max_db)) : 1;
+
+// GOES flux (log) and absorption at the subsolar point, ±3 h around the chosen time
+const W = 720, H = 220, PAD = { l: 40, r: 64, t: 14, b: 30 };
+let chart: { flux: string; abs: string; cursor: number; ticks: { x: number; label: string }[]; yl: { y: number; label: string }[]; amax: number } | null = null;
+if (series && series.time.length > 1) {
+  const ts = series.time.map((s: string) => Date.parse(s.endsWith('Z') || s.includes('+') ? s : s + 'Z'));
+  const t0 = ts[0], t1 = ts[ts.length - 1];
+  const X = (v: number) => PAD.l + ((v - t0) / (t1 - t0)) * (W - PAD.l - PAD.r);
+  const lmin = -8, lmax = -3;
+  const Yf = (f: number) => PAD.t + (1 - (Math.log10(Math.max(f, 1e-8)) - lmin) / (lmax - lmin)) * (H - PAD.t - PAD.b);
+  const amax = niceMax(Math.max(1, ...series.absorption_db.filter((v: number | null) => v != null)));
+  const Ya = (a: number) => PAD.t + (1 - a / amax) * (H - PAD.t - PAD.b);
+  const path = (ys: (number | null)[], Y: (v: number) => number) => ys.map((v, i) => (v == null ? '' : `${i && ys[i - 1] != null ? 'L' : 'M'}${X(ts[i]).toFixed(1)} ${Y(v).toFixed(1)}`)).join('');
+  const ticks = [];
+  for (let h = Math.ceil(t0 / 3600e3); h * 3600e3 <= t1; h++) ticks.push({ x: X(h * 3600e3), label: new Date(h * 3600e3).toISOString().slice(11, 16) });
+  chart = {
+    flux: path(series.flux_wm2, Yf), abs: path(series.absorption_db, Ya), cursor: X(t.getTime()), ticks, amax,
+    yl: ['A', 'B', 'C', 'M', 'X'].map((c, i) => ({ y: Yf(10 ** (-8 + i)), label: c })),
+  };
+}
+const fmt = (s: string) => new Date(s).toISOString().replace('T', ' ').slice(0, 16) + ' UT';
+if (!STATIC && map) Astro.response.headers.set('Cache-Control', 'public, max-age=300');
+const EXAMPLES = [
+  ['2017-09-06T12:02Z', '6 Sep 2017'],
+  ['2024-10-03T12:18Z', '3 Oct 2024'],
+  ['2024-05-14T16:51Z', '14 May 2024'],
+  ['2015-03-11T16:21Z', '11 Mar 2015'],
+];
+---
+<Base title={map ? `Flare HF absorption, ${fmt(map.time)}` : 'Flare HF absorption on any date'} description="Global HF radio absorption from the XRAP model for any time since GOES X-ray records began, computed on request from the observed X-ray flux.">
+  <div class="wrap">
+    <header class="page-head narrow" style="max-width:860px">
+      <div class="crumbs"><a href="/explore.html">Explore</a> /</div>
+      <h1>Flare HF absorption on any date</h1>
+      <p class="lede">Pick a moment. The XRAP model takes the GOES X-ray flux observed then and estimates how much a shortwave signal is absorbed across the dayside. Every map has its own address, so you can link to a flare.</p>
+    </header>
+
+    {STATIC ? (
+      <div class="card" style="max-width:860px">
+        <p><b>This page is computed on the server</b>, which this copy of the site does not have. Open it on <a href="https://shibajichakraborty.science/explore/flare-map.html">shibajichakraborty.science</a>, or step through the 2017 flare in the <a href="/explore/flare-absorption.html">flare explorer</a>, which runs in your browser.</p>
+      </div>
+    ) : (
+      <>
+        <form class="qform" method="get" action="/explore/flare-map.html">
+          <label>Time (UTC)<input type="datetime-local" name="time" value={timeOk ? iso.slice(0, 16) : ''} required /></label>
+          <label>Frequency, MHz<input type="number" name="freq" value={freq} min="2" max="30" step="0.5" /></label>
+          <label>Model
+            <select name="model"><option value="xrap" selected={model === 'xrap'}>XRAP</option><option value="drap2" selected={model === 'drap2'}>DRAP2</option></select>
+          </label>
+          <button class="btn btn-primary" type="submit">Show</button>
+        </form>
+        <p class="small muted" style="margin-top:-4px">Examples: {EXAMPLES.map(([tt, label], i) => <>{i ? ' · ' : ''}<a href={`/explore/flare-map.html?time=${tt}&freq=${freq}&model=${model}`}>{label}</a></>)}</p>
+
+        {error && <div class="card" style="max-width:860px"><p><b>No map for this request.</b> {error}</p><p class="small muted">GOES data may be missing for that time, or the API may be busy. The last 7 days come from NOAA's real-time feed, earlier dates from NOAA's archive.</p></div>}
+
+        {map && (
+          <>
+            <div class="metrics" style="margin:18px 0 20px">
+              <div class="metric"><b>{map.goes.class ?? flareClass(map.goes.flux_wm2)}</b><span>X-ray class at {fmt(map.goes.time).slice(11)}</span></div>
+              <div class="metric"><b>{map.goes.flux_wm2.toExponential(2)}</b><span>flux, W/m² ({map.goes.satellite})</span></div>
+              <div class="metric"><b>{map.max_db.toFixed(map.max_db < 1 ? 2 : 1)} dB</b><span>largest absorption at {freq} MHz</span></div>
+              <div class="metric"><b>{model.toUpperCase()}</b><span>model, {map.res_deg}° grid</span></div>
+            </div>
+            <AbsorptionMap map={map} vmax={vmax} overflow={map.max_db > vmax} label={`HF absorption at ${freq} MHz, ${fmt(map.time)}`} />
+
+            {chart && (
+              <figure class="card fx-stage fm-chart">
+                <svg viewBox={`0 0 ${W} ${H}`} class="fx-chart" role="img" aria-label="GOES X-ray flux and absorption at the subsolar point, three hours either side">
+                  {chart.yl.map((y) => <><line x1={PAD.l} x2={W - PAD.r} y1={y.y} y2={y.y} stroke="var(--border)" /><text x={PAD.l - 8} y={y.y + 4} text-anchor="end" font-size="15" fill="var(--muted)">{y.label}</text></>)}
+                  {chart.ticks.map((k) => <text x={k.x} y={H - 6} text-anchor="middle" font-size="15" fill="var(--muted)">{k.label}</text>)}
+                  <text x={W - PAD.r + 8} y={PAD.t + 10} font-size="15" fill="#bb3754">{chart.amax} dB</text>
+                  <text x={W - PAD.r + 8} y={H - PAD.b} font-size="15" fill="#bb3754">0</text>
+                  <path d={chart.flux} class="line-flux" />
+                  <path d={chart.abs} class="line-abs" />
+                  <line x1={chart.cursor} x2={chart.cursor} y1={PAD.t} y2={H - PAD.b} class="cursor" />
+                </svg>
+                <figcaption class="small muted"><span style="color:var(--accent)">━</span> GOES 0.1–0.8 nm flux (class scale, left) · <span style="color:#bb3754">━</span> absorption at {freq} MHz under the subsolar point (right) · dashed line: the map time. Times UT.</figcaption>
+              </figure>
+            )}
+
+            <details class="card fx-prov" style="margin-top:24px">
+              <summary><b>Data and code</b></summary>
+              <ul class="small">
+                <li><b>Model code:</b> <a href={map.provenance.repository}>XRAP {map.provenance.version}</a> at commit <code>{String(map.provenance.commit).slice(0, 7)}</code>; {map.provenance.function}</li>
+                <li><b>Input data:</b> {map.provenance.data_source}</li>
+                <li><b>Served by:</b> <a href="https://github.com/shibaji7/research-api">{map.provenance.service}</a>; the same numbers at <a href={`https://api.shibajichakraborty.science/xrap/v1/map?time=${iso}&freq=${freq}&model=${model}&res=2`}><code>/xrap/v1/map</code></a></li>
+                <li><b>Reference:</b> {map.provenance.cite}</li>
+                <li><b>Coastlines:</b> Natural Earth 1:110m (public domain)</li>
+              </ul>
+            </details>
+          </>
+        )}
+      </>
+    )}
+
+    <div class="narrow prose" style="margin-top:28px;max-width:860px">
+      <h2>How to read it</h2>
+      <p>The map shows one-way vertical D-region absorption at the chosen frequency, from the X-ray flux observed at that moment. It is a model estimate, not a radio measurement. The colour scale adapts to the largest value on the map, so check the legend before comparing two maps.</p>
+      <p>XRAP's archive flux is NOAA's science-quality GOES data put on the flare-class scale; for some large flares this differs from the class in NOAA's official event list. The <a href="/now.html">Sun now</a> page shows the current flux; the <a href="/explore/flare-absorption.html">2017 flare explorer</a> steps through one event minute by minute.</p>
+    </div>
+  </div>
+</Base>

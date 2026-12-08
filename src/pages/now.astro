@@ -1,0 +1,126 @@
+---
+// /now: the Sun's X-ray output and its effect on HF radio, rendered on the server from the XRAP API
+// (so it works without JavaScript and in link previews). The static mirror cannot call the API and
+// shows the browser-side live panel instead.
+export const prerender = false;
+
+import Base from '../layouts/Base.astro';
+import AbsorptionMap from '../components/AbsorptionMap.astro';
+import LiveSun from '../components/LiveSun.tsx';
+import tables from '../../public/data/live/xrap_tables.json';
+import { api, flareClass, STATIC } from '../lib/api';
+import '../styles/explorer.css';
+
+const FREQS = [5, 10, 15, 20, 30];
+const q = STATIC ? new URLSearchParams() : Astro.url.searchParams;
+const freq = FREQS.includes(Number(q.get('freq'))) ? Number(q.get('freq')) : 10;
+const model = q.get('model') === 'drap2' ? 'drap2' : 'xrap';
+
+const [now, fl] = STATIC ? [null, null] : await Promise.all([
+  api('xrap', 'now', { freq, model, res: 2 }),
+  api('xrap', 'flares'),
+]);
+const d = now?.ok ? now.data : null;
+const flares = fl?.ok ? [...fl.data.flares].filter((f: any) => f.peak).sort((a: any, b: any) => (a.peak < b.peak ? 1 : -1)).slice(0, 12) : [];
+
+// Colour scale fixed at an X1.0 flare with the Sun overhead (as in the live panel), so a quiet Sun
+// shows an almost empty map instead of noise stretched to full colour.
+const interp = (xs: number[], ys: number[], x: number) => {
+  if (x <= xs[0]) return ys[0];
+  for (let i = 1; i < xs.length; i++) if (x <= xs[i]) return ys[i - 1] + ((x - xs[i - 1]) / (xs[i] - xs[i - 1])) * (ys[i] - ys[i - 1]);
+  return ys[ys.length - 1];
+};
+const x1 = 1e-4 * tables.g_db_per_wm2[0] * interp(tables.freq_mhz, tables.f_factor, freq);
+const vmax = Math.round(x1 * 10) / 10;
+
+const fmtTime = (s: string) => new Date(s).toISOString().replace('T', ' ').slice(0, 16) + ' UT';
+const ageMin = d ? Math.round((Date.now() - Date.parse(d.goes.time)) / 60000) : null;
+if (!STATIC && d) Astro.response.headers.set('Cache-Control', 'public, max-age=60');
+if (!STATIC && !d) Astro.response.status = 502;
+const title = d ? `The Sun now: ${d.goes.class ?? flareClass(d.goes.flux_wm2)} X-ray flux` : 'The Sun now';
+---
+<Base title={title} description="Current GOES X-ray flux and flare class, flares of the last 7 days, and an XRAP estimate of HF radio absorption on the dayside, computed on the server from the live NOAA feed.">
+  <div class="wrap">
+    <header class="page-head narrow" style="max-width:860px">
+      <div class="crumbs"><a href="/explore.html">Explore</a> /</div>
+      <h1>The Sun now</h1>
+      <p class="lede">The latest GOES X-ray flux from NOAA, the flares of the past week, and what the XRAP model says the current flux does to shortwave radio on the dayside.</p>
+    </header>
+
+    {STATIC && (
+      <>
+        <p class="card small" style="max-width:860px">This copy of the site has no server, so the panel below reads NOAA directly in your browser. On <a href="https://shibajichakraborty.science/now.html">shibajichakraborty.science</a> this page is computed on the server by the <a href="/services.html#apis">XRAP API</a>.</p>
+        <LiveSun client:load />
+      </>
+    )}
+
+    {!STATIC && !d && (
+      <div class="card" style="max-width:860px">
+        <p><b>The live numbers are not available right now.</b> {now && !now.ok ? now.detail : ''}</p>
+        <p class="small muted">Try again in a minute, or open the <a href="/explore/live.html">browser-side live panel</a>, which reads NOAA directly.</p>
+      </div>
+    )}
+
+    {d && (
+      <>
+        <div class="metrics" style="margin-bottom:20px">
+          <div class="metric"><b>{d.goes.class ?? flareClass(d.goes.flux_wm2)}</b><span>X-ray class (0.1–0.8 nm)</span></div>
+          <div class="metric"><b>{d.goes.flux_wm2.toExponential(2)}</b><span>flux, W/m²</span></div>
+          <div class="metric"><b>{d.max_db.toFixed(d.max_db < 1 ? 2 : 1)} dB</b><span>largest absorption at {freq} MHz ({model.toUpperCase()})</span></div>
+          <div class="metric"><b>{fmtTime(d.goes.time).slice(11)}</b><span>{d.goes.satellite} sample, {ageMin} min ago</span></div>
+        </div>
+
+        <form class="qform" method="get" action="/now.html">
+          <label>Frequency
+            <select name="freq">{FREQS.map((f) => <option value={f} selected={f === freq}>{f} MHz</option>)}</select>
+          </label>
+          <label>Model
+            <select name="model"><option value="xrap" selected={model === 'xrap'}>XRAP</option><option value="drap2" selected={model === 'drap2'}>DRAP2</option></select>
+          </label>
+          <button class="btn" type="submit">Update</button>
+          <span class="small muted">Recomputed at most once a minute.</span>
+        </form>
+
+        <AbsorptionMap map={d} vmax={vmax} overflow={d.max_db > vmax} label={`HF absorption at ${freq} MHz, ${fmtTime(d.goes.time)}`} />
+        <p class="small muted" style="margin-top:6px">Colour scale fixed at an X1.0 flare with the Sun overhead ({vmax} dB at {freq} MHz), so a quiet Sun gives an almost empty map. That is the expected result.</p>
+
+        <h2 style="margin-top:32px">Flares in the last 7 days</h2>
+        {flares.length ? (
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Peak (UT)</th><th>Class</th><th>Begin</th><th>End</th><th>Absorption</th></tr></thead>
+              <tbody>
+                {flares.map((f: any) => (
+                  <tr>
+                    <td>{fmtTime(f.peak)}</td>
+                    <td><b>{f.class ?? flareClass(f.peak_flux_wm2)}</b></td>
+                    <td>{f.begin ? fmtTime(f.begin).slice(11) : '–'}</td>
+                    <td>{f.end ? fmtTime(f.end).slice(11) : '–'}</td>
+                    <td><a href={`/explore/flare-map.html?time=${encodeURIComponent(f.peak.slice(0, 16) + 'Z')}&freq=${freq}&model=${model}`}>Map at peak</a></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : <p class="small muted">{fl && !fl.ok ? `Flare list unavailable: ${fl.detail}` : 'No flares in the NOAA list for the last 7 days.'}</p>}
+
+        <details class="card fx-prov" style="margin-top:24px">
+          <summary><b>Data and code</b></summary>
+          <ul class="small">
+            <li><b>Model code:</b> <a href={d.provenance.repository}>XRAP {d.provenance.version}</a> at commit <code>{String(d.provenance.commit).slice(0, 7)}</code>; {d.provenance.function}</li>
+            <li><b>Input data:</b> {d.provenance.data_source}</li>
+            <li><b>Served by:</b> <a href="https://github.com/shibaji7/research-api">{d.provenance.service}</a>; the same numbers at <a href={`https://api.shibajichakraborty.science/xrap/v1/now?freq=${freq}&model=${model}`}><code>/xrap/v1/now</code></a></li>
+            <li><b>Reference:</b> {d.provenance.cite}</li>
+            <li><b>Coastlines:</b> Natural Earth 1:110m (public domain)</li>
+          </ul>
+        </details>
+      </>
+    )}
+
+    <div class="narrow prose" style="margin-top:28px;max-width:860px">
+      <h2>How to read it</h2>
+      <p>The flare class is set by the 0.1–0.8 nm flux: each letter (A, B, C, M, X) is ten times the one before. Flares of class M and above can cause shortwave fadeouts on the sunlit side of Earth within minutes, strongest where the Sun is overhead and at lower frequencies.</p>
+      <p>The map is a model estimate of one-way vertical D-region absorption from the current flux, not a radio measurement. For a flare step by step, see the <a href="/explore/flare-absorption.html">2017 flare explorer</a>; for any date, the <a href="/explore/flare-map.html">flare map</a>.</p>
+    </div>
+  </div>
+</Base>

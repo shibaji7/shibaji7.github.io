@@ -145,18 +145,20 @@ called, the data source, and the paper to cite. Same rule as the website: real c
 - `GET /xrap/v1/now?freq=` → current flux, class and map from the live SWPC feed (server-side
   version of the live panel).
 
-**SCUBAS** (public, ready)
+**SCUBAS** (public, ready) - built 2026-12-08; magnetometer upload not yet
 - `GET /scubas/v1/profiles` → the built-in Ocean-Earth conductivity profiles.
 - `GET /scubas/v1/events` → bundled published events (TAT-8, March 1989 first).
 - `POST /scubas/v1/cable` → body: cable sections (end coordinates + profile name, terminations) and
   either a bundled event id or an uploaded 1-min magnetometer CSV (size and length capped) →
   per-section E-field and voltage, end potentials, total cable voltage.
 
-**GeoPulse** (public, PyPI)
-- `GET /geopulse/v1/earth-models` → built-in Earth conductivity models.
-- `GET /geopulse/v1/cases` and `GET /geopulse/v1/cases/{id}` → the published case studies in
-  `examples/case_studies` (Hydro-Québec 1989, Halloween 2003, Gannon 2024, …) with their source
-  papers. Exact endpoints follow GeoPulse's own `run`/`params` CLI once its API is reviewed.
+**GeoPulse** (public, PyPI) - built 2026-12-08
+- `GET /geopulse/v1/earth-models` → built-in 1-D Earth conductivity models.
+- `GET /geopulse/v1/earth-models/{id}/impedance` → plane-wave surface impedance, phase, apparent resistivity.
+- `GET /geopulse/v1/benchmarks/horton2012?e_north=&e_east=` → substation GIC on the EPRI21 test grid for a uniform
+  field, next to Horton et al. (2012) Table VII.
+- Not served: GeoPulse's `examples/case_studies`, because most of them use synthetic stand-ins for magnetometer data.
+  A case can be added when it runs on the real data of its source paper.
 
 **raidpy** (marked public in projects.toml, but **not yet in git or on GitHub**)
 - `POST /raidpy/v1/swf` → submit a flare run (location, frequency, time window, formulation);

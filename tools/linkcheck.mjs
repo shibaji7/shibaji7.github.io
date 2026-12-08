@@ -24,6 +24,20 @@ const resolve = (from, href) => {
   return target;
 };
 
+// Pages rendered on request in the server build (`export const prerender = false`) have no file in
+// dist/client; a link to one counts as found when its source page exists.
+const onDemand = new Set();
+(function walk(d) {
+  for (const f of fs.readdirSync(d)) {
+    const p = path.join(d, f);
+    if (fs.statSync(p).isDirectory()) { walk(p); continue; }
+    if (!/\.(astro|ts)$/.test(f) || f.includes('[')) continue;
+    if (!/export const prerender = false/.test(fs.readFileSync(p, 'utf8'))) continue;
+    const route = '/' + path.relative('src/pages', p).replace(/\.(astro|ts)$/, '').replace(/\\/g, '/');
+    onDemand.add(route.endsWith('.json') ? route : route + '.html');
+  }
+})('src/pages');
+
 let bad = 0; const ext = new Map();
 for (const f of files) {
   const html = fs.readFileSync(f, 'utf8');
@@ -33,6 +47,7 @@ for (const f of files) {
     if (/^https?:\/\//.test(href)) { if (!ext.has(href)) ext.set(href, path.relative(root, f)); continue; }
     if (href.startsWith('//')) continue;
     const t = resolve(f, href);
+    if (!fs.existsSync(t) && onDemand.has('/' + path.relative(root, t).replace(/\\/g, '/'))) continue;
     if (!fs.existsSync(t)) { console.log(`MISSING  ${path.relative(root, f)} -> ${href}`); bad++; continue; }
     const hash = href.split('#')[1];
     if (hash && t.endsWith('.html') && !getIds(t).has(decodeURIComponent(hash))) { console.log(`NO-ANCHOR ${path.relative(root, f)} -> ${href}`); bad++; }

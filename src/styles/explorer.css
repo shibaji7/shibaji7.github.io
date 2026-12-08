@@ -80,3 +80,24 @@
 .live-flares td { padding: 5px 6px 5px 0; border-bottom: 1px solid var(--border); }
 .cls-X { color: #bb3754; } .cls-M { color: #d98a1a; }
 @media (max-width: 640px) { .live-ts text { font-size: 20px; } .live-ts .live-band { font-size: 22px; } }
+
+/* server-rendered pages (/now, /explore/flare-map): query forms and tables */
+.qform { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin: 0 0 14px; }
+.qform label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: var(--text-2); }
+.qform input, .qform select { font: inherit; font-size: .92rem; height: 40px; padding: 0 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); }
+.qform .btn { height: 40px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.data-table th, .data-table td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; white-space: nowrap; }
+.data-table th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+
+/* server-rendered absorption map (components/AbsorptionMap.astro) */
+.amap { margin: 0; }
+.amap svg { width: 100%; height: auto; display: block; border-radius: var(--radius, 10px); border: 1px solid var(--border); }
+.amap-bg { fill: var(--surface-2); }
+.amap-coast { fill: none; stroke: var(--text-2); stroke-opacity: .7; stroke-width: .35; vector-effect: non-scaling-stroke; }
+.amap-sun { fill: none; stroke: #f2b24c; stroke-width: 1.2; }
+.amap-legend { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.amap-bar { width: 140px; height: 10px; border-radius: 5px; display: inline-block; }
+.amap-note { margin-left: auto; }
+.fm-chart { margin: 20px 0 0; max-width: 860px; }
