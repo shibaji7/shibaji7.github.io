@@ -25,7 +25,7 @@ Last updated: 2026-12-08.
 | 8–10 Dec | 3: `research-api` repo, XRAP service, Caddy + Redis, runs locally with the website | Claude |
 | 10–13 Dec | Redesign: company-style look, **research first** on the home page, brand = "Shibaji Chakraborty" (mock shown 2026-12-08) | Claude |
 | 13–16 Dec | 4: SCUBAS + GeoPulse services, `/now` and parameterised explorer pages (**done 8 Dec**) | Claude |
-| 16–18 Dec | 5: `/contact` (test mode) + Umami (**built 8 Dec**, push pending) | Claude |
+| 16–18 Dec | 5: `/contact` (test mode) + Umami (**done 8 Dec**) | Claude |
 | by 18 Dec | 6–7: rent Hetzner 2 vCPU / 4 GB (Ashburn); Resend, Turnstile, GitHub OAuth app | Shibaji |
 | 19–21 Dec | 8: server bootstrap; `api.` and `stats.` live | Claude, with OK |
 | 22–23 Dec | 9–10: switch apex and `www` to the server; deploy secrets | Shibaji + Claude |
@@ -106,7 +106,11 @@ Last updated: 2026-12-08.
   message, refuses bad input and other origins, no message text in the log).
 - [x] Link checker: on-request routes with their own extension (e.g. `/stats.js`) count as present. Both builds 0
   problems; form checked in light, dark and at phone width.
-- [ ] Push both repos (needs Shibaji's OK).
+- [x] Pushed 2026-12-08 (website `66b2486`, research-api `edae402`). Website deploy and Check (with `npm test` and the
+  Docker image) green; GitHub Pages contact page keeps the email card. research-api CI green on the first run: Umami
+  heartbeat through `stats.`, test message accepted (`mode: test`), bad input 422, other origin 403, no message
+  text in the log, `/stats.js` off.
+- **Step 5 done.**
 - Server memory limits now add up to about 3.5 GB on the 4 GB server (limits, not use). Watch after step 8.
 
 ## Resume here
