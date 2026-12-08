@@ -146,10 +146,11 @@ Live and pushed: the new site with the redesign, four explorers plus the live GO
 the repo); the server Contact page shows only the form. Every email address on the site (Shibaji's and the six
 referees') is stored encoded in `data-em` and decoded in the browser by `/assets/js/em.js`, so it is not in the HTML
 that harvesters read. Station coordinates checked against USGS, NRCan and BGS: they agree to about 0.01°.
-raidpy: OK to publish (how still to be settled: the public `shibaji7/raidpy` holds the old 1.x code).
+raidpy 2.0 published 2026-12-08 on `shibaji7/raidpy` `main` (old code kept as tag `v1`); CI green on Python
+3.10-3.12. Open for Shibaji: `GPISolver` integrates at every altitude although its docstring says it holds the
+IRI background outside 60-90 km (two tests marked xfail until decided).
 
-**Answers still needed:** contact-form email service and receiving inbox; OK to publish raidpy on GitHub;
-check the FRD/STJ/HAD station coordinates in the cable explorer (the SCUBAS API uses the same ones);
+**Answers still needed:** contact-form email service and receiving inbox; check the FRD/STJ/HAD station coordinates in the cable explorer (the SCUBAS API uses the same ones);
 how to present XRAP's flare-class scale against NOAA's official classes.
 
 
