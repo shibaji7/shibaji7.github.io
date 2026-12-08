@@ -24,7 +24,7 @@ Last updated: 2026-12-08.
 |---|---|---|
 | 8–10 Dec | 3: `research-api` repo, XRAP service, Caddy + Redis, runs locally with the website | Claude |
 | 10–13 Dec | Redesign: company-style look, **research first** on the home page, brand = "Shibaji Chakraborty" (mock shown 2026-12-08) | Claude |
-| 13–16 Dec | 4: SCUBAS + GeoPulse services, `/now` and parameterised explorer pages (**built 8 Dec**, push pending) | Claude |
+| 13–16 Dec | 4: SCUBAS + GeoPulse services, `/now` and parameterised explorer pages (**done 8 Dec**) | Claude |
 | 16–18 Dec | 5: `/contact` (test mode) + Umami | Claude |
 | by 18 Dec | 6–7: rent Hetzner 2 vCPU / 4 GB (Ashburn); Resend, Turnstile, GitHub OAuth app | Shibaji |
 | 19–21 Dec | 8: server bootstrap; `api.` and `stats.` live | Claude, with OK |
@@ -78,7 +78,10 @@ Last updated: 2026-12-08.
   Docker stack through Caddy: SCUBAS (Redis in use; TAT-8 peak −392.74 V at 01:37 UT) and GeoPulse (Horton worst
   difference 0.774 %). The website's `/now` and flare-map checks are skipped until the website is pushed (CI builds
   the website from `master`).
-- [ ] Push the website (needs Shibaji's OK); the next research-api CI run then checks `/now` and the flare map too.
+- [x] Website pushed 2026-12-08 (`9733fe3`); deploy and site check green. On GitHub Pages `/now` shows the browser
+  live panel and the flare map says it needs the server. research-api CI rerun (manual) green with `/now` and the
+  2017 flare map (X10.2) checked through Caddy, rendered from the XRAP container.
+- **Step 4 done.** Next: step 5 (`/contact` form in test mode, Umami).
 - Note for Shibaji: XRAP's archive also reads X6.2 and X6.0 for the 3 Oct 2024 and 14 May 2024 flares, which NOAA
   lists as X9.0 and X8.7 (same scaling question as X10.2 vs X9.3 in 2017). The flare map's example links therefore
   name dates, not classes.
@@ -86,8 +89,7 @@ Last updated: 2026-12-08.
 ## Resume here
 
 Live and pushed: the new site with the redesign, four explorers plus the live GOES panel, the web admin (local only,
-`npm run dev` then `/keystatic`), five colour themes. Platform steps 1–3 are done; step 4 is built and committed
-locally (see above).
+`npm run dev` then `/keystatic`), five colour themes. Platform steps 1–3 are done; step 4 is done and pushed (see above).
 
 **Next for Claude, no server needed:** step 5, the `/contact` form (test mode) and Umami analytics.
 
