@@ -49,7 +49,7 @@ Last updated: 2026-12-06.
 - [x] New pages: `/services.html` (API cards with endpoints, real example response, explorers, principles), `/about.html` (bio, CV, teaching), `/contact.html` (topics, email until the form in step 5).
 - [x] Multi-column footer. Explore, Teaching and CV keep their URLs (reached from Services, About and the footer).
 - [x] Both builds pass, 0 broken links (83 pages); checked in light, dark and at phone width.
-- [ ] Push (needs Shibaji's OK).
+- [x] Pushed 8 Dec 2026 (45e9f98); deploy and site check green, live.
 - Note for Shibaji: XRAP's GOES-16 data on the flare-class scale reads X10.2 at 12:02 UT on 2017-09-06; NOAA's official class is X9.3.
 
 ## Resume here (paused 2026-12-06)
