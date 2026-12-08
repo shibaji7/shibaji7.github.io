@@ -74,7 +74,11 @@ Last updated: 2026-12-08.
 - [x] Services page: SCUBAS and GeoPulse cards now "Launching December 2026" with their real endpoints; GeoPulse cites
   Horton et al. (2012), doi:10.1109/TPWRD.2012.2206407 (checked on Crossref).
 - [x] Link checker counts on-request pages (`prerender = false`) as present. Server and static builds: 0 problems.
-- [ ] Push `research-api` (CI is the only place the Docker stack runs) and the website (needs Shibaji's OK).
+- [x] `research-api` pushed 2026-12-08 (`99fb44d`, CI fix `0bc43a6`); CI green: all three test suites, and in the
+  Docker stack through Caddy: SCUBAS (Redis in use; TAT-8 peak −392.74 V at 01:37 UT) and GeoPulse (Horton worst
+  difference 0.774 %). The website's `/now` and flare-map checks are skipped until the website is pushed (CI builds
+  the website from `master`).
+- [ ] Push the website (needs Shibaji's OK); the next research-api CI run then checks `/now` and the flare map too.
 - Note for Shibaji: XRAP's archive also reads X6.2 and X6.0 for the 3 Oct 2024 and 14 May 2024 flares, which NOAA
   lists as X9.0 and X8.7 (same scaling question as X10.2 vs X9.3 in 2017). The flare map's example links therefore
   name dates, not classes.
