@@ -32,6 +32,16 @@ Last updated: 2026-12-06.
 | 24–31 Dec | buffer; 12: uptime alerts, failover runbook tested | Claude |
 | January | 11: raidpy (after publishing) and TRACE, server resize | both |
 
+### Step 3 status (2026-12-08)
+
+- [x] New repo `~/Research/Individual_Studies/research-api` (local only; GitHub repo `shibaji7/research-api` not created yet).
+- [x] Shared helpers: provenance block, Redis cache (memory fallback), 60/min per-IP limit, JSON errors.
+- [x] XRAP service (XRAP pinned to commit `3294843`): `absorption`, `timeseries`, `map`, `now`, `flares`, docs at `/xrap/docs`. 9 unit tests pass (each number checked against XRAP's own functions); live test against SWPC passes; real 2017-09-06 run gives 54.0 dB at 10 MHz, 20N 30E.
+- [x] `Caddyfile` + `compose.yml` (Caddy, website, XRAP, Redis); `.env.example` for the server.
+- [x] CI: unit + live tests, then the whole stack started and checked through Caddy.
+- [ ] Create the public GitHub repo and push (needs Shibaji's OK), then watch CI run the stack (no Docker on this machine).
+- Note for Shibaji: XRAP's GOES-16 data on the flare-class scale reads X10.2 at 12:02 UT on 2017-09-06; NOAA's official class is X9.3.
+
 ## Resume here (paused 2026-12-06)
 
 Live and pushed: the new site, four explorers plus the live GOES panel, the web admin
