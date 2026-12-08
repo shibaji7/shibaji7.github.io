@@ -18,6 +18,20 @@ Last updated: 2026-12-06.
 
 **Publisher:** Claude-LinkedIn PR https://github.com/shibaji7/scicomm-studio/pull/3 is merged (`858bb17`); the publisher writes Astro output for the new domain.
 
+## Year-end schedule (agreed 2026-12-08): live website + APIs by 31 Dec, one step at a time
+
+| Target date | Step | Who |
+|---|---|---|
+| 8–10 Dec | 3: `research-api` repo, XRAP service, Caddy + Redis, runs locally with the website | Claude |
+| 10–13 Dec | Redesign: company-style look, **research first** on the home page, brand = "Shibaji Chakraborty" (mock shown 2026-12-08) | Claude |
+| 13–16 Dec | 4: SCUBAS + GeoPulse services, `/now` and parameterised explorer pages | Claude |
+| 16–18 Dec | 5: `/contact` (test mode) + Umami | Claude |
+| by 18 Dec | 6–7: rent Hetzner 2 vCPU / 4 GB (Ashburn); Resend, Turnstile, GitHub OAuth app | Shibaji |
+| 19–21 Dec | 8: server bootstrap; `api.` and `stats.` live | Claude, with OK |
+| 22–23 Dec | 9–10: switch apex and `www` to the server; deploy secrets | Shibaji + Claude |
+| 24–31 Dec | buffer; 12: uptime alerts, failover runbook tested | Claude |
+| January | 11: raidpy (after publishing) and TRACE, server resize | both |
+
 ## Resume here (paused 2026-12-06)
 
 Live and pushed: the new site, four explorers plus the live GOES panel, the web admin
