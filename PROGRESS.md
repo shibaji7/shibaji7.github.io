@@ -128,6 +128,20 @@ Last updated: 2026-12-08.
   `sshd -t` failure that was silently skipped (now fails and removes the hardening file).
 - Not yet wired: the web admin (Keystatic) in GitHub mode on the server; needs the GitHub OAuth app (step 7).
 
+### Step 8 status (2026-12-08): server live, `api.` public
+- Server: Hetzner `ubuntu-2gb-hel1-1`, **Helsinki**, x86, 1 vCPU / 2 GB / 40 GB, 5.222.38.249 and
+  2a01:4f9:c018:513f::1. SSH: `ssh research-hub` (user `deploy`, key `~/.ssh/hetzner_key`); root and passwords off.
+- DNS: `api` A + AAAA, DNS only. Apex and `www` still on GitHub Pages (step 9 not done).
+- `bootstrap.sh` ran clean. First `deploy.sh` found two problems, fixed in research-api: XRAP's CPU limit 1.5 >
+  1 vCPU (`28108c5`), and the `admin@localhost` ACME placeholder that Let's Encrypt rejects (`96d3dbb`, no contact
+  email now). Let's Encrypt certificate for `api.` until 8 Mar 2027 (Caddy renews).
+- Checks: `check.sh local` 0 failed; from outside over IPv4, all API endpoints 200, XRAP `/now` live, SCUBAS
+  TAT-8 peak -392.74 V at 01:37Z. IPv6 from outside not tested (the ERAU workstation has no IPv6).
+- Memory measured: containers ~770 MB (xrap 268, scubas 220, geopulse 167, website 86, caddy 23, redis 4);
+  machine 1.09 GB used, 820 MB available, swap 90 MB. Disk 14 GB used (images and build cache).
+- Server `.env`: `API_ADDR`, `CF_BEACON_TOKEN`, `CONTACT_TO` (Shibaji's ERAU inbox), contact form in test mode.
+- Preview the server's website: `ssh -L 8080:localhost:80 research-hub`, then http://localhost:8080.
+
 ## Resume here
 
 Live and pushed: the new site with the redesign, four explorers plus the live GOES panel, the web admin (local only,
