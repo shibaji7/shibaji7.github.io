@@ -113,12 +113,25 @@ Last updated: 2026-12-08.
 - **Step 5 done.**
 - Server memory limits now add up to about 3.5 GB on the 4 GB server (limits, not use). Watch after step 8.
 
+### Step 8 preparation (2026-12-08)
+
+- [x] `research-api/ops/` (commit `038aece`, not pushed): `bootstrap.sh` (as root, once: updates, 2 GB swap, user
+  `deploy`, SSH keys only and no root login, firewall 22/80/443, Docker, code in `/srv`, nightly analytics
+  backup), `deploy.sh` (refuses empty or development secrets, builds, waits for healthy, checks), `check.sh local |
+  public [site]`, `backup-umami.sh`, and `ops/README.md`: the runbook for step 8 (DNS for `api.` and `stats.`,
+  bootstrap, `.env`, deploy, Umami password), step 9 (cut-over) and failover (GitHub Pages records).
+- [x] `.env.example` is now phase 1 (only `api.` and `stats.`); the website lines are uncommented at the cut-over.
+- [x] shellcheck clean; `deploy.sh` checks tested locally (found and fixed a silent exit when a setting is commented out).
+- [ ] CI job `ops` runs `bootstrap.sh` on a fresh GitHub Ubuntu 24.04 VM, then `deploy.sh` as `deploy`, then the
+  backup: needs the push.
+- Not yet wired: the web admin (Keystatic) in GitHub mode on the server; needs the GitHub OAuth app (step 7).
+
 ## Resume here
 
 Live and pushed: the new site with the redesign, four explorers plus the live GOES panel, the web admin (local only,
 `npm run dev` then `/keystatic`), five colour themes. Platform steps 1–3 are done; step 4 is done and pushed (see above).
 
-**Next:** steps 6–7 are Shibaji's (below). Claude can meanwhile write the server bootstrap (`ops/` in research-api) for step 8.
+**Next:** steps 6–7 are Shibaji's (below). The step 8 scripts and runbook are ready in `research-api/ops/`.
 
 **For Shibaji (steps 6–7, about 30–45 minutes, by 18 December):**
 1. Hetzner account and payment method.
