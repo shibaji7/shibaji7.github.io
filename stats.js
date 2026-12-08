@@ -1,1 +1,1 @@
-/* analytics off */
+(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon',"{\"token\":\"7ad342506dd34d7db15c4287b8f8d843\"}");document.head.appendChild(s);})();
