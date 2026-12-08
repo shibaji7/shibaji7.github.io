@@ -16,6 +16,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Unit tests (contact form)
+        run: npm test
       - run: npm run build
       - name: Internal links and anchors (server build)
         run: node tools/linkcheck.mjs dist/client
@@ -35,7 +37,7 @@ jobs:
           docker run -d --name web -p 4321:4321 website:ci
           for i in $(seq 1 30); do curl -sf localhost:4321/api/health.json && break; sleep 1; done
           curl -sf localhost:4321/api/health.json | grep '"mode":"server"'
-          for p in / /publications.html /blog/solar-burps.html /explore/live.html /explore/cable-voltage.html; do
+          for p in / /publications.html /blog/solar-burps.html /explore/live.html /explore/cable-voltage.html /contact.html /stats.js; do
             curl -sf -o /dev/null -w "%{http_code} $p\n" localhost:4321$p
           done
           docker logs web

@@ -25,7 +25,7 @@ Last updated: 2026-12-08.
 | 8–10 Dec | 3: `research-api` repo, XRAP service, Caddy + Redis, runs locally with the website | Claude |
 | 10–13 Dec | Redesign: company-style look, **research first** on the home page, brand = "Shibaji Chakraborty" (mock shown 2026-12-08) | Claude |
 | 13–16 Dec | 4: SCUBAS + GeoPulse services, `/now` and parameterised explorer pages (**done 8 Dec**) | Claude |
-| 16–18 Dec | 5: `/contact` (test mode) + Umami | Claude |
+| 16–18 Dec | 5: `/contact` (test mode) + Umami (**built 8 Dec**, push pending) | Claude |
 | by 18 Dec | 6–7: rent Hetzner 2 vCPU / 4 GB (Ashburn); Resend, Turnstile, GitHub OAuth app | Shibaji |
 | 19–21 Dec | 8: server bootstrap; `api.` and `stats.` live | Claude, with OK |
 | 22–23 Dec | 9–10: switch apex and `www` to the server; deploy secrets | Shibaji + Claude |
@@ -86,12 +86,35 @@ Last updated: 2026-12-08.
   lists as X9.0 and X8.7 (same scaling question as X10.2 vs X9.3 in 2017). The flare map's example links therefore
   name dates, not classes.
 
+### Step 5 status (2026-12-08)
+
+- [x] **Contact form** on the server: `/contact.html` (rendered per request) posts to `/api/contact`
+  (`src/lib/contact.ts`). Name, email, affiliation, topic, message; hidden spam field; 5 messages per hour per
+  address; Cloudflare Turnstile when its keys are set; delivery by Resend or Postmark with reply-to the sender;
+  optional ntfy push with the topic only. **Test mode by default**: checks the message, sends nothing, keeps
+  nothing; the log line has only the topic and the length. Live mode refuses to run half-configured (503).
+  Works without JavaScript (post and redirect) and with it (inline answer). Topic cards link to the form with the
+  topic chosen. The static mirror keeps the email card.
+- [x] 11 unit tests (`npm test`, Node's built-in runner; also in the website's Check workflow): validation, spam
+  field, rate limit, bot check, Resend and Postmark payloads, push without personal data, provider failure.
+- [x] `astro.config.mjs`: `security.allowedDomains` lists the site's domain and localhost, so Astro trusts the
+  Host/X-Forwarded headers from Caddy (without it, every real form post would fail the same-origin check).
+- [x] **Analytics**: `/stats.js` loads Umami only when the server sets `UMAMI_URL` and `UMAMI_WEBSITE_ID`
+  (pre-built pages carry no analytics id; the static mirror has no analytics). research-api compose adds Umami
+  3.5.0 + Postgres 16 at `stats.`; first login is `admin` / `umami` and must be changed at once (step 8).
+- [x] research-api CI checks `stats.` and, once the website is pushed, the form through Caddy (accepts a test
+  message, refuses bad input and other origins, no message text in the log).
+- [x] Link checker: on-request routes with their own extension (e.g. `/stats.js`) count as present. Both builds 0
+  problems; form checked in light, dark and at phone width.
+- [ ] Push both repos (needs Shibaji's OK).
+- Server memory limits now add up to about 3.5 GB on the 4 GB server (limits, not use). Watch after step 8.
+
 ## Resume here
 
 Live and pushed: the new site with the redesign, four explorers plus the live GOES panel, the web admin (local only,
 `npm run dev` then `/keystatic`), five colour themes. Platform steps 1–3 are done; step 4 is done and pushed (see above).
 
-**Next for Claude, no server needed:** step 5, the `/contact` form (test mode) and Umami analytics.
+**Next:** steps 6–7 are Shibaji's (below). Claude can meanwhile write the server bootstrap (`ops/` in research-api) for step 8.
 
 **For Shibaji (steps 6–7, about 30–45 minutes, by 18 December):**
 1. Hetzner account and payment method.

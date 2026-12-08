@@ -34,7 +34,7 @@ const onDemand = new Set();
     if (!/\.(astro|ts)$/.test(f) || f.includes('[')) continue;
     if (!/export const prerender = false/.test(fs.readFileSync(p, 'utf8'))) continue;
     const route = '/' + path.relative('src/pages', p).replace(/\.(astro|ts)$/, '').replace(/\\/g, '/');
-    onDemand.add(route.endsWith('.json') ? route : route + '.html');
+    onDemand.add(/\.[a-z]+$/.test(route) ? route : route + '.html'); // stats.js.ts -> /stats.js, contact.astro -> /contact.html
   }
 })('src/pages');
 

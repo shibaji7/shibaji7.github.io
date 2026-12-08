@@ -211,7 +211,7 @@ called, the data source, and the paper to cite. Same rule as the website: real c
 | 2 | Claude | Website: move software / themes / explorers to content collections; add Keystatic (local mode first) |
 | 3 | Claude | `research-api` repo: Caddy, Redis, XRAP service + tests; compose runs the website and API together locally |
 | 4 | Claude | SCUBAS and GeoPulse services; `/now` and parameterised explorer pages using the XRAP API |
-| 5 | Claude | `/contact` with Turnstile and email delivery (test mode); Umami container |
+| 5 | Claude | `/contact` with Turnstile and email delivery (test mode); Umami container (built 2026-12-08) |
 | 6 | Shibaji | Hetzner account, SSH key, create a 2 vCPU / 4 GB server in Ashburn (resize at step 11); tell Claude its IP |
 | 7 | Shibaji | Accounts: Resend or Postmark (verify the domain with the DNS records they give), Cloudflare Turnstile site key; GitHub OAuth app for Keystatic (Claude walks through each) |
 | 8 | Claude (with OK) | Bootstrap the server (user, firewall, Docker), first deploy on `api.` and `stats.` only, check HTTPS |

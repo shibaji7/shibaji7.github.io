@@ -279,3 +279,16 @@ dialog.search { --pagefind-ui-scale: .85; --pagefind-ui-primary: var(--accent); 
 .sec-intro p.eyebrow { color: var(--accent); font-size: .78rem; margin-bottom: .6rem; }
 .section.band, .section + .section.band { padding: clamp(44px, 6vw, 80px) 0; }
 .metric span { line-height: 1.4; display: block; }
+
+/* contact form (pages/contact.astro) */
+.cform { display: flex; flex-direction: column; gap: 12px; }
+.cform label { display: flex; flex-direction: column; gap: 5px; font-size: .88rem; font-weight: 500; color: var(--text-2); }
+.cform input, .cform select, .cform textarea { font: inherit; font-size: .95rem; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); }
+.cform textarea { resize: vertical; min-height: 140px; }
+.cform input:focus-visible, .cform select:focus-visible, .cform textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+.cform .btn { align-self: flex-start; }
+.cform .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cform-note { background: var(--surface-2); border-radius: 8px; padding: 8px 12px; margin: 0; }
+.card p.cform-error, .card p.cform-status:not(:empty) { color: #b4232f; margin: 0; }
+:root[data-theme="dark"] .card p.cform-error, :root[data-theme="dark"] .card p.cform-status:not(:empty) { color: #ff8a8a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .card p.cform-error, :root:not([data-theme="light"]) .card p.cform-status:not(:empty) { color: #ff8a8a; } }

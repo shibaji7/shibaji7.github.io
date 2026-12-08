@@ -33,4 +33,12 @@ export default defineConfig({
     ...(STATIC_MIRROR ? [prerenderEverything] : [react({ include: ['**/node_modules/@keystatic/**'] }), keystatic()]),
   ],
   ...(STATIC_MIRROR ? {} : { adapter: node({ mode: 'standalone' }) }),
+  // Behind Caddy the request host comes from Host / X-Forwarded-*; Astro trusts them only for these
+  // names. Needed for the contact form's same-origin check and for Astro.url on server pages.
+  security: {
+    allowedDomains: [
+      { hostname: new URL(SITE_URL).hostname, protocol: 'https' },
+      { hostname: 'localhost', protocol: 'http' },
+    ],
+  },
 });

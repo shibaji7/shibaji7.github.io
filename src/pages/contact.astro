@@ -1,12 +1,26 @@
 ---
+// Contact. On the server: a form (POST /api/contact; see src/lib/contact.ts), with a Cloudflare
+// Turnstile check when TURNSTILE_SITEKEY is set. The static mirror has no server, so it shows email.
+export const prerender = false;
+
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import { STATIC } from '../lib/api';
+import { TOPICS as FORM_TOPICS } from '../lib/contact';
+
 const TOPICS = [
   ['wave', 'Research collaboration', 'Joint studies of flares, storms or eclipses and their effects on radio, navigation, cables and power grids.'],
   ['chart', 'Model runs and data', 'XRAP, SCUBAS or GeoPulse runs for a specific event, network or dataset, and questions about the APIs.'],
   ['book', 'Talks and reviews', 'Seminars, workshops, outreach talks, and journal or proposal reviews.'],
   ['compass', 'Students', 'Questions about research projects in space weather and ionospheric physics.'],
 ];
+const q = STATIC ? new URLSearchParams() : Astro.url.searchParams;
+const sent = q.get('sent');
+const error = q.get('error');
+const pre = (FORM_TOPICS as readonly string[]).includes(q.get('topic') ?? '') ? q.get('topic') : '';
+const sitekey = STATIC ? '' : process.env.TURNSTILE_SITEKEY || '';
+const testMode = !STATIC && process.env.CONTACT_MODE !== 'live';
+if (!STATIC) Astro.response.headers.set('Cache-Control', 'no-store');
 ---
 <Base title="Contact" description="Contact Shibaji Chakraborty about research collaborations, model runs and data, talks and student projects in space weather.">
   <div class="wrap">
@@ -19,14 +33,49 @@ const TOPICS = [
   <section class="section" style="padding-top:0">
     <div class="wrap hero-grid" style="align-items:start">
       <div class="grid grid-2">
-        {TOPICS.map(([icon, h, p]) => (
+        {TOPICS.map(([icon, h, p]) => STATIC ? (
           <div class="card feature tone-blue"><span class="theme-icon"><Icon name={icon} /></span><h3>{h}</h3><p>{p}</p></div>
+        ) : (
+          <a class="card feature tone-blue" href={`/contact.html?topic=${encodeURIComponent(h)}#form`}><span class="theme-icon"><Icon name={icon} /></span><h3>{h}</h3><p>{p}</p></a>
         ))}
       </div>
-      <div class="card" style="padding:24px">
-        <h2 style="font-size:1.2rem">Email</h2>
-        <p class="muted small" style="margin:0 0 14px">A contact form arrives with the new server in December 2026.</p>
-        <a class="btn btn-primary" href="mailto:chakras4@erau.edu"><Icon name="mail" size={18} />chakras4@erau.edu</a>
+      <div class="card" style="padding:24px" id="form">
+        {STATIC ? (
+          <>
+            <h2 style="font-size:1.2rem">Email</h2>
+            <p class="muted small" style="margin:0 0 14px">A contact form arrives with the new server in December 2026.</p>
+            <a class="btn btn-primary" href="mailto:chakras4@erau.edu"><Icon name="mail" size={18} />chakras4@erau.edu</a>
+          </>
+        ) : sent ? (
+          <div role="status">
+            <h2 style="font-size:1.2rem">Thank you</h2>
+            {sent === 'live'
+              ? <p>Your message is on its way. Shibaji will reply by email.</p>
+              : <p>The form is in <b>test mode</b>: your message was checked but <b>not sent</b>. Please use the links below for now.</p>}
+            <a class="btn btn-sm" href="/contact.html#form">Write another</a>
+          </div>
+        ) : (
+          <form class="cform" method="post" action="/api/contact" id="contact-form">
+            <h2 style="font-size:1.2rem">Send a message</h2>
+            {testMode && <p class="cform-note small">Test mode: the form checks your message but does not send it yet.</p>}
+            {error && <p class="cform-error small" role="alert">{error}</p>}
+            <label>Name<input name="name" required maxlength="120" autocomplete="name" /></label>
+            <label>Email<input name="email" type="email" required maxlength="200" autocomplete="email" /></label>
+            <label><span>Affiliation <span class="muted">(optional)</span></span><input name="affiliation" maxlength="200" autocomplete="organization" /></label>
+            <label>Topic
+              <select name="topic" required>
+                <option value="" disabled selected={!pre}>Choose one</option>
+                {FORM_TOPICS.map((t) => <option value={t} selected={t === pre}>{t}</option>)}
+              </select>
+            </label>
+            <label>Message<textarea name="message" required minlength="20" maxlength="5000" rows="7" placeholder="Dates, places, instruments or data you have in mind help."></textarea></label>
+            <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+            {sitekey && <div class="cf-turnstile" data-sitekey={sitekey} data-theme="auto"></div>}
+            <button class="btn btn-primary" type="submit">Send</button>
+            <p class="muted small" style="margin:6px 0 0">Your message goes to Shibaji by email and is not stored on this site.</p>
+            <p class="cform-status small" aria-live="polite"></p>
+          </form>
+        )}
         <h2 style="font-size:1.2rem;margin-top:26px">Elsewhere</h2>
         <div class="list">
           <a class="list-item" href="https://github.com/shibaji7"><span class="li-title">GitHub</span><div class="li-meta">Code for every model on this site</div></a>
@@ -36,4 +85,25 @@ const TOPICS = [
       </div>
     </div>
   </section>
+  {sitekey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+  {!STATIC && (
+    <script is:inline>
+      // Send without leaving the page; without JavaScript the form posts and redirects back.
+      const f = document.getElementById('contact-form');
+      if (f) f.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const st = f.querySelector('.cform-status'), btn = f.querySelector('button[type=submit]');
+        btn.disabled = true; st.textContent = 'Sending…';
+        try {
+          const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { accept: 'application/json' } });
+          const j = await r.json();
+          if (j.ok) { location.href = '/contact.html?sent=' + j.mode + '#form'; return; }
+          st.textContent = j.error || 'Something went wrong.';
+          if (j.field && f.elements[j.field]) f.elements[j.field].focus();
+          if (window.turnstile) window.turnstile.reset();
+        } catch { st.textContent = 'The message could not be sent. Please check your connection and try again.'; }
+        btn.disabled = false;
+      });
+    </script>
+  )}
 </Base>
