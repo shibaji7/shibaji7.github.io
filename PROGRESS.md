@@ -25,9 +25,9 @@ Last updated: 2026-12-08.
 | 8–10 Dec | 3: `research-api` repo, XRAP service, Caddy + Redis, runs locally with the website | Claude |
 | 10–13 Dec | Redesign: company-style look, **research first** on the home page, brand = "Shibaji Chakraborty" (mock shown 2026-12-08) | Claude |
 | 13–16 Dec | 4: SCUBAS + GeoPulse services, `/now` and parameterised explorer pages (**done 8 Dec**) | Claude |
-| 16–18 Dec | 5: `/contact` (test mode) + Umami (**done 8 Dec**) | Claude |
-| by 18 Dec | 6–7: rent Hetzner 2 vCPU / 4 GB (Ashburn); Resend, Turnstile, GitHub OAuth app | Shibaji |
-| 19–21 Dec | 8: server bootstrap; `api.` and `stats.` live | Claude, with OK |
+| 16–18 Dec | 5: `/contact` (test mode) + analytics (**done 8 Dec**; Umami replaced by Cloudflare Web Analytics) | Claude |
+| by 18 Dec | 6–7: rent Hetzner CPX12 2 GB or CPX22 4 GB (Ashburn); Resend, Turnstile, Cloudflare Web Analytics token, GitHub OAuth app | Shibaji |
+| 19–21 Dec | 8: server bootstrap; `api.` live | Claude, with OK |
 | 22–23 Dec | 9–10: switch apex and `www` to the server; deploy secrets | Shibaji + Claude |
 | 24–31 Dec | buffer; 12: uptime alerts, failover runbook tested | Claude |
 | January | 11: raidpy (after publishing) and TRACE, server resize | both |
@@ -137,7 +137,10 @@ Live and pushed: the new site with the redesign, four explorers plus the live GO
 
 **For Shibaji (steps 6–7, about 30–45 minutes, by 18 December):**
 1. Hetzner account and payment method.
-2. Server: 2 vCPU / 4 GB, Ashburn, Ubuntu 24.04, with your SSH key; send Claude the IP. (Resize to 4 vCPU / 8 GB when raidpy is added.)
+2. Server: CPX12 (1 vCPU / 2 GB, $10.99/mo) or CPX22 (2 vCPU / 4 GB, $19.49/mo), Ashburn, Ubuntu 24.04, with your SSH key;
+   send Claude the IP. (Resize up when raidpy is added.)
+2b. Cloudflare dashboard > Analytics & Logs > Web Analytics > Add a site (`shibajichakraborty.science`), choose the
+   JavaScript snippet, and send Claude the token (it is public: it appears in every page).
 3. Resend or Postmark account; add the DNS records it gives in Cloudflare.
 4. Cloudflare Turnstile site key (contact-form bot check).
 5. GitHub OAuth app (sign in to the admin on the live site).
@@ -149,6 +152,11 @@ that harvesters read. Station coordinates checked against USGS, NRCan and BGS: t
 raidpy 2.0 published 2026-12-08 on `shibaji7/raidpy` `main` (old code kept as tag `v1`); CI green on Python
 3.10-3.12. Open for Shibaji: `GPISolver` integrates at every altitude although its docstring says it holds the
 IRI background outside 60-90 km (two tests marked xfail until decided).
+
+**Changed 2026-12-08: analytics is Cloudflare Web Analytics, not Umami** (to fit a 2 GB server). research-api has no
+Umami, Postgres, `stats.` name or backup job any more; the stack keeps no data except `.env`. The website's
+`/stats.js` loads Cloudflare's beacon when `CF_BEACON_TOKEN` is set: on the server from `.env` (per request), on
+GitHub Pages from the repository variable `CF_BEACON_TOKEN` at build time. Empty = off.
 
 **Answers still needed:** contact-form email service and receiving inbox; check the FRD/STJ/HAD station coordinates in the cable explorer (the SCUBAS API uses the same ones);
 how to present XRAP's flare-class scale against NOAA's official classes.

@@ -23,6 +23,9 @@ jobs:
 
       - name: Build static site (Astro + Pagefind)
         # GitHub Pages serves the static build. Once the server is live this becomes the backup mirror.
+        env:
+          # Cloudflare Web Analytics token (repository variable; public anyway, it is in every page). Empty = off.
+          CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}
         run: |
           npm ci
           npm run build:static

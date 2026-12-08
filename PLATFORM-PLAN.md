@@ -28,10 +28,10 @@ restricted data area, anything that publishes to LinkedIn.
                                  │
                      Hetzner VPS, Ashburn (Ubuntu 24.04, Docker Compose)
                      Caddy: HTTPS, routing, rate limits, compression
-   ┌─────────────────────────────┼──────────────────────────────┬─────────────────────────┐
-shibajichakraborty.science   api.shibajichakraborty.science   stats.shibajichakraborty.science
-Astro (Node server mode)       FastAPI services (below)         Umami analytics
- ├ most pages pre-built        Redis (cache, job queue)         Postgres (analytics only)
+   ┌─────────────────────────────┼──────────────────────────────┐
+shibajichakraborty.science   api.shibajichakraborty.science
+Astro (Node server mode)       FastAPI services (below)
+ ├ most pages pre-built        Redis (cache)
  ├ live pages rendered
  │   per request
  ├ /keystatic  admin (GitHub login)
@@ -65,9 +65,10 @@ Backup: the same pages, pre-built, also deploy to GitHub Pages (shibaji7.github.
   delivered by email through a transactional email service (Resend or Postmark free tier, from a
   `no-reply@` address on the domain) plus an ntfy push. Shibaji's email address is never shown on
   the page. Messages are not stored beyond the delivery log.
-- **Analytics: Umami** (open source, self-hosted, no cookies, no personal data) at
-  `stats.shibajichakraborty.science`, private dashboard. Page views per page, referrers (for
-  example how many visits come from each LinkedIn post), countries, devices.
+- **Analytics: Cloudflare Web Analytics** (free, no cookies, no personal data, hosted by Cloudflare, so
+  nothing runs on the server). Page views per page, referrers (for example visits from LinkedIn),
+  countries, devices, in the Cloudflare dashboard. Works on the GitHub Pages copy too. (Umami was built
+  first and dropped on 2026-12-08 to fit a 2 GB server.)
 
 ### Research APIs
 
@@ -92,7 +93,7 @@ api.shibajichakraborty.science
 
 | Item | Choice | Cost (approx., confirm at purchase) |
 |---|---|---|
-| Server | Hetzner Cloud, Ashburn, VA, Ubuntu 24.04, **start at 2 vCPU / 4 GB** (website + analytics database + XRAP/SCUBAS/GeoPulse APIs). Resize to 4 vCPU / 8 GB when the CPU-heavy raidpy service is added (step 11; a few minutes of downtime). Hetzner backups add 20 % | small single-digit € / month to start, roughly €12–20 / month after resizing (confirm at purchase) |
+| Server | Hetzner Cloud, Ashburn, VA, Ubuntu 24.04, **CPX12, 1 vCPU / 2 GB ($10.99/mo)** runs website + XRAP/SCUBAS/GeoPulse + Redis (about 1–1.2 GB, estimated); CPX22, 2 vCPU / 4 GB ($19.49/mo) for headroom (choice pending). Resize upward when the CPU-heavy raidpy service is added (step 11; a few minutes of downtime). Hetzner backups add 20 % | $10.99 or $19.49 / month (Hetzner US prices seen 2026-12-08) |
 | Email delivery | Resend or Postmark free tier (domain verified in Cloudflare) | free at this volume |
 | Bot protection | Cloudflare Turnstile | free |
 | Backup site | GitHub Pages (static mirror of the pre-built pages) | free |
@@ -121,12 +122,12 @@ APIs and server config: new repository, proposed name `shibaji7/research-api`:
 
 ```
 research-api/
-  compose.yml                 caddy + website + umami + postgres + redis + one service per package
+  compose.yml                 caddy + website + redis + one service per package
   Caddyfile                   sites (apex, www, api, stats), rate limits, CORS
   common/                     shared FastAPI bits: provenance block, limits, errors, caching
   services/xrap/              app.py, Dockerfile (pip install xrap==<pinned>), tests/
   services/scubas/            app.py, Dockerfile, tests/
-  ops/                        server bootstrap script, firewall, backup/cleanup cron
+  ops/                        server bootstrap, deploy and check scripts
   .github/workflows/          test → build images → push to ghcr → deploy over SSH
 ```
 
@@ -197,7 +198,7 @@ called, the data source, and the paper to cite. Same rule as the website: real c
 - **Server security.** SSH keys only, no root or password login, firewall open on 22/80/443 only,
   unattended security upgrades, containers run as non-root with read-only file systems.
 - **Admin access.** Keystatic edits need a GitHub account with write access to the website repo;
-  no passwords stored on the server. Umami dashboard behind its own login.
+  no passwords stored on the server. Analytics lives in the Cloudflare account.
 - **Privacy.** Analytics without cookies or personal data; the contact form keeps no copy beyond
   delivery; Shibaji's email is never in page source.
 - **Data licences.** GOES/SWPC (public domain) and INTERMAGNET data carry their acknowledgement in
@@ -211,10 +212,10 @@ called, the data source, and the paper to cite. Same rule as the website: real c
 | 2 | Claude | Website: move software / themes / explorers to content collections; add Keystatic (local mode first) |
 | 3 | Claude | `research-api` repo: Caddy, Redis, XRAP service + tests; compose runs the website and API together locally |
 | 4 | Claude | SCUBAS and GeoPulse services; `/now` and parameterised explorer pages using the XRAP API |
-| 5 | Claude | `/contact` with Turnstile and email delivery (test mode); Umami container (built 2026-12-08) |
-| 6 | Shibaji | Hetzner account, SSH key, create a 2 vCPU / 4 GB server in Ashburn (resize at step 11); tell Claude its IP |
+| 5 | Claude | `/contact` with Turnstile and email delivery (test mode); analytics loader (Umami built 2026-12-08, replaced by Cloudflare Web Analytics the same day) |
+| 6 | Shibaji | Hetzner account, SSH key, create a CPX12 (2 GB) or CPX22 (4 GB) server in Ashburn; tell Claude its IP; Cloudflare Web Analytics token |
 | 7 | Shibaji | Accounts: Resend or Postmark (verify the domain with the DNS records they give), Cloudflare Turnstile site key; GitHub OAuth app for Keystatic (Claude walks through each) |
-| 8 | Claude (with OK) | Bootstrap the server (user, firewall, Docker), first deploy on `api.` and `stats.` only, check HTTPS |
+| 8 | Claude (with OK) | Bootstrap the server (user, firewall, Docker), first deploy on `api.` only, check HTTPS |
 | 9 | Shibaji (with Claude) | Cut-over: Cloudflare apex and `www` records → server IP; check every old URL, then the publisher end to end |
 | 10 | Shibaji | Deploy secrets in GitHub so pushes deploy automatically |
 | 11 | Shibaji / Claude | Resize the server to 4 vCPU / 8 GB; raidpy published on GitHub, then its job-queue service; TRACE service on the pure-Python tracers (no MATLAB, no PHaRLAP) |
@@ -230,7 +231,7 @@ called, the data source, and the paper to cite. Same rule as the website: real c
 - Website on the server: every URL in today's `dist/` still returns 200 (or its redirect); link
   check clean; LinkedIn preview tags unchanged; SciComm Studio test article publishes and goes
   live; a Keystatic edit becomes a commit and is live after redeploy; a test contact message
-  arrives by email and ntfy; Umami counts a visit; with the server stopped, the GitHub Pages
+  arrives by email and ntfy; Cloudflare Web Analytics counts a visit; with the server stopped, the GitHub Pages
   mirror serves the pre-built pages after the DNS switch.
 
 ## Open questions for Shibaji
