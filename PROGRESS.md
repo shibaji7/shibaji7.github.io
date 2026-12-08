@@ -139,8 +139,7 @@ Live and pushed: the new site with the redesign, four explorers plus the live GO
 1. Hetzner account and payment method.
 2. Server: CPX12 (1 vCPU / 2 GB, $10.99/mo) or CPX22 (2 vCPU / 4 GB, $19.49/mo), Ashburn, Ubuntu 24.04, with your SSH key;
    send Claude the IP. (Resize up when raidpy is added.)
-2b. Cloudflare dashboard > Analytics & Logs > Web Analytics > Add a site (`shibajichakraborty.science`), choose the
-   JavaScript snippet, and send Claude the token (it is public: it appears in every page).
+2b. ~~Cloudflare Web Analytics token~~ done 2026-12-08.
 3. Resend or Postmark account; add the DNS records it gives in Cloudflare.
 4. Cloudflare Turnstile site key (contact-form bot check).
 5. GitHub OAuth app (sign in to the admin on the live site).
@@ -157,6 +156,8 @@ IRI background outside 60-90 km (two tests marked xfail until decided).
 Umami, Postgres, `stats.` name or backup job any more; the stack keeps no data except `.env`. The website's
 `/stats.js` loads Cloudflare's beacon when `CF_BEACON_TOKEN` is set: on the server from `.env` (per request), on
 GitHub Pages from the repository variable `CF_BEACON_TOKEN` at build time. Empty = off.
+Token created 2026-12-08 (Cloudflare > Web Analytics, "Enable with JS Snippet installation") and set as the
+repository variable; copy the same value into the server `.env` at step 8.
 
 **Answers still needed:** contact-form email service and receiving inbox; check the FRD/STJ/HAD station coordinates in the cable explorer (the SCUBAS API uses the same ones);
 how to present XRAP's flare-class scale against NOAA's official classes.
