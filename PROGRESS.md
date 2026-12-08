@@ -122,8 +122,10 @@ Last updated: 2026-12-08.
   bootstrap, `.env`, deploy, Umami password), step 9 (cut-over) and failover (GitHub Pages records).
 - [x] `.env.example` is now phase 1 (only `api.` and `stats.`); the website lines are uncommented at the cut-over.
 - [x] shellcheck clean; `deploy.sh` checks tested locally (found and fixed a silent exit when a setting is commented out).
-- [ ] CI job `ops` runs `bootstrap.sh` on a fresh GitHub Ubuntu 24.04 VM, then `deploy.sh` as `deploy`, then the
-  backup: needs the push.
+- [x] CI job `ops` runs `bootstrap.sh` on a fresh GitHub Ubuntu 24.04 VM, then `deploy.sh` as `deploy`, then the
+  backup: green (research-api run 48094120841). The runs found and fixed four real problems: the key copy, sudoers
+  validation, cloning from a folder `deploy` cannot read (would also have failed from `/root` on the server), and an
+  `sshd -t` failure that was silently skipped (now fails and removes the hardening file).
 - Not yet wired: the web admin (Keystatic) in GitHub mode on the server; needs the GitHub OAuth app (step 7).
 
 ## Resume here
