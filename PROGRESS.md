@@ -142,6 +142,12 @@ Live and pushed: the new site with the redesign, four explorers plus the live GO
 4. Cloudflare Turnstile site key (contact-form bot check).
 5. GitHub OAuth app (sign in to the admin on the live site).
 
+**Decided 2026-12-08:** contact mail goes to Shibaji's ERAU inbox (`CONTACT_TO` in the server `.env`, never in
+the repo); the server Contact page shows only the form. Every email address on the site (Shibaji's and the six
+referees') is stored encoded in `data-em` and decoded in the browser by `/assets/js/em.js`, so it is not in the HTML
+that harvesters read. Station coordinates checked against USGS, NRCan and BGS: they agree to about 0.01°.
+raidpy: OK to publish (how still to be settled: the public `shibaji7/raidpy` holds the old 1.x code).
+
 **Answers still needed:** contact-form email service and receiving inbox; OK to publish raidpy on GitHub;
 check the FRD/STJ/HAD station coordinates in the cable explorer (the SCUBAS API uses the same ones);
 how to present XRAP's flare-class scale against NOAA's official classes.
