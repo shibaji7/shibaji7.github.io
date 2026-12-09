@@ -58,7 +58,7 @@ const current = (href: string) => {
 };
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light" data-palette="paper">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -85,7 +85,10 @@ const current = (href: string) => {
   <script is:inline defer src="/stats.js"></script>
     <script is:inline defer src="/assets/js/em.js"></script>
   <script is:inline>
-    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; const p = localStorage.getItem('palette'); if (p) document.documentElement.dataset.palette = p; } catch (e) {}
+    // Default: Paper, light (set on <html>). A visitor's own choice is remembered; 'ionosphere' = the base palette.
+    try { const d = document.documentElement, t = localStorage.getItem('theme'), p = localStorage.getItem('palette');
+      if (t) d.dataset.theme = t;
+      if (p === 'ionosphere') delete d.dataset.palette; else if (p) d.dataset.palette = p; } catch (e) {}
   </script>
 </head>
 <body>
@@ -182,7 +185,7 @@ const current = (href: string) => {
     menu?.querySelectorAll<HTMLElement>('.palette-opt').forEach((b) => b.addEventListener('click', () => {
       const id = b.dataset.paletteId || '';
       if (id) root.dataset.palette = id; else delete root.dataset.palette;
-      try { id ? localStorage.setItem('palette', id) : localStorage.removeItem('palette'); } catch (e) {}
+      try { localStorage.setItem('palette', id || 'ionosphere'); } catch (e) {}
       mark();
       (menu as any).hidePopover?.();
       window.dispatchEvent(new Event('themechange'));
