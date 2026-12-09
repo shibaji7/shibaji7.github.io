@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="en" data-theme="light" data-palette="paper"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>One flare, two models: how much shortwave radio did the Sun take on 10 Sept 2017? — Shibaji Chakraborty</title><meta name="description" content="A riometer-calibrated absorption model and NOAA's D-RAP X-ray formula disagree 17-fold for the same X8.2 flare. The reason is one line of math, and you can reproduce it in three lines of Python."><link rel="canonical" href="https://shibajichakraborty.science/blog/flare-radio-blackout-models.html"><link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml"><meta property="og:type" content="article"><meta property="og:title" content="One flare, two models: how much shortwave radio did the Sun take on 10 Sept 2017?"><meta property="og:description" content="A riometer-calibrated absorption model and NOAA's D-RAP X-ray formula disagree 17-fold for the same X8.2 flare. The reason is one line of math, and you can reproduce it in three lines of Python."><meta property="og:url" content="https://shibajichakraborty.science/blog/flare-radio-blackout-models.html"><meta property="og:site_name" content="Shibaji Chakraborty"><meta property="og:image" content="https://shibajichakraborty.science/assets/img/blog/flare-radio-blackout-models/figure.png"><meta property="og:image:alt" content="Three panels. Top: GOES X-ray flux rising to an X8.2 flare peak at 16:06 UT on 10 Sept 2017. Middle: 30 MHz one-way radio absorption over Ottawa, 7.4 dB from the riometer-calibrated XRAP model versus 0.4 dB from the D-RAP X-ray formula, about 17 times apart. Bottom: peak absorption rising toward lower HF frequencies for both models."><meta name="twitter:card" content="summary_large_image"><meta name="author" content="Shibaji Chakraborty"><meta property="article:published_time" content="2026-12-09"><meta name="generator" content="scicomm-studio"><link rel="sitemap" href="/sitemap-index.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><script defer src="/stats.js"></script><script defer src="/assets/js/em.js"></script><script>
+    // Default: Paper, light (set on <html>). A visitor's own choice is remembered; 'ionosphere' = the base palette.
+    try { const d = document.documentElement, t = localStorage.getItem('theme'), p = localStorage.getItem('palette');
+      if (t) d.dataset.theme = t;
+      if (p === 'ionosphere') delete d.dataset.palette; else if (p) d.dataset.palette = p; } catch (e) {}
+  </script><link rel="stylesheet" href="/_astro/Base.DXW5iVJP.css"></head><body><a class="sr-only" href="#content">Skip to content</a><header class="site-header"><div class="wrap"><nav class="nav" aria-label="Main"><a class="brand" href="/"><img src="/assets/img/headshot.png" alt="" width="30" height="30"><span class="brand-text">Shibaji Chakraborty<small>Space weather research</small></span></a><div class="nav-links"><a href="/research.html">Research</a><a href="/services.html">Services</a><a href="/publications.html">Publications</a><a href="/projects.html">Software</a><a href="/blog.html" aria-current="page">Writing</a><a href="/about.html">About</a></div><div class="nav-tools"><button class="icon-btn" id="search-open" type="button" aria-label="Search"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="search-label kbd">⌘K</span></button><button class="icon-btn" id="palette-open" type="button" aria-label="Colour theme" popovertarget="palette-menu"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1-.1-2.2 1.1-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15.5" cy="7.5" r="1.2"/></svg></button><div id="palette-menu" class="palette-menu" popover role="menu" aria-label="Colour theme"><p class="palette-head">Colour theme</p><button type="button" role="menuitemradio" class="palette-opt" data-palette-id><span class="palette-sw" style="background: linear-gradient(135deg, #0f1a2a 50%, #7ea8ff 50%)"></span>Ionosphere</button><button type="button" role="menuitemradio" class="palette-opt" data-palette-id="aurora"><span class="palette-sw" style="background: linear-gradient(135deg, #0c1c17 50%, #5fd3b5 50%)"></span>Aurora</button><button type="button" role="menuitemradio" class="palette-opt" data-palette-id="solar"><span class="palette-sw" style="background: linear-gradient(135deg, #1c160e 50%, #f6a75a 50%)"></span>Solar</button><button type="button" role="menuitemradio" class="palette-opt" data-palette-id="plasma"><span class="palette-sw" style="background: linear-gradient(135deg, #141128 50%, #b3a2ff 50%)"></span>Plasma</button><button type="button" role="menuitemradio" class="palette-opt" data-palette-id="paper"><span class="palette-sw" style="background: linear-gradient(135deg, #f6f4ee 50%, #97300f 50%)"></span>Paper</button></div><button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></button><a class="btn btn-primary btn-sm nav-cta" href="/contact.html">Contact</a><button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></nav><div class="mobile-nav" id="mobile-nav" data-open="false"><a href="/research.html">Research</a><a href="/services.html">Services</a><a href="/publications.html">Publications</a><a href="/projects.html">Software</a><a href="/blog.html" aria-current="page">Writing</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></div></header><main id="content" data-pagefind-body><article class="wrap narrow"><header class="page-head"><div class="crumbs"><a href="/blog.html">Writing</a> /</div><div class="li-meta" style="margin-bottom:12px"><span class="chip">space weather</span><span class="chip">ionosphere</span><span class="chip">HF radio</span><span class="chip">solar flares</span></div><h1 class="serif" style="font-weight:600">One flare, two models: how much shortwave radio did the Sun take on 10 Sept 2017?</h1><p class="lede">A riometer-calibrated absorption model and NOAA&#39;s D-RAP X-ray formula disagree 17-fold for the same X8.2 flare. The reason is one line of math, and you can reproduce it in three lines of Python.</p><div class="li-meta" style="margin-top:14px;font-size:.9rem"><img src="/assets/img/headshot.png" alt="" width="28" height="28" style="border-radius:50%;width:28px;height:28px;object-fit:cover"><strong style="color:var(--text)">Shibaji Chakraborty</strong><span>· December 9, 2026</span><span>· 8 min read</span></div></header><div class="thread-box"><span class="thread-label">Series · Flares and HF radio</span><ol><li><span class="here">One flare, two models: how much shortwave radio did the Sun take on 10 Sept 2017? (this article)</span></li></ol></div><div class="prose"><p>On 10 September 2017 the Sun produced an X8.2 flare, the second-largest of Solar Cycle 24 after
+the X9.3 four days earlier. Light takes about eight minutes to reach Earth, so the X-rays arrived
+with no warning beyond the flare itself. Within minutes the sunlit half of the planet had a more
+strongly ionized lower ionosphere, and shortwave radio on that side of the world faded.</p>
+<p>This is a <em>shortwave fadeout</em> (SWF). My PhD was about measuring and modelling it with SuperDARN HF
+radars, and it remains one of the most immediate space-weather effects: no storm cloud crossing
+interplanetary space, no days of lead time, just X-rays.</p>
+<div class="fig-wrap">
+  <img src="/assets/img/blog/flare-radio-blackout-models/figure.png" alt="Three panels. Top: GOES X-ray flux rising to an X8.2 flare peak at 16:06 UT on 10 Sept 2017. Middle: 30 MHz one-way radio absorption over Ottawa, 7.4 dB from the riometer-calibrated XRAP model versus 0.4 dB from the D-RAP X-ray formula, about 17 times apart. Bottom: peak absorption rising toward lower HF frequencies for both models." loading="lazy">
+  <p class="fig-cap">Three panels. Top: GOES X-ray flux rising to an X8.2 flare peak at 16:06 UT on 10 Sept 2017. Middle: 30 MHz one-way radio absorption over Ottawa, 7.4 dB from the riometer-calibrated XRAP model versus 0.4 dB from the D-RAP X-ray formula, about 17 times apart. Bottom: peak absorption rising toward lower HF frequencies for both models. Data: see acknowledgements.</p>
+</div>
+<h2 id="what-actually-absorbs-the-signal">What actually absorbs the signal?</h2>
+<p>Shortwave (HF, 3–30 MHz) signals bounce off the upper ionosphere, which is how a radio in Florida
+can talk to one in Ireland. To get there, they cross the lowest layer, the <strong>D-region</strong>, roughly
+60–90 km up. The air there is dense enough that free electrons, driven back and forth by the radio
+wave, keep colliding with neutral molecules. Each collision turns a little of the wave’s energy into
+heat. More electrons means more collisions, which means more absorption.</p>
+<p>Solar X-rays at 0.1–0.8 nm (the GOES band that defines flare classes A, B, C, M and X) reach down to
+the D-region and ionize it, so absorption rises during a flare and decays over the following hour.</p>
+<h2 id="the-figure-panel-by-panel">The figure, panel by panel</h2>
+<p><strong>Top: the driver.</strong> GOES-15 X-ray flux on a log scale (NOAA flare-class scale). It climbs past
+M-class (10⁻⁵ W m⁻²) and X-class (10⁻⁴ W m⁻²), peaks at 16:06 UT, then takes more than an hour to
+fall back below X-class.</p>
+<p><strong>Middle: the response over Ottawa at 30 MHz.</strong> Ottawa (45.4°N, 75.7°W) was in late morning at the
+flare peak (solar zenith angle about 42°), inside the region where XRAP was calibrated. I used 30 MHz
+because that is the riometers’ frequency. Both curves take the <em>same</em> X-ray input and report
+one-way absorption:</p>
+<ul>
+<li><strong>The D-RAP X-ray formula</strong> (NOAA’s D-Region Absorption Prediction, implemented in XRAP) peaks at
+<strong>0.4 dB</strong>.</li>
+<li><strong>XRAP</strong>, the riometer-calibrated form of Fiori, Chakraborty &amp; Nikitina (2022), peaks at
+<strong>7.4 dB</strong>, about 17 times larger. It stays above 3 dB for 40 minutes.</li>
+</ul>
+<p><strong>Bottom: frequency matters.</strong> Both models scale with frequency as f⁻¹·⁵, so absorption climbs
+toward lower frequencies. At 10 MHz XRAP gives about 39 dB at the peak. For scale, 10 dB already
+means 90% of the signal power is lost, and a skywave link crosses the D-region twice.</p>
+<h2 id="why-17-it-is-built-into-the-formulas">Why 17×? It is built into the formulas</h2>
+<p>D-RAP first computes a <em>highest affected frequency</em> (HAF) that grows with the <strong>logarithm</strong> of the
+X-ray flux, then converts it to absorption. The riometer-fitted model makes absorption proportional
+to the flux itself, so it is <strong>linear</strong> in X-ray flux. For C-class flares the ranking actually flips and the D-RAP formula gives <em>more</em> absorption (see the XRAP docs). For an
+X8 flare, a logarithm and a straight line are far apart. The ratio does not depend on where you are
+or which frequency you use, because both models share the same frequency law and zenith-angle
+dependence. The bigger the flare, the bigger the disagreement.</p>
+<p>So the useful question is not “why 17×?” but “which functional form matches measurements?”</p>
+<h2 id="what-the-measurements-say">What the measurements say</h2>
+<p>Riometers measure exactly this: how much cosmic radio noise at 30 MHz is absorbed on its one-way trip
+through the ionosphere. In our paper (Fiori, Chakraborty &amp; Nikitina, 2022) we started from the simple
+D-RAP-style model and fitted it to 30 MHz riometer data from stations across Canada:</p>
+<ul>
+<li>In a single X2.1 event, the optimized model overestimated measured absorption by about 1% over the
+flare, correcting an <strong>underestimate</strong> by D-RAP.</li>
+<li>Across <strong>87 flares</strong>, fitting each event separately reached a correlation of <strong>R = 0.88</strong> with
+observations (best-fit slope 0.91).</li>
+<li>One generalized model for all 87 events still reached <strong>R = 0.75</strong> (slope 0.80). Its prediction
+efficiency was 0.48, against up to 0.78 for the per-event fits. <strong>This generalized model is the
+XRAP curve in the figure.</strong></li>
+</ul>
+<p>That last number is the honest one: a single model for all flares loses skill compared with per-event
+fits. The direction is still clear. Calibrating against measurements beats keeping a functional form
+that under-responds to strong flares.</p>
+<h2 id="what-this-does-not-show">What this does <em>not</em> show</h2>
+<ul>
+<li>It is not a new measurement. Both curves are models for one event; the riometer validation is in
+the paper.</li>
+<li>XRAP is calibrated in Canada at 30 MHz. Low latitudes, very large zenith angles and low frequencies
+rely on scaling laws that deserve their own validation. Applying the linear law at X8 is only as good
+as the strongest flares in the 87-event calibration set.</li>
+<li>Neither curve includes absorption from energetic particles. The full D-RAP product has a separate
+polar-cap term, and 10 September 2017 also produced a solar energetic particle event (ground-level
+enhancement GLE 72). That matters at high latitudes, not over Ottawa.</li>
+</ul>
+<h2 id="try-it-yourself">Try it yourself</h2>
+<ul>
+<li><strong>This flare on a map:</strong> <a href="https://shibajichakraborty.science/explore/flare-map.html?time=2017-09-10T16:06Z&amp;freq=30&amp;model=xrap">https://shibajichakraborty.science/explore/flare-map.html?time=2017-09-10T16:06Z&amp;freq=30&amp;model=xrap</a>.
+The XRAP absorption map of the sunlit hemisphere at the 16:06 UT peak, with the GOES X-ray flux and the
+absorption under the Sun for three hours either side. Change <code>freq</code> or set <code>model=drap2</code> to see the D-RAP formula.</li>
+<li><strong>The same numbers as data:</strong> <a href="https://api.shibajichakraborty.science/xrap/v1/map?time=2017-09-10T16:06Z&amp;freq=30&amp;model=xrap">https://api.shibajichakraborty.science/xrap/v1/map?time=2017-09-10T16:06Z&amp;freq=30&amp;model=xrap</a>
+returns the global grid as JSON, and
+<a href="https://api.shibajichakraborty.science/xrap/v1/absorption?time=2017-09-10T16:06Z&amp;lat=45.4&amp;lon=-75.7&amp;freq=30&amp;model=xrap">https://api.shibajichakraborty.science/xrap/v1/absorption?time=2017-09-10T16:06Z&amp;lat=45.4&amp;lon=-75.7&amp;freq=30&amp;model=xrap</a>
+returns the Ottawa value, each with a provenance block naming the XRAP commit and the GOES satellite.</li>
+<li><strong>API documentation:</strong> <a href="https://api.shibajichakraborty.science/xrap/docs">https://api.shibajichakraborty.science/xrap/docs</a>. Free, no key, 60 requests a minute.</li>
+<li><strong>A larger flare:</strong> <a href="https://shibajichakraborty.science/explore/flare-absorption.html">https://shibajichakraborty.science/explore/flare-absorption.html</a> steps through
+the X9.3 flare of 6 September 2017, XRAP against the D-RAP formula from 5 to 30 MHz.</li>
+</ul>
+<p>One difference to expect: for this date the explorer and the API read GOES-16, while the figure above uses
+GOES-15. GOES-16 records a higher flux at 16:06 UT, so the API gives about 8.1 dB over Ottawa at 30 MHz
+instead of 7.4 dB, and the explorer labels the flare X9.0 on XRAP’s class scale from that GOES-16 flux.
+NOAA’s official class is X8.2. The D-RAP formula still rounds to 0.4 dB.</p>
+<h2 id="reproduce-it-in-python">Reproduce it in Python</h2>
+<p>Both formulas are in <strong>XRAP</strong> (MIT licence):</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> xrap</span></span>
+<span class="line"><span style="color:#E1E4E8">xrs </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> xrap.fetch_goes_xrs(</span><span style="color:#9ECBFF">"2017-09-10T15:30"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"2017-09-10T18:30"</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">satellite</span><span style="color:#F97583">=</span><span style="color:#79B8FF">15</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">chi </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> xrap.solar_zenith_angle(</span><span style="color:#FFAB70">lat</span><span style="color:#F97583">=</span><span style="color:#79B8FF">45.4</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">lon</span><span style="color:#F97583">=-</span><span style="color:#79B8FF">75.7</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">time</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">xrs[</span><span style="color:#9ECBFF">"time"</span><span style="color:#E1E4E8">].values)</span></span>
+<span class="line"><span style="color:#E1E4E8">dB  </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> xrap.absorption(</span><span style="color:#79B8FF">30.0</span><span style="color:#E1E4E8">, chi, xrs[</span><span style="color:#9ECBFF">"xrsb"</span><span style="color:#E1E4E8">].values, </span><span style="color:#FFAB70">model</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"xrap"</span><span style="color:#E1E4E8">)   </span><span style="color:#6A737D"># or model="drap2"</span></span></code></pre>
+<h2 id="in-this-series">In this series</h2>
+<p>This is part 1 of <em>Flares and HF radio</em>. It builds on an earlier essay,
+<a href="https://shibajichakraborty.science/blog/solar-burps.html">Solar Burps: When the Sun Sneezes, Earth Catches a Cold</a>. Part 2 computes HF
+absorption from first principles for a different flare instead of fitting it; links to it and to later parts appear in the
+series box at the top of this page as each one is published.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>Fiori, R. A. D., Chakraborty, S., &amp; Nikitina, L. (2022). Data-based optimization of a simple
+shortwave fadeout absorption model. <em>Journal of Atmospheric and Solar-Terrestrial Physics</em>, 230,
+105843. <a href="https://doi.org/10.1016/j.jastp.2022.105843">https://doi.org/10.1016/j.jastp.2022.105843</a></li>
+<li>NOAA SWPC, Global D-Region Absorption Prediction documentation.
+<a href="https://www.swpc.noaa.gov/content/global-d-region-absorption-prediction-documentation">https://www.swpc.noaa.gov/content/global-d-region-absorption-prediction-documentation</a></li>
+<li>For a physics-based alternative to both empirical forms, see Chakraborty, S., et al. (2021).
+A modeling framework for estimating ionospheric HF absorption produced by solar flares.
+<em>Radio Science</em>, 56. <a href="https://doi.org/10.1029/2021RS007285">https://doi.org/10.1029/2021RS007285</a></li>
+<li>On the 10 Sept 2017 flare and GLE 72: arXiv:1805.02678 (PASP, doi:10.1088/1538-3873/aaeb7f).</li>
+</ul>
+<h2 id="acknowledgments">Acknowledgments</h2>
+<p><strong>Co-authors.</strong> XRAP is the model of Fiori, R. A. D., Chakraborty, S., &amp; Nikitina, L. (2022), <em>Journal of
+Atmospheric and Solar-Terrestrial Physics</em>, 230, 105843, <a href="https://doi.org/10.1016/j.jastp.2022.105843">https://doi.org/10.1016/j.jastp.2022.105843</a>.
+Thanks to Rob Fiori and Lidia Nikitina.</p>
+<p><strong>Data.</strong></p>
+<ul>
+<li>GOES-15 XRS 0.1–0.8 nm X-ray flux, science-quality data from NOAA NCEI (the figure).</li>
+<li>GOES-16 XRS 0.1–0.8 nm X-ray flux, science-quality data from NOAA NCEI (the explorer and API values).</li>
+<li>XRAP’s calibration used 30 MHz riometer data from the NRCan network across Canada.</li>
+<li>Map coastlines in the explorer: Natural Earth 1:110m (public domain).</li>
+</ul>
+<p><strong>Software.</strong> XRAP (MIT licence), <a href="https://github.com/shibaji7/XRAP">https://github.com/shibaji7/XRAP</a>. The API and explorer code is at
+<a href="https://github.com/shibaji7/research-api">https://github.com/shibaji7/research-api</a>. This research used version 8.0.1 of the SunPy open source
+software package (The SunPy Community et al. 2020, <a href="https://doi.org/10.3847/1538-4357/ab4f7a">https://doi.org/10.3847/1538-4357/ab4f7a</a>) to fetch
+the GOES data.</p>
+<p>Drafted, and website tools built, with help from Claude (Anthropic); I reviewed and edited it.
+The science, data choices and final wording are mine.</p>
+</div><div class="thread-box" style="margin-top:36px"><span class="thread-label">This builds on</span><ul><li><a href="/blog/solar-burps.html">Solar Burps: When the Sun Sneezes, Earth Catches a Cold</a></li></ul></div><p style="margin-top:36px"><a href="/blog.html">← All writing</a></p></article></main><footer class="site-footer"><div class="wrap"><div class="footer-top"><div class="footer-brand"><a class="brand" href="/"><img src="/assets/img/headshot.png" alt="" width="30" height="30" loading="lazy"><span class="brand-text">Shibaji Chakraborty<small>Space weather research</small></span></a><p>Research Scientist at the Space and Atmospheric Instrumentation Lab (SAIL), Embry-Riddle Aeronautical University, Daytona Beach, Florida.</p><a class="btn btn-sm" href="/contact.html">Start a conversation</a></div><nav class="footer-col" aria-label="Research"><h2>Research</h2><a href="/research/flares-hf-radio.html">Flares and HF radio</a><a href="/research/eclipses.html">Eclipses</a><a href="/research/gravity-waves-tids.html">Gravity waves and TIDs</a><a href="/research/gic-submarine-cables.html">GIC and submarine cables</a><a href="/research/solar-features.html">Solar features</a><a href="/research/data-science.html">Data science and ML</a></nav><nav class="footer-col" aria-label="Services"><h2>Services</h2><a href="/services.html#apis">Research APIs</a><a href="/explore.html">Interactive explorers</a><a href="/explore/live.html">Sun now</a><a href="/projects.html">Open-source software</a><a href="/contact.html">Collaborate</a></nav><nav class="footer-col" aria-label="Publications"><h2>Publications</h2><a href="/publications.html">All publications</a><a href="/blog.html">Writing</a><button type="button" class="linklike" data-open-search>Search</button></nav><nav class="footer-col" aria-label="About"><h2>About</h2><a href="/about.html">About</a><a href="/cv.html">CV</a><a href="/teaching.html">Teaching</a><a href="/contact.html">Contact</a></nav></div><div class="footer-bottom"><span>© 2026 Shibaji Chakraborty. Code on this site is open source; figures are from published work or generated from open code and data.</span><div class="socials"><a href="https://github.com/shibaji7">GitHub</a><a href="https://orcid.org/0000-0001-6792-0037">ORCID</a><a href="https://www.linkedin.com/in/shibaji-chakraborty-48bb4065">LinkedIn</a><a href="https://x.com/shibaji22">X</a></div></div></div></footer><dialog class="search" id="search-dialog" aria-label="Search the site"><div id="search-ui"><p class="muted small">Loading search…</p></div></dialog><script type="module">var e=document.documentElement,t=()=>e.dataset.theme?e.dataset.theme===`dark`:matchMedia(`(prefers-color-scheme: dark)`).matches;document.getElementById(`theme-toggle`)?.addEventListener(`click`,()=>{let n=t()?`light`:`dark`;e.dataset.theme=n;try{localStorage.setItem(`theme`,n)}catch{}window.dispatchEvent(new Event(`themechange`))});var n=document.getElementById(`palette-menu`),r=document.getElementById(`palette-open`),i=()=>n?.querySelectorAll(`.palette-opt`).forEach(t=>t.setAttribute(`aria-checked`,String((t.dataset.paletteId||``)===(e.dataset.palette||``))));i(),n?.addEventListener(`toggle`,()=>{let e=r.getBoundingClientRect();n.style.top=`${e.bottom+6}px`,n.style.left=`${Math.max(8,Math.min(e.right-n.offsetWidth,innerWidth-n.offsetWidth-8))}px`}),n?.querySelectorAll(`.palette-opt`).forEach(t=>t.addEventListener(`click`,()=>{let r=t.dataset.paletteId||``;r?e.dataset.palette=r:delete e.dataset.palette;try{localStorage.setItem(`palette`,r||`ionosphere`)}catch{}i(),n.hidePopover?.(),window.dispatchEvent(new Event(`themechange`))}));var a=document.getElementById(`menu-toggle`),o=document.getElementById(`mobile-nav`);a?.addEventListener(`click`,()=>{let e=o.dataset.open!==`true`;o.dataset.open=String(e),a.setAttribute(`aria-expanded`,String(e))});var s=document.getElementById(`search-dialog`),c=!1;async function l(){if(s.showModal(),c){s.querySelector(`input`)?.focus();return}c=!0;let e=document.getElementById(`search-ui`);try{let t=document.createElement(`link`);t.rel=`stylesheet`,t.href=`/pagefind/pagefind-ui.css`,document.head.appendChild(t),await new Promise((e,t)=>{let n=document.createElement(`script`);n.src=`/pagefind/pagefind-ui.js`,n.onload=()=>e(),n.onerror=()=>t(),document.head.appendChild(n)}),e.innerHTML=``,new PagefindUI({element:`#search-ui`,showSubResults:!0,autofocus:!0})}catch{e.innerHTML=`<p class="muted small">Search is built with the site (npm run build). It is not available in dev mode.</p>`}}document.getElementById(`search-open`)?.addEventListener(`click`,l),document.querySelectorAll(`[data-open-search]`).forEach(e=>e.addEventListener(`click`,l)),window.addEventListener(`keydown`,e=>{(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()===`k`&&(e.preventDefault(),l()),e.key===`/`&&!e.target.closest(`input,textarea`)&&(e.preventDefault(),l())}),s?.addEventListener(`click`,e=>{e.target===s&&s.close()});</script></body></html>
