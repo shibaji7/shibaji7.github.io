@@ -83,7 +83,9 @@ export default function LiveSun() {
   const flux = last?.[1] ?? 0, tLast = last ? new Date(last[0]) : new Date();
   const ss = useMemo(() => subsolar(tLast), [last?.[0]]);
   const A = (chi: number) => tables ? flux * interp(tables.chi_deg, tables.g_db_per_wm2, chi) * interp(tables.freq_mhz, tables.f_factor, freq) : 0;
-  const x1Ref = tables ? 1e-4 * tables.g_db_per_wm2[0] * interp(tables.freq_mhz, tables.f_factor, freq) : 1; // X1.0, Sun overhead
+  // One colour scale for every frequency (top = an X1 flare with the Sun overhead, at 10 MHz), so switching
+  // frequency changes the map: lower frequencies absorb more. Scaling by the selected frequency would cancel out.
+  const x1Ref = tables ? 1e-4 * tables.g_db_per_wm2[0] * interp(tables.freq_mhz, tables.f_factor, 10) : 1;
 
   // ── live absorption map ──
   useEffect(() => {
@@ -190,8 +192,8 @@ export default function LiveSun() {
           <canvas ref={canvasRef} class="fx-map" aria-label={`Map of estimated ${freq} MHz absorption now`} />
           <div class="fx-legend small"><span class="muted">0</span>
             <span class="bar" style={{ background: `linear-gradient(90deg, ${[0, .25, .5, .75, 1].map((t) => `rgb(${ramp(t).join(',')})`).join(',')})` }} />
-            <span class="muted">{x1Ref.toFixed(1)} dB (an X1 flare, Sun overhead)</span></div>
-          <p class="small muted" style="margin:6px 0 0">Square-root colour scale fixed at the X1 level, so a quiet Sun shows a faint map. ◯ = subsolar point.</p>
+            <span class="muted">{x1Ref.toFixed(1)} dB (an X1 flare, Sun overhead, at 10 MHz)</span></div>
+          <p class="small muted" style="margin:6px 0 0">Square-root colour scale, the same for every frequency, so a quiet Sun shows a faint map and lower frequencies show more absorption. ◯ = subsolar point.</p>
         </figure>
         <div class="card" style="padding:14px">
           <b class="small">Recent flares</b> <span class="small muted">NOAA SWPC event list, past 7 days</span>
