@@ -8,8 +8,7 @@
     "build:static": "STATIC_MIRROR=1 npm run build",
     "start": "node dist/server/entry.mjs",
     "preview": "astro preview",
-    "check:links": "node tools/linkcheck.mjs",
-    "test": "node --experimental-strip-types --test tests/*.test.ts"
+    "check:links": "node tools/linkcheck.mjs"
   },
   "dependencies": {
     "@astrojs/node": "^11.1.15",

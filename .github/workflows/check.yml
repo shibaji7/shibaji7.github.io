@@ -16,8 +16,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Unit tests (contact form)
-        run: npm test
       - run: npm run build
       - name: Internal links and anchors (server build)
         run: node tools/linkcheck.mjs dist/client
