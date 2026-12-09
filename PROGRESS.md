@@ -10,7 +10,7 @@ Last updated: 2026-12-08.
 | | |
 |---|---|
 | Branch | `overhaul-astro`, fast-forwarded into `main` and pushed to `master` on 2026-12-06 (`ee72fa3`) |
-| Live site | **the new Astro site is live** (since 2026-12-06). The domain has served the site since **shibajichakraborty.science** (since 2026-12-06, commit `f9e58a1`); shibaji7.github.io redirects there |
+| Live site | **served by the Helsinki server since 2026-12-09** (step 9); GitHub Pages keeps a static copy as failover. The new Astro site is live (since 2026-12-06). The domain has served the site since **shibajichakraborty.science** (since 2026-12-06, commit `f9e58a1`); shibaji7.github.io redirects there |
 | Backup | the old site as it was before the domain change: branch `legacy-site` (`7da608a`, pushed) |
 | New domain | `shibajichakraborty.science` (Cloudflare Registrar), set as `cname` in `deploy.yml` |
 | Preview | `make preview`, then http://localhost:4321 (`make stop` to stop) |
@@ -28,7 +28,7 @@ Last updated: 2026-12-08.
 | 16–18 Dec | 5: `/contact` (test mode) + analytics (**done 8 Dec**; Umami replaced by Cloudflare Web Analytics) | Claude |
 | by 18 Dec | 6–7: rent Hetzner CPX12 2 GB or CPX22 4 GB (Ashburn); Resend, Turnstile, Cloudflare Web Analytics token, GitHub OAuth app | Shibaji |
 | 19–21 Dec | 8: server bootstrap; `api.` live | Claude, with OK |
-| 22–23 Dec | 9–10: switch apex and `www` to the server; deploy secrets | Shibaji + Claude |
+| 22–23 Dec | 9–10: switch apex and `www` to the server (**9 done 9 Dec**); deploy secrets | Shibaji + Claude |
 | 24–31 Dec | buffer; 12: uptime alerts, failover runbook tested | Claude |
 | January | 11: raidpy (after publishing) and TRACE, server resize | both |
 
@@ -141,6 +141,22 @@ Last updated: 2026-12-08.
   machine 1.09 GB used, 820 MB available, swap 90 MB. Disk 14 GB used (images and build cache).
 - Server `.env`: `API_ADDR`, `CF_BEACON_TOKEN`, `CONTACT_TO` (Shibaji's ERAU inbox), contact form in test mode.
 - Preview the server's website: `ssh -L 8080:localhost:80 research-hub`, then http://localhost:8080.
+
+### Step 9 status (2026-12-09): the website is served by the server
+- Before the switch: password-protected preview at `preview.` (Caddy basic auth, noindex) and automatic deploys
+  (cron every 5 min, `ops/autodeploy.sh`, `journalctl -t autodeploy`). All 95 sitemap and old URLs compared between
+  GitHub Pages and the server: only `/blog`, `/explore`, `/projects`, `/research` differed (404 on the server); fixed
+  with a Caddy rewrite (research-api `12045e2`).
+- Flare map: the map and the GOES curve downloaded the same NOAA day file at once and one read it half-written (502).
+  Now one download per UTC day, locked and retried, cached a week; deploy opens the four example links
+  (`5c70aeb`). Examples ~1 s; a date nobody has opened ~10-17 s once (NOAA download), then ~2 s.
+- Switch: `.env` `SITE_ADDR`, `WWW_ADDR`, `SITE_URL` set (old copy `.env.before-cutover` on the server); DNS apex and
+  `www` A 5.222.38.249 + AAAA 2a01:4f9:c018:513f::1, DNS only. Let's Encrypt for apex and `www` until 9 Mar 2027.
+  `ops/check.sh public site`: 0 failed.
+- Found on the day: NOAA's CDN served a cut-off gzip copy of `xrays-1-day.json` (`/now` 502); XRAP now refetches a
+  feed uncompressed when it does not parse (`4949262`).
+- Still to do: contact form live (Resend/Postmark + Turnstile accounts), drop the `preview.` name, uptime alerts (12),
+  IPv6 from outside untested.
 
 ## Resume here
 
