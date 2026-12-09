@@ -155,8 +155,17 @@ Last updated: 2026-12-08.
   `ops/check.sh public site`: 0 failed.
 - Found on the day: NOAA's CDN served a cut-off gzip copy of `xrays-1-day.json` (`/now` 502); XRAP now refetches a
   feed uncompressed when it does not parse (`4949262`).
-- Still to do: contact form live (Resend/Postmark + Turnstile accounts), drop the `preview.` name, uptime alerts (12),
-  IPv6 from outside untested.
+- Live page: one colour scale for every frequency (X1 flare, Sun overhead, at 10 MHz), so the frequency buttons
+  change the map (`1bfed4c`).
+- **Decided 2026-12-09: no contact form.** The Contact page is email only (encoded `data-em` button) plus GitHub,
+  ORCID and LinkedIn (`c18e703`). `/api/contact`, its library and tests are removed; research-api drops the
+  contact settings and checks that the address is not in the page (`be792bb`). The `CONTACT_*` lines left in the
+  server `.env` are unused. Resend/Postmark and Turnstile accounts are no longer needed.
+- **Decided 2026-12-09: default look is Paper, light mode** (`2c6686f`). A visitor's own choice in the picker still
+  wins; picking Ionosphere is remembered as `ionosphere`.
+- Deployed by the automatic deploy at 20:00 UTC, about 3 minutes after the push.
+- Still to do: drop the `preview.` name (DNS record and `PREVIEW_*` in `.env`), uptime alerts (12), IPv6 from
+  outside untested.
 
 ## Resume here
 
@@ -170,11 +179,11 @@ Live and pushed: the new site with the redesign, four explorers plus the live GO
 2. Server: CPX12 (1 vCPU / 2 GB, $10.99/mo) or CPX22 (2 vCPU / 4 GB, $19.49/mo), Ashburn, Ubuntu 24.04, with your SSH key;
    send Claude the IP. (Resize up when raidpy is added.)
 2b. ~~Cloudflare Web Analytics token~~ done 2026-12-08.
-3. Resend or Postmark account; add the DNS records it gives in Cloudflare.
-4. Cloudflare Turnstile site key (contact-form bot check).
+3. ~~Resend or Postmark account~~ not needed (no contact form, decided 2026-12-09).
+4. ~~Cloudflare Turnstile site key~~ not needed (same).
 5. GitHub OAuth app (sign in to the admin on the live site).
 
-**Decided 2026-12-08:** contact mail goes to Shibaji's ERAU inbox (`CONTACT_TO` in the server `.env`, never in
+**Decided 2026-12-08 (contact part replaced 2026-12-09 by email only, no form):** contact mail goes to Shibaji's ERAU inbox (`CONTACT_TO` in the server `.env`, never in
 the repo); the server Contact page shows only the form. Every email address on the site (Shibaji's and the six
 referees') is stored encoded in `data-em` and decoded in the browser by `/assets/js/em.js`, so it is not in the HTML
 that harvesters read. Station coordinates checked against USGS, NRCan and BGS: they agree to about 0.01°.
@@ -217,7 +226,7 @@ how to present XRAP's flare-class scale against NOAA's official classes.
 ## Dynamic website + REST API server (planned)
 
 See [PLATFORM-PLAN.md](PLATFORM-PLAN.md): one Hetzner VPS (Ashburn) for the dynamic website (admin, live pages, contact form, analytics) and the APIs; one FastAPI container per
-package (XRAP and SCUBAS first), Caddy for HTTPS. Agreed 2026-12-06. **Step 1 done** (website builds as a Node server in hybrid mode plus the static mirror; `Dockerfile`; CI builds the image). **Step 2 done**: software, themes and explorers are JSON files in `src/content/`; web admin (Keystatic) at `/keystatic` in `npm run dev` (local mode; GitHub mode with `PUBLIC_KEYSTATIC_GITHUB=1` once on the server); papers can be added as BibTeX in the admin (`src/content/papers-inbox/`), `make merge-papers` folds them into `papers.bib`. Colour themes added 2026-12-06: Ionosphere (default), Aurora, Solar, Plasma, Paper, each in light and dark (`src/styles/palettes.css`, picker in the nav, remembered per visitor). Server size decided 2026-12-06: start at 2 vCPU / 4 GB, resize to 4 vCPU / 8 GB when raidpy is added. Next: step 3 (`research-api` repo with the XRAP service).
+package (XRAP and SCUBAS first), Caddy for HTTPS. Agreed 2026-12-06. **Step 1 done** (website builds as a Node server in hybrid mode plus the static mirror; `Dockerfile`; CI builds the image). **Step 2 done**: software, themes and explorers are JSON files in `src/content/`; web admin (Keystatic) at `/keystatic` in `npm run dev` (local mode; GitHub mode with `PUBLIC_KEYSTATIC_GITHUB=1` once on the server); papers can be added as BibTeX in the admin (`src/content/papers-inbox/`), `make merge-papers` folds them into `papers.bib`. Colour themes added 2026-12-06: Ionosphere, Aurora, Solar, Plasma, Paper (default since 2026-12-09; Ionosphere before), each in light and dark (`src/styles/palettes.css`, picker in the nav, remembered per visitor). Server size decided 2026-12-06: start at 2 vCPU / 4 GB, resize to 4 vCPU / 8 GB when raidpy is added. Next: step 3 (`research-api` repo with the XRAP service).
 
 ## Go-live steps (in order)
 
