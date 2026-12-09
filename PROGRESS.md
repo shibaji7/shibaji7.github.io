@@ -164,8 +164,9 @@ Last updated: 2026-12-08.
 - **Decided 2026-12-09: default look is Paper, light mode** (`2c6686f`). A visitor's own choice in the picker still
   wins; picking Ionosphere is remembered as `ionosphere`.
 - Deployed by the automatic deploy at 20:00 UTC, about 3 minutes after the push.
-- Still to do: drop the `preview.` name (DNS record and `PREVIEW_*` in `.env`), uptime alerts (12), IPv6 from
-  outside untested.
+- `preview.` removed 2026-12-09: Caddy site block and settings (research-api `fefc996`), `PREVIEW_*` lines in the
+  server `.env` (old copy `.env.before-preview-removal`), DNS record deleted by Shibaji.
+- Still to do: uptime alerts (12), IPv6 from outside untested.
 
 ## Resume here
 
