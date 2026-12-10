@@ -166,6 +166,20 @@ Last updated: 2026-12-08.
 - Deployed by the automatic deploy at 20:00 UTC, about 3 minutes after the push.
 - `preview.` removed 2026-12-09: Caddy site block and settings (research-api `fefc996`), `PREVIEW_*` lines in the
   server `.env` (old copy `.env.before-preview-removal`), DNS record deleted by Shibaji.
+- Writing tags coloured by research theme (same colours as the theme cards; `src/lib/tags.ts`, `f45d01c`);
+  "Flare" merged into "solar flares", the studio's spelling (`cc2a525`).
+
+### 2026-12-10: CV in the site design
+- `/cv.html`, `/cv-2page.html`, `/cv-1page.html` are Astro pages built from one data file, `src/data/cv.ts`
+  (`cb6bd85`). Journal articles and counts come from `papers.bib` (J1–J38); the full CV now lists all of them.
+  Timeline layout, section nav, theme colours, dark mode, phone layout. Print: light colours, no site header;
+  the 2-page CV prints on 2 Letter pages, the 1-page on one.
+- Removed on Shibaji's request: his phone number (`d1ba3cd`) and the References section (`cf1b491`), on the web
+  pages and in the DOCX.
+- Downloads: the DOCX header now gives shibajichakraborty.science; `Chakraborty.pdf` is regenerated from the
+  DOCX with LibreOffice (7 pages; Gelasio stands in for Georgia, same letter widths) (`b64df81`).
+- Open: the DOCX lists 39 journal publications (it includes the 2021 IEEE WiSEE conference paper), the site 38.
+  The CV names the Google GARA grant, while the Da04 page leaves the partner unnamed.
 - Still to do: uptime alerts (12), IPv6 from outside untested.
 
 ## Resume here
@@ -267,8 +281,10 @@ and keep its export script in `tools/explorers/`. Ideas, not yet checked in deta
 ## How to add things later
 
 - **A paper:** add it to `assets/pdf/papers.bib` (keep the file there; Claude-LinkedIn reads it).
-  Pages, counts and the CV list update on build. To attach it to a theme, add its DOI or
+  Pages, counts and the CV publication lists update on build. To attach it to a theme, add its DOI or
   extend the regex in `src/data/themes.ts`.
+- **CV changes:** edit `src/data/cv.ts` (all three CV pages). The PDF/DOCX downloads in `assets/pdf/` are
+  separate files: edit the DOCX, then `soffice --headless --convert-to pdf` to remake the PDF.
 - **A software project:** add an entry to `src/data/software.ts` (repo, docs, install line,
   related DOIs). It gets `/software/<id>.html` and a card on `/projects.html`.
   Check `clearance` in `projects.toml` first; only `public` projects go on the site.
