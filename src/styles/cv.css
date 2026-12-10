@@ -45,9 +45,8 @@
 @media (max-width: 560px) { .tl li { grid-template-columns: minmax(0, 1fr); } .tl-when { padding-left: 22px; } }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.cv-skills, .cv-refs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-.cv-skills .card h3, .cv-refs .card h3 { margin: 0 0 4px; font-size: .95rem; }
-.cv-ref-contact { margin-top: 6px !important; }
+.cv-skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.cv-skills .card h3 { margin: 0 0 4px; font-size: .95rem; }
 .cv-reviewer { color: var(--text-2); font-size: .9rem; margin: 16px 0 0; }
 
 /* reference lists */
@@ -76,8 +75,6 @@
 .sh-role .chip { font-size: .68rem; padding: 1px 7px; }
 .sh-when { font-size: .8rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .sh-org { font-size: .84rem; color: var(--text-2); line-height: 1.5; margin: 0; }
-.sh.refs li { color: var(--text-2); font-size: .84rem; }
-.sh.refs b { color: var(--text); }
 .cv-sheet .chips { gap: 6px; }
 .cv-sheet .chip { font-size: .74rem; }
 .cv-sheet .cite { font-size: .84rem; padding: 5px 0; gap: 8px; }

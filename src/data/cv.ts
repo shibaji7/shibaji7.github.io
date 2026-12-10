@@ -116,12 +116,3 @@ export const outreach: Entry[] = [
   { when: 'Since 2021', role: 'Volunteer Faculty — Summer Pre-College Programs', org: 'Center for the Enhancement of Engineering Diversity (CEED) · Virginia Tech', note: 'Imagination (rising 7th–8th graders) and Pathways for Future Engineers (first-generation rising 10th–12th graders)' },
   { when: 'Since 2021', role: 'Volunteer Faculty — Science & Collaborative Talks', org: 'CEED · Virginia Tech (freshmen orientation sessions)' },
 ];
-
-export const references = [
-  { name: 'Joseph B. H. Baker', short: 'J. B. H. Baker', role: 'Professor, ECE Department', place: 'Virginia Tech · Blacksburg, VA', brief: 'Prof., ECE, Virginia Tech', em: 'dWRlLnR2QGJqcmVrYWI=', phone: '(540) 231-3355' },
-  { name: 'J. Michael Ruohoniemi', short: 'J. M. Ruohoniemi', role: 'Professor, ECE Department', place: 'Virginia Tech · Blacksburg, VA', brief: 'Prof., ECE, Virginia Tech', em: 'dWRlLnR2QG91cmVraW0=', phone: '(540) 231-1482' },
-  { name: 'David Boteler', short: 'D. Boteler', role: 'Scientist, LMS/HAOB/CHIS', place: 'Natural Resources Canada · Ottawa, ON', brief: 'Scientist, Natural Resources Canada', em: 'YWMuY2cubmFDTlItbmFDUk5AcmVsZXRvYi5kaXZhZA==', phone: '(613) 837-2035' },
-  { name: 'Liying Qian', short: 'L. Qian', role: 'Project Scientist III', place: 'High Altitude Observatory, NCAR · Boulder, CO', brief: 'Project Scientist III, HAO/NCAR', em: 'dWRlLnJhY3VAbmFpcWw=', phone: '(303) 497-1529' },
-  { name: 'Michael Hartinger', short: 'M. Hartinger', role: 'Research Scientist', place: 'Space Science Institute', brief: 'Research Scientist, SSI', em: 'Z3JvLmVjbmVpY3NlY2Fwc0ByZWduaXRyYWht' },
-  { name: 'Aroh Barjatya', short: 'A. Barjatya', role: 'Professor, Physical Sciences', place: 'Embry-Riddle Aeronautical University', brief: 'Prof., Physical Sciences, ERAU', em: 'dWRlLnVhcmVAYXl0YWpyYUIuaG9yQQ==' },
-];

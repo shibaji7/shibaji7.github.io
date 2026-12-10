@@ -32,8 +32,6 @@ const arts = numberedArticles();
           <p class="sh-org">{s.papers} journal articles ({s.firstAuthor} first-author) · {cv.pubStats.conference} conference papers · {cv.pubStats.invited} invited presentations · 1 Ph.D. dissertation · {cv.pubStats.citations} citations (Google Scholar)</p>
           <h2 class="st">Invited presentations</h2>
           <ol class="cites">{cv.invitedTalks.map((t, i) => <li class="cite"><span class="cite-n">I{cv.invitedTalks.length - i}</span><span>{t}</span></li>)}</ol>
-          <h2 class="st">References</h2>
-          <ul class="sh refs">{cv.references.map((r) => <li><b>{r.short}</b> — {r.brief} · <a data-em={r.em} href="/contact.html">email</a>{r.phone && ` · ${r.phone}`}</li>)}</ul>
         </div>
       </div>
 
