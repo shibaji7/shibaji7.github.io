@@ -180,7 +180,16 @@ Last updated: 2026-12-08.
   DOCX with LibreOffice (7 pages; Gelasio stands in for Georgia, same letter widths) (`b64df81`).
 - Open: the DOCX lists 39 journal publications (it includes the 2021 IEEE WiSEE conference paper), the site 38.
   The CV names the Google GARA grant, while the Da04 page leaves the partner unnamed.
-- Still to do: uptime alerts (12), IPv6 from outside untested.
+
+### 2026-12-10: step 12, uptime alerts
+- `research-api/.github/workflows/uptime.yml` runs `ops/check.sh public site` from GitHub every 10 minutes:
+  website, APIs, `www` redirect, certificates (fail under 14 days left) and the GitHub Pages failover copy.
+  Retried once after 90 s; ntfy push (secret `NTFY_TOPIC`, the SciComm Studio topic) only when the state changes.
+  research-api `135ef15`; test push received by Shibaji.
+- Failover tested without touching DNS: GitHub Pages answers for the domain with a valid certificate; checked on
+  every run. Steps in `research-api/ops/README.md` ("Failover").
+- Limits: GitHub may run the check a few minutes late, and pauses schedules after 60 days without a commit.
+- Still to do: IPv6 from outside untested.
 
 ## Resume here
 
