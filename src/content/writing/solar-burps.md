@@ -2,7 +2,7 @@
 title: "Solar Burps: When the Sun Sneezes, Earth Catches a Cold"
 dek: "The sun looks peaceful — a warm, distant glow. But in X-ray wavelengths, it's a roiling inferno hurling billion-ton plasma clouds into space. Here's what coronal mass ejections really are, why the 1859 Carrington Event should concern modern civilization, and how we build warning systems for the next solar superstorm."
 date: 2024-04-16
-tags: ["CME", "Flare", "Storm"]
+tags: ["CME", "solar flares", "Storm"]
 category: "Space Weather"
 image: "/assets/img/SolarStorm.jpg"
 image_alt: "Solar Storm"
