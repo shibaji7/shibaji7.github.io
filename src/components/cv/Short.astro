@@ -1,0 +1,19 @@
+---
+// Compact entries for the 1- and 2-page CVs.
+import type { Entry } from '../../data/cv';
+interface Props { items: Entry[]; onePage?: boolean; detail?: 'org' | 'note' | 'none' }
+const { items, onePage = false, detail = 'org' } = Astro.props;
+const list = onePage ? items.filter((e) => e.onePage !== false) : items;
+---
+<ul class="sh">
+  {list.map((e) => (
+    <li>
+      <div class="sh-row">
+        <span class="sh-role">{e.href ? <a href={e.href}>{e.roleShort ?? e.role}</a> : (e.roleShort ?? e.role)}{e.agency && <span class={`chip tone tone-${e.tone}`}>{e.agency}</span>}</span>
+        <span class="sh-when">{e.whenShort ?? e.when}</span>
+      </div>
+      {detail === 'org' && (e.orgShort ?? e.org) && <div class="sh-org">{e.orgShort ?? e.org}</div>}
+      {detail === 'note' && e.note && <div class="sh-org">{e.note}</div>}
+    </li>
+  ))}
+</ul>

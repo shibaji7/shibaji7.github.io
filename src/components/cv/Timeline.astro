@@ -1,0 +1,18 @@
+---
+import type { Entry } from '../../data/cv';
+interface Props { items: Entry[] }
+const { items } = Astro.props;
+---
+<ol class="tl">
+  {items.map((e) => (
+    <li class={e.tone ? `tone-${e.tone}` : undefined}>
+      <div class="tl-when">{e.when}</div>
+      <div class="tl-body">
+        <h3>{e.href ? <a href={e.href}>{e.role}</a> : e.role}{e.agency && <span class="chip tone">{e.agency}</span>}</h3>
+        {e.org && !e.agency && <div class="tl-org">{e.org}</div>}
+        {e.loc && <div class="tl-loc">{e.loc}</div>}
+        {e.note && <p class={e.agency ? 'tl-title' : 'tl-note'}>{e.note}</p>}
+      </div>
+    </li>
+  ))}
+</ol>

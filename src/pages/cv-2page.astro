@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import CvTop from '../components/cv/CvTop.astro';
+import Short from '../components/cv/Short.astro';
+import Cite from '../components/cv/Cite.astro';
+import '../styles/cv.css';
+import { stats } from '../lib/site';
+import { numberedArticles } from '../lib/cv';
+import * as cv from '../data/cv';
+const s = stats();
+const arts = numberedArticles();
+---
+<Base title="CV (2 pages)" description="Two-page CV of Shibaji Chakraborty, with the full list of journal articles.">
+  <div class="wrap cv">
+    <CvTop current="2page" lede="2 pages" />
+    <article class="cv-sheet two">
+      <div class="sheet-cols">
+        <div>
+          <h2 class="st">Appointments</h2><Short items={cv.appointments} />
+          <h2 class="st">Education</h2><Short items={cv.education} />
+          <h2 class="st">Research grants</h2><Short items={cv.grants} detail="org" />
+          <h2 class="st">Professional service</h2><Short items={cv.service} />
+          <p class="sh-org">Reviewer: <em>{cv.reviewerForShort}</em></p>
+        </div>
+        <div>
+          <h2 class="st">Research interests</h2>
+          <div class="chips">{cv.interests.map((i) => <span class={`chip tone tone-${i.tone}`}>{i.label}</span>)}</div>
+          <h2 class="st">Technical skills</h2>
+          <dl class="skills">{cv.skills.map((k) => <><dt>{k.area}</dt><dd>{k.items}</dd></>)}</dl>
+          <h2 class="st">Awards &amp; fellowships</h2><Short items={cv.awards.filter((a) => a.when !== '2010')} detail="none" />
+          <h2 class="st">Publication statistics</h2>
+          <p class="sh-org">{s.papers} journal articles ({s.firstAuthor} first-author) · {cv.pubStats.conference} conference papers · {cv.pubStats.invited} invited presentations · 1 Ph.D. dissertation · {cv.pubStats.citations} citations (Google Scholar)</p>
+          <h2 class="st">Invited presentations</h2>
+          <ol class="cites">{cv.invitedTalks.map((t, i) => <li class="cite"><span class="cite-n">I{cv.invitedTalks.length - i}</span><span>{t}</span></li>)}</ol>
+          <h2 class="st">References</h2>
+          <ul class="sh refs">{cv.references.map((r) => <li><b>{r.short}</b> — {r.brief} · <a data-em={r.em} href="/contact.html">email</a>{r.phone && ` · ${r.phone}`}</li>)}</ul>
+        </div>
+      </div>
+
+      <div class="sheet-break" aria-hidden="true"><span>Page 2</span></div>
+
+      <h2 class="st">Journal articles (J1–J{arts.length}, newest first)</h2>
+      <ol class="cites numbered flow">{arts.map(({ n, p }) => <Cite paper={p} n={n} maxAuthors={2} />)}</ol>
+    </article>
+  </div>
+</Base>

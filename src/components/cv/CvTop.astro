@@ -1,0 +1,34 @@
+---
+// Header shared by the three CV pages: name, position, contact line and the version switcher.
+import Icon from '../Icon.astro';
+import { person } from '../../data/cv';
+interface Props { current: 'full' | '1page' | '2page'; lede?: string }
+const { current, lede } = Astro.props;
+const versions = [
+  { id: 'full', label: 'Full', href: '/cv.html' },
+  { id: '2page', label: '2-page', href: '/cv-2page.html' },
+  { id: '1page', label: '1-page', href: '/cv-1page.html' },
+];
+---
+<header class="page-head cv-top">
+  <p class="eyebrow">Curriculum vitae{lede && ` · ${lede}`}</p>
+  <h1>{person.name}</h1>
+  <p class="lede">{person.title} · {person.unit} · {person.org}</p>
+  <ul class="cv-contact">
+    <li><Icon name="mail" size={16} /><a data-em={person.emailEncoded} href="/contact.html">email</a></li>
+    <li><span class="cv-ico" aria-hidden="true">☎</span>{person.phone}</li>
+    <li><Icon name="external" size={16} /><a href={`https://${person.site}/`}>{person.site}</a></li>
+    <li><Icon name="orcid" size={16} /><a href={`https://orcid.org/${person.orcid}`}>ORCID {person.orcid}</a></li>
+  </ul>
+  <div class="cv-bar no-print">
+    <nav class="seg" aria-label="CV version">
+      {versions.map((v) => <a href={v.href} aria-current={v.id === current ? 'page' : undefined}>{v.label}</a>)}
+    </nav>
+    <div class="cv-actions">
+      <a class="btn btn-sm btn-primary" href="/assets/pdf/Chakraborty.pdf"><Icon name="download" size={16} />PDF</a>
+      <a class="btn btn-sm" href="/assets/pdf/Chakraborty.docx" download><Icon name="download" size={16} />DOCX</a>
+      <button class="btn btn-sm" type="button" data-print>Print</button>
+    </div>
+  </div>
+</header>
+<script>document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));</script>

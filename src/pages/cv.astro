@@ -1,23 +1,89 @@
 ---
 import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
-import '../styles/legacy.css';
-import raw from '../legacy/cv.html?raw';
+import CvTop from '../components/cv/CvTop.astro';
+import Timeline from '../components/cv/Timeline.astro';
+import Cite from '../components/cv/Cite.astro';
+import '../styles/cv.css';
 import { stats } from '../lib/site';
-const body = raw.replace('{{JOURNAL_COUNT}}', String(stats().papers));
+import { numberedArticles } from '../lib/cv';
+import * as cv from '../data/cv';
+const s = stats();
+const arts = numberedArticles();
+const sections = [
+  ['appointments', 'Appointments'], ['education', 'Education'], ['funding', 'Funding'], ['awards', 'Fellowships & awards'],
+  ['interests', 'Research interests'], ['skills', 'Skills'], ['publications', 'Publications'], ['service', 'Service'],
+  ['outreach', 'Outreach & teaching'], ['references', 'References'],
+];
 ---
 <Base title="Curriculum Vitae" description="Curriculum vitae of Shibaji Chakraborty: appointments, education, funding, publications and service.">
-  <div class="wrap narrow">
-    <header class="page-head">
-      <p class="eyebrow">Curriculum vitae</p>
-      <h1>CV</h1>
-      <div class="hero-actions print-bar" style="margin-top:14px">
-        <a class="btn btn-primary" href="/assets/pdf/Chakraborty.pdf"><Icon name="download" size={17} />PDF</a>
-        <a class="btn" href="/assets/pdf/Chakraborty.docx" download><Icon name="download" size={17} />DOCX</a>
-        <a class="btn" href="/cv-1page.html">1-page</a>
-        <a class="btn" href="/cv-2page.html">2-page</a>
+  <div class="wrap cv cv-full">
+    <CvTop current="full" lede={`updated ${cv.person.updated}`} />
+
+    <div class="metrics cv-metrics">
+      <div class="metric"><b>{s.papers}</b><span>Journal articles</span></div>
+      <div class="metric"><b>{s.firstAuthor}</b><span>As first author</span></div>
+      <div class="metric"><b>{cv.pubStats.conference}</b><span>Conference papers</span></div>
+      <div class="metric"><b>{cv.pubStats.citations}</b><span>Citations (Google Scholar)</span></div>
+    </div>
+
+    <div class="cv-layout">
+      <nav class="cv-toc no-print" aria-label="Sections">
+        {sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+      </nav>
+
+      <div class="cv-main">
+        <section id="appointments"><h2>Appointments</h2><Timeline items={cv.appointments} /></section>
+        <section id="education"><h2>Education</h2><Timeline items={cv.education} /></section>
+        <section id="funding"><h2>Research grants &amp; funding</h2><Timeline items={cv.grants} /></section>
+        <section id="awards"><h2>Fellowships &amp; awards</h2><Timeline items={cv.awards} /></section>
+
+        <section id="interests">
+          <h2>Research interests</h2>
+          <div class="chips">{cv.interests.map((i) => <span class={`chip tone tone-${i.tone}`}>{i.label}</span>)}</div>
+        </section>
+
+        <section id="skills">
+          <h2>Technical skills</h2>
+          <div class="cv-skills">{cv.skills.map((k) => <div class="card"><h3>{k.area}</h3><p>{k.items}</p></div>)}</div>
+        </section>
+
+        <section id="publications">
+          <h2>Publications</h2>
+          <p class="muted small">{s.papers} journal articles ({s.firstAuthor} first-author), {cv.pubStats.conference} conference papers, {cv.pubStats.invited} invited talks, {cv.pubStats.citations} citations. Searchable with abstracts on the <a href="/publications.html">Publications</a> page.</p>
+          <h3 class="cv-sub">Journal articles</h3>
+          <ol class="cites numbered" reversed>{arts.map(({ n, p }) => <Cite paper={p} n={n} />)}</ol>
+          <h3 class="cv-sub">Invited presentations</h3>
+          <ol class="cites plainlist">{cv.invitedTalks.map((t, i) => <li class="cite"><span class="cite-n">I{cv.invitedTalks.length - i}</span><span>{t}</span></li>)}</ol>
+        </section>
+
+        <section id="service">
+          <h2>Professional service</h2>
+          <Timeline items={cv.service} />
+          <p class="cv-reviewer"><b>Peer reviewer since 2019:</b> {cv.reviewerFor}</p>
+        </section>
+        <section id="outreach"><h2>Outreach &amp; teaching</h2><Timeline items={cv.outreach} /></section>
+
+        <section id="references">
+          <h2>References</h2>
+          <div class="cv-refs">
+            {cv.references.map((r) => (
+              <div class="card">
+                <h3>{r.name}</h3>
+                <p>{r.role}<br />{r.place}</p>
+                <p class="cv-ref-contact"><a data-em={r.em} href="/contact.html">email</a>{r.phone && ` · ${r.phone}`}</p>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
-    </header>
-    <div class="legacy" set:html={body} />
+    </div>
   </div>
 </Base>
+<script>
+  // highlight the section in view in the side nav
+  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('.cv-toc a')].map((a) => [a.hash.slice(1), a]));
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { links.forEach((a) => a.classList.remove('on')); links.get(e.target.id)?.classList.add('on'); }
+  }), { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('.cv-main section[id]').forEach((s) => io.observe(s));
+</script>

@@ -1,4 +1,4 @@
-/* Styles for CV and Teaching content ported from the old site (class names kept). */
+/* Styles for Teaching content ported from the old site (class names kept). The CV pages use cv.css. */
 .legacy .page-header { display: none; }
 .legacy .section-label, .legacy .cv-section > h2 { font-size: 1.2rem; font-weight: 650; margin: 2.2rem 0 .8rem; padding-bottom: 6px; border-bottom: 1px solid var(--border); text-transform: none; letter-spacing: 0; color: var(--text); }
 .legacy .cv-entry { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px 18px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: .94rem; }

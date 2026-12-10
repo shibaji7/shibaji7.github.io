@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import CvTop from '../components/cv/CvTop.astro';
+import Short from '../components/cv/Short.astro';
+import Cite from '../components/cv/Cite.astro';
+import '../styles/cv.css';
+import { stats } from '../lib/site';
+import { selectedPapers } from '../lib/cv';
+import * as cv from '../data/cv';
+const s = stats();
+const selected = selectedPapers(cv.selectedDois);
+---
+<Base title="CV (1 page)" description="One-page CV of Shibaji Chakraborty, Research Scientist at SAIL, Embry-Riddle Aeronautical University.">
+  <div class="wrap cv">
+    <CvTop current="1page" lede="1 page" />
+    <article class="cv-sheet one">
+      <div class="sheet-cols">
+        <div>
+          <h2 class="st">Appointments</h2><Short items={cv.appointments} onePage />
+          <h2 class="st">Education</h2><Short items={cv.education} onePage />
+          <h2 class="st">Selected publications <span class="st-aside">{s.papers} journal articles · {cv.pubStats.citations} citations</span></h2>
+          <ol class="cites">{selected.map((p) => <Cite paper={p} maxAuthors={3} />)}</ol>
+        </div>
+        <div>
+          <h2 class="st">Research interests</h2>
+          <div class="chips">{cv.interests.slice(0, 7).map((i) => <span class={`chip tone tone-${i.tone}`}>{i.label}</span>)}</div>
+          <h2 class="st">Technical skills</h2>
+          <dl class="skills">{cv.skills.map((k) => <><dt>{k.area}</dt><dd>{k.items}</dd></>)}</dl>
+          <h2 class="st">Active grants</h2><Short items={cv.grants} onePage />
+          <h2 class="st">Awards &amp; fellowships</h2><Short items={cv.awards} onePage detail="none" />
+          <h2 class="st">Service</h2><Short items={cv.service} onePage detail="org" />
+          <p class="sh-org">Reviewer: <em>{cv.reviewerForShort}</em></p>
+        </div>
+      </div>
+    </article>
+  </div>
+</Base>

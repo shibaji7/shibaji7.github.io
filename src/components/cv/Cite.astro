@@ -1,0 +1,20 @@
+---
+// One reference line: authors (Chakraborty in bold), year, title, journal, volume, pages; linked to the paper page.
+import { isMe, type Paper } from '../../lib/bib';
+interface Props { paper: Paper; n?: number; maxAuthors?: number }
+const { paper: p, n, maxAuthors = 6 } = Astro.props;
+const many = p.authors.length > maxAuthors;
+// keep Chakraborty visible when the list is cut
+let shown = many ? p.authors.slice(0, maxAuthors) : p.authors;
+if (many && !shown.some(isMe)) {
+  const me = p.authors.find(isMe);
+  if (me) shown = [...shown.slice(0, maxAuthors - 1), '…', me];
+}
+const tail = [p.volume && !/volume/i.test(p.volume) ? p.volume : '', p.pages].filter(Boolean).join(', ');
+---
+<li class="cite" value={n}>
+  {n !== undefined && <span class="cite-n">J{n}</span>}
+  <span>
+    {shown.map((a, i) => <>{i > 0 && ', '}{isMe(a) ? <b>{a}</b> : a}</>)}{many && ', et al.'}{' '}({p.year}). <a href={`/papers/${p.slug}.html`}>{p.title}</a>. <em>{p.venue}</em>{tail && `, ${tail}`}.
+  </span>
+</li>
