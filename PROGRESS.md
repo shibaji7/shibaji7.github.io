@@ -189,7 +189,9 @@ Last updated: 2026-12-08.
 - Failover tested without touching DNS: GitHub Pages answers for the domain with a valid certificate; checked on
   every run. Steps in `research-api/ops/README.md` ("Failover").
 - Limits: GitHub may run the check a few minutes late, and pauses schedules after 60 days without a commit.
-- Still to do: IPv6 from outside untested.
+- IPv6 tested from outside (Mythic Beasts IPv6 health check, from an IPv6-only network, 2026-12-10): AAAA records
+  found through Cloudflare's IPv6 nameservers; `www.` and `api.` accept HTTP (308 to HTTPS) and HTTPS on
+  2a01:4f9:c018:513f::1 (`www.` 301 to the apex, `api.` 200).
 
 ## Resume here
 
