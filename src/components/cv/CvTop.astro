@@ -16,7 +16,6 @@ const versions = [
   <p class="lede">{person.title} · {person.unit} · {person.org}</p>
   <ul class="cv-contact">
     <li><Icon name="mail" size={16} /><a data-em={person.emailEncoded} href="/contact.html">email</a></li>
-    <li><span class="cv-ico" aria-hidden="true">☎</span>{person.phone}</li>
     <li><Icon name="external" size={16} /><a href={`https://${person.site}/`}>{person.site}</a></li>
     <li><Icon name="orcid" size={16} /><a href={`https://orcid.org/${person.orcid}`}>ORCID {person.orcid}</a></li>
   </ul>

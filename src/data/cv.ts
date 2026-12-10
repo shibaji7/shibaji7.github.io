@@ -9,7 +9,6 @@ export const person = {
   unitShort: 'SAIL',
   org: 'Embry-Riddle Aeronautical University',
   emailEncoded: 'dWRlLnVhcmVANHNhcmthaGM=',
-  phone: '(1) 540-739-0127',
   site: 'shibajichakraborty.science',
   orcid: '0000-0001-6792-0037',
   updated: 'August 2026',
