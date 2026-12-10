@@ -103,6 +103,7 @@ p { margin: 0 0 1em; }
 .btn svg { width: 18px; height: 18px; }
 .chip { display: inline-flex; align-items: center; font-size: .76rem; font-weight: 550; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
 .chip.plain { background: var(--surface-2); color: var(--text-2); }
+.chip.tone { background: var(--tone-soft); color: var(--tone); }
 .tone-amber { --tone: var(--amber); --tone-soft: var(--amber-soft); }
 .tone-violet { --tone: var(--violet); --tone-soft: var(--violet-soft); }
 .tone-blue { --tone: var(--blue); --tone-soft: var(--blue-soft); }

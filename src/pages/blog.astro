@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PostItem from '../components/PostItem.astro';
 import { getPosts } from '../lib/site';
+import { tagClass } from '../lib/tags';
 const posts = await getPosts();
 const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
 const series = [...new Set(posts.map((p) => p.data.series).filter(Boolean))] as string[];
@@ -16,7 +17,7 @@ const series = [...new Set(posts.map((p) => p.data.series).filter(Boolean))] as 
     <div class="filter-row" role="group" aria-label="Filter by tag">
       <button class="chip filter on" data-filter="">All</button>
       {series.map((s) => <button class="chip filter" data-series={s}>Series: {s}</button>)}
-      {tags.map((t) => <button class="chip plain filter" data-filter={t.toLowerCase()}>{t}</button>)}
+      {tags.map((t) => <button class={`chip filter ${tagClass(t)}`} data-filter={t.toLowerCase()}>{t}</button>)}
     </div>
     <div class="list post-list">{posts.map((p) => <PostItem post={p} />)}</div>
   </div>
@@ -25,6 +26,7 @@ const series = [...new Set(posts.map((p) => p.data.series).filter(Boolean))] as 
   .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
   .filter { border: 1px solid transparent; cursor: pointer; font: inherit; font-size: .8rem; }
   .filter.on { border-color: var(--accent); }
+  .filter.tone.on { border-color: var(--tone); }
 </style>
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>('.filter');

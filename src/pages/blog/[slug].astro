@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { getPosts, fmtDate, readMinutes, type Post } from '../../lib/site';
+import { tagClass } from '../../lib/tags';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -22,7 +23,7 @@ const iso = d.date.toISOString().slice(0, 10);
   <article class="wrap narrow">
     <header class="page-head">
       <div class="crumbs"><a href="/blog.html">Writing</a> /</div>
-      <div class="li-meta" style="margin-bottom:12px">{d.tags.slice(0, 4).map((t) => <span class="chip">{t}</span>)}</div>
+      <div class="li-meta" style="margin-bottom:12px">{d.tags.slice(0, 4).map((t) => <span class={`chip ${tagClass(t)}`}>{t}</span>)}</div>
       <h1 class="serif" style="font-weight:600">{d.title}</h1>
       {d.dek && <p class="lede">{d.dek}</p>}
       <div class="li-meta" style="margin-top:14px;font-size:.9rem">
