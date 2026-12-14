@@ -8,6 +8,7 @@ builds_on: ["solar-burps"]
 related: []
 image: "/assets/img/blog/flare-radio-blackout-models/figure.png"
 image_alt: "Three panels. Top: GOES X-ray flux rising to an X8.2 flare peak at 16:06 UT on 10 Sept 2017. Middle: 30 MHz one-way radio absorption over Ottawa, 7.4 dB from the riometer-calibrated XRAP model versus 0.4 dB from the D-RAP X-ray formula, about 17 times apart. Bottom: peak absorption rising toward lower HF frequencies for both models."
+linkedin_url: "https://lnkd.in/p/eN-pH6AY"
 generator: scicomm-studio
 ---
 
