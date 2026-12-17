@@ -74,6 +74,19 @@ Virginia), St. John's (STJ, Newfoundland) and Hartland (HAD, England).
 
 ![TAT-8 route, magnetometer input and modelled cable voltage, 13 to 14 March 1989](/assets/img/blog/building-scubas/figure.png)
 
+The animation plays the same run through time, in 5-minute steps. On the map, each section is
+coloured by the seafloor electric field SCUBAS computes for it. The two continental-shelf sections
+light up most: up to 385 mV/km off New Jersey and 536 mV/km off Cornwall, against about 100 to
+130 mV/km on the deep-ocean sections and 164 mV/km on the Mid-Atlantic Ridge. The clearest
+comparison is at the Cornwall end, where both sections are driven by the same Hartland record: the
+deep-ocean section DO-6 peaks at 104 mV/km and the shelf at 536 mV/km. Same input, but 4.5 km of
+seawater over DO-6 against 100 m on the shelf, and thicker sediment, crust and lithosphere under the
+shelf. The deep water is the shielding the 2022 paper describes; the layers below add to the
+difference. The bottom panel draws the end-to-end voltage as time runs and pauses at the 393 V peak.
+
+<video controls muted playsinline preload="metadata" poster="/assets/img/blog/building-scubas/movie_poster.png" src="/assets/img/blog/building-scubas/movie.mp4" style="width:100%;max-width:720px;display:block;margin:1.5rem auto" aria-label="Animation of the March 1989 storm on the TAT-8 cable: seafloor electric field on each of the nine sections, the three magnetometer records, and the modelled end-to-end cable voltage, drawn in 5-minute steps from 00:00 UT on 13 March to 12:00 UT on 14 March, pausing at minus 393 volts at 01:37 UT on 14 March."></video>
+
+
 | section | observatory | length |
 |---|---|---:|
 | CS-W (continental shelf, west) | FRD | 173 km |
