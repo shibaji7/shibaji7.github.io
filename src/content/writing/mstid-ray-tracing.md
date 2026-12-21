@@ -1,8 +1,8 @@
 ---
 title: "Ripples in the ionosphere: tracing HF radio rays through MSTIDs in 2D and 3D"
-dek: "On 27 May 2017 thunderstorms over the US Midwest sent gravity waves into the ionosphere, and a SuperDARN radar in Kansas watched its radio signal land nearer and farther, over and over. Our Radio Science paper traced the rays in 2D through a model of that day. Here I take a first look at the same model ionosphere in 3D."
+dek: "On 27 May 2017 thunderstorms over the US Midwest sent acoustic-gravity waves into the ionosphere, and a SuperDARN radar in Kansas watched its radio signal land nearer and farther, over and over. Our Radio Science paper traced the rays in 2D through a model of that day. Here I take a first look at the same model ionosphere in 3D."
 date: 2026-12-21
-tags: ["ionosphere", "MSTID", "gravity waves", "HF ray tracing", "SuperDARN"]
+tags: ["ionosphere", "MSTID", "acoustic-gravity waves", "HF ray tracing", "SuperDARN"]
 builds_on: []
 related: []
 image: "/assets/img/blog/mstid-ray-tracing/figure_2d.png"
@@ -12,16 +12,16 @@ generator: scicomm-studio
 
 On the afternoon of 27 May 2017 a cluster of thunderstorms built over Kansas and moved toward Missouri.
 High above them, the ionosphere was rippling. GNSS receivers across the United States
-recorded semi-concentric rings of slightly higher and lower electron content spreading out from the storms. The SuperDARN
+recorded semi-concentric rings of slightly higher and lower electron content spreading out from the thunderstorms. The SuperDARN
 radars at Fort Hays in Kansas picked up the same ripples in a different way: the place where their radio
 signal came back to the ground kept moving nearer and farther, by about 100 to 200 km either way, over a
 three-hour window.
 
 Our paper in *Radio Science* ([Chakraborty et al., 2026](https://doi.org/10.1029/2025RS008464)) asks how a
-storm in the lower atmosphere does that to a radio signal, and whether a chain of physics models can
+thunderstorm in the lower atmosphere does that to a radio signal, and whether a chain of physics models can
 reproduce it.
 
-## Storms, gravity waves and radio rays
+## Thunderstorms, acoustic-gravity waves and radio rays
 
 High-frequency (HF, 3 to 30 MHz) radio reaches over the horizon by refracting in the ionosphere and
 coming back down. Aircraft over oceans, ships, amateur operators and emergency services still rely on it,
@@ -29,8 +29,8 @@ and so do the SuperDARN radars. A SuperDARN radar sends pulses up at a range of 
 far away, scatter off the rough ground or sea, and return along the same path. That "ground scatter"
 starts at a minimum distance, the **skip distance**. Inside it, the rays have not yet come down.
 
-Thunderstorms release heat as rain forms, and that heating launches **atmospheric gravity waves**,
-buoyancy waves that travel up through the atmosphere. In the F region of the ionosphere they push the plasma
+Thunderstorms release heat as rain forms, and that heating launches **acoustic-gravity waves (AGWs)**,
+pressure and buoyancy waves that travel up through the atmosphere. In the F region of the ionosphere they push the plasma
 around, compressing it in some places and thinning it in others. The result is a set of travelling
 ripples a few hundred kilometres apart, called **medium-scale travelling ionospheric disturbances
 (MSTIDs)**. A ray that meets a denser patch bends back sooner; a ray that meets a thinner patch goes
@@ -40,8 +40,8 @@ higher and lands farther. As the ripples travel, the skip distance breathes in a
 
 We used three models, each handing its output to the next:
 
-1. **MAGIC** (Model for Acoustic–Gravity wave Interactions and Coupling) simulates the waves. The storm's
-   heating comes from NEXRAD weather-radar rainfall, so the source follows the real storms.
+1. **MAGIC** (Model for Acoustic–Gravity wave Interactions and Coupling) simulates the waves. The
+   thunderstorm heating comes from NEXRAD weather-radar rainfall, so the source follows the real thunderstorms.
 2. **GEMINI** computes the ionosphere's response on a grid with roughly 10 km spacing, driven by the
    MAGIC waves every 60 s. A second GEMINI run without the waves serves as the control.
 3. **PHaRLAP** traces HF rays through the GEMINI electron density, in 2D, along the beams of the Fort
@@ -53,7 +53,7 @@ The day was geomagnetically calm (daily Dst 7 nT, Ap 13).
 
 **Skip distance swings.** The model's skip distance moves back and forth with the same period as the
 observed one. The phase does not line up: the agreement is relatively good between about 18:40 and 19:10 UT and
-weaker at other times. We expect that. The storm heating is an estimate from rainfall, the background
+weaker at other times. We expect that. The thunderstorm heating is an estimate from rainfall, the background
 ionosphere comes from empirical models, and small errors in wave speed or source timing shift the
 phase.
 
@@ -129,7 +129,7 @@ covers about ±1.6° of azimuth, so these rays still land within their own beam'
 
 ## What it means, and what it does not
 
-The 2D result stands on its own: a storm-driven MSTID modulates where HF signals land, and a chain of
+The 2D result stands on its own: a thunderstorm-driven MSTID modulates where HF signals land, and a chain of
 first-principles models gets the period of that modulation right but not its phase. The 3D picture adds
 a geometric point: the ripples also steer rays sideways by tens of kilometres, which a 2D trace cannot
 show. Here the shifts stay inside the beam's own sector; whether that holds for stronger disturbances
