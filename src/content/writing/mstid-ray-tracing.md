@@ -5,8 +5,8 @@ date: 2026-12-21
 tags: ["ionosphere", "MSTID", "gravity waves", "HF ray tracing", "SuperDARN"]
 builds_on: []
 related: []
-image: "/assets/img/blog/mstid-ray-tracing/figure.png"
-image_alt: "Three-dimensional view of HF radio rays leaving the SuperDARN Fort Hays East radar in Kansas along beam 11 at 11.5 MHz, at 19:00 UT on 27 May 2017, over a map of the central and eastern United States and the Great Lakes. A vertical curtain above the beam shows the model's travelling ionospheric disturbance as alternating red and blue bands of electron density a few percent above and below a smoothed background. A purple surface marks the height where one ray turns back, about 205 to 220 km, and it is rippled by the same bands. Rays turn between about 100 and 235 km altitude and come back down about 1,200 to 2,100 km from the radar, with yellow landing points; rays launched steeper than about 25 degrees escape upward. Grey squares mark where the radar actually saw ground scatter, mostly farther out than the nearest landings, and a few red and blue squares nearer the radar are echoes with their line-of-sight velocity."
+image: "/assets/img/blog/mstid-ray-tracing/figure_2d.png"
+image_alt: "Two panels for the SuperDARN Fort Hays East radar, beam 11, 11.5 MHz, 27 May 2017. Top: a side view of HF radio rays traced in 2D with PHaRLAP at 19:00 UT, ground range 0 to 2,000 km along the beam and altitude 0 to 400 km. Behind the rays, the model's travelling ionospheric disturbance appears as tilted red and blue bands, a few percent denser and thinner than the average along the beam, between about 140 and 300 km altitude, with the layer peak near 250 km as a dashed line. Low rays (black) turn between about 130 and 225 km and come back down about 1,240 to 1,970 km from the radar, marked by yellow squares; steeper rays (red) escape to space; a few rays (green) skim along near 190 or 245 km and travel past 2,000 km. Bottom: skip distance from 16:00 to 21:00 UT. Observed points (black) move between about 1,530 and 2,115 km; the model line (orange) moves between about 1,230 and 1,720 km, swinging most between 18:30 and 20:00 UT, and the two come closest in a shaded window from 18:40 to 19:10 UT."
 generator: scicomm-studio
 ---
 
@@ -63,6 +63,17 @@ glides along the density peak for more than 250 km of ground range. This is a **
 trapped near the layer peak that can travel unusually far. In the model the ripples open several narrow
 channels like this, at lower elevation angles than in a smooth ionosphere. The Fort Hays radars did not
 detect Pedersen modes on this day, so for now it is a model result.
+
+![PHaRLAP 2D rays along beam 11 at 19:00 UT over the MSTID, and the skip distance from 16 to 21 UT, observed against model](/assets/img/blog/mstid-ray-tracing/figure_2d.png)
+
+**The 2D picture.** (a) The paper's PHaRLAP rays along beam 11 at 19:00 UT, launched every 1° from 5 to
+30°, over the MSTID as δNe/Ne: each point's departure from a 400 km running mean along the beam. Black
+rays come back to the ground (yellow squares), red rays escape, and green rays (from a finer 0.1° fan) travel past the
+2,000 km edge of the model. (b) The skip distance on beam 11 from 16:00 to 21:00 UT: the observed leading edge of
+the far ground scatter (black) and the model's F-region skip (orange). The shaded band is the window of
+closest agreement. The model swings most between about 18:30 and 20:00 UT and drifts nearer the radar
+afterwards, while the observed edge moves back out. These are raw values; the paper compares detrended series.
+The observed edge cannot go below 1,500 km, because nearer scatter is set aside as E-region echoes.
 
 ## The new part: the same ionosphere in 3D
 
