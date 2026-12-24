@@ -11,6 +11,34 @@ image_alt: "Three panels comparing recorded and modelled voltage on trans-Atlant
 generator: scicomm-studio
 ---
 
+> **Correction, 24 December 2026.** The model voltages in this article are wrong in size, and the
+> comparison changes. I found two errors after publishing. My corrected values are provisional: they
+> are my own reruns and have not been independently reviewed.
+>
+> 1. **SCUBAS doubles its fields.** One step (the inverse Fourier transform) is scaled wrongly, so every
+>    electric field computed from a magnetometer record, and every voltage from it, is about twice too large.
+> 2. **The 1958 run used water 100 times too shallow.** The script divides the ocean depth by 100, so
+>    the deepest section, about 3,900 m, was modelled as 39 m, and the ocean hardly shielded the cable.
+>
+> | Window | Recorded peak | Model, as published | Model, corrected | r | Weighted PE | Unweighted PE |
+> |---|---|---|---|---|---|---|
+> | 1958, TAT-1 | −2,486 V | −2,823 V | about −135 V | 0.72 | −0.12 | 0.08 |
+> | 1989 sudden commencement | 72 V | 80 V | about 40 V | 0.96 | 0.56 | 0.69 |
+> | 1989 main phase | −347 V | −490 V | about −245 V | 0.65 | 0.48 | 0.41 |
+>
+> (r is correlation. PE is prediction efficiency: 1 is a perfect match, 0 is no better than the mean.
+> Both are explained below.)
+>
+> What stands: the largest swings still come within a few minutes of the recorded ones, though for 1958
+> this also depends on the setup. What does not: the claim below that their
+> size is right within tens of percent. The corrected model gives about 5% of the recorded 1958 drop. That
+> value depends on the setup: other reasonable choices of cable-end conditions, water depth, digitised
+> input and SCUBAS version gave about −75 to −400 V, all far below the record. It gives a little over
+> half of the 1989 commencement. For the 1989 main phase the scores improve, but the
+> largest swing is now too small instead of too large. I do not yet know why the corrected 1958 voltage
+> is so low. The paper's public data release contains this same model output, so the
+> voltages and scores in the paper (Chakraborty et al., 2026) are affected too. The text, figure and scores below are as first published.
+
 The [last post](https://shibajichakraborty.science/blog/building-scubas.html) ended with a model
 estimate for the TAT-8 cable in March 1989. This post is about the measurement.
 
