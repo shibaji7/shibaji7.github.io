@@ -11,6 +11,18 @@ image_alt: "Three panels for the TAT-8 trans-Atlantic cable during the March 198
 generator: scicomm-studio
 ---
 
+> **Correction, 24 December 2026.** The voltages and electric fields in this article are about twice
+> too large. SCUBAS scales one step wrongly (the inverse Fourier transform that turns the spectrum back
+> into a time series), so every field it computes from a magnetometer record is doubled. Corrected, the
+> peak TAT-8 voltage is about **196 V, not 393 V**, still at 01:37 UT on 14 March. The peak seafloor
+> fields become 192 mV/km off New Jersey (not 385), 268 off Cornwall (not 536), about 50 to 65 on the
+> deep-ocean sections (not 100 to 130) and 82 on the Mid-Atlantic Ridge (not 164). No excursion passes
+> 300 V. The timing, the shape of the curves and the ratios between sections do not change, so the
+> shielding by deep water stands. The 2022 paper reports its checks as correlations, which do not
+> test scale; I have not checked whether the code used then had this error. The text, figure and animation
+> below are as first published. The error is in every SCUBAS release on PyPI so far, 0.1.1 to 0.2.0; until
+> it is fixed, the online explorer and API also show the doubled values.
+
 In February 1958 a magnetic storm hit while the first trans-Atlantic telephone cable, TAT-1, was
 carrying calls. Callers heard the line alternate between loud squawks and faint whispers: the storm
 was inducing a voltage along the cable that added to, then subtracted from, the voltage that
