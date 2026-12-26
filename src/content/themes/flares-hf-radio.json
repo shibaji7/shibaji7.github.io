@@ -42,6 +42,7 @@
   ],
   "pattern": "flare|fadeout|absorption|D[- ]region|X-ray",
   "software": [
+    "skymamba",
     "xrap",
     "pydarn"
   ],

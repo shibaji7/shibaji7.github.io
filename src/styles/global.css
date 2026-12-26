@@ -282,3 +282,20 @@ dialog.search { --pagefind-ui-scale: .85; --pagefind-ui-primary: var(--accent); 
 .metric span { line-height: 1.4; display: block; }
 
 /* contact form (pages/contact.astro) */
+
+/* What's new strip (components/WhatsNew.astro) */
+.news { margin-top: clamp(28px, 5vw, 48px); }
+.news-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; }
+.news-item { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 16px; align-items: center; }
+.news-item img { width: 100%; height: 96px; object-fit: cover; border-radius: 8px; background: #fff; }
+.news-item h3 { margin: 8px 0 0; font-size: 1rem; line-height: 1.35; }
+.news-item.first { grid-row: span 2; grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; }
+.news-item.first img { height: 210px; object-fit: contain; }
+.news-item.first h3 { font-size: 1.25rem; }
+.news-item.first p { margin: 8px 0 0; color: var(--text-2); }
+@media (max-width: 767px) {
+  .news-grid { grid-template-columns: minmax(0, 1fr); }
+  .news-item:not(.first) { grid-template-columns: 88px minmax(0, 1fr); }
+  .news-item:not(.first) img { height: 72px; }
+  .news-item.first img { height: 170px; }
+}

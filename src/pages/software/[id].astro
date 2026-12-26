@@ -7,7 +7,8 @@ import { THEMES } from '../../data/themes';
 import { paperByDoi } from '../../lib/site';
 
 export function getStaticPaths() {
-  return SOFTWARE.map((s) => ({ params: { id: s.id }, props: { s } }));
+  return SOFTWARE.filter((s) => s.id !== 'skymamba') // has its own page, skymamba.astro
+    .map((s) => ({ params: { id: s.id }, props: { s } }));
 }
 const { s } = Astro.props as { s: Software };
 const papers = s.dois.map(paperByDoi).filter((p) => !!p);

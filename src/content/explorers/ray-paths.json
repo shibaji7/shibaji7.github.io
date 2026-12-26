@@ -1,0 +1,11 @@
+{
+  "order": 25,
+  "id": "ray-paths",
+  "title": "HF ray paths",
+  "icon": "compass",
+  "tone": "violet",
+  "status": "live",
+  "summary": "Choose a place, a time and a frequency, and see where shortwave rays go: a fan of rays in a vertical plane, and the ionogram straight up, computed on request.",
+  "href": "/explore/ray-paths.html",
+  "source": "Code: skymamba · Ionosphere: IRI (PyIRI)"
+}

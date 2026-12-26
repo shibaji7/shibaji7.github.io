@@ -3,7 +3,7 @@
 Read this first when picking the work back up. It records what is done, what is next,
 and the backlog of explorers, software pages and posts to add later.
 
-Last updated: 2026-12-08.
+Last updated: 2026-12-26.
 
 ## Where things stand
 
@@ -30,7 +30,19 @@ Last updated: 2026-12-08.
 | 19–21 Dec | 8: server bootstrap; `api.` live | Claude, with OK |
 | 22–23 Dec | 9–10: switch apex and `www` to the server (**9 done 9 Dec**); deploy secrets | Shibaji + Claude |
 | 24–31 Dec | buffer; 12: uptime alerts, failover runbook tested | Claude |
-| January | 11: raidpy (after publishing) and TRACE, server resize | both |
+| January | 11: raidpy and server resize. Ray tracing is served by skymamba since December, not TRACE (see "skymamba" below) | both |
+
+### skymamba and "What's new" (2026-12-26)
+
+- Source for everything: the **public** release, skymamba 0.1.0 (PyPI, github.com/shibaji7/skymamba, docs https://skymamba.readthedocs.io/en/stable/).
+  The daily-work repository is private and holds parts that wait for a paper: never read figures, code or claims from it for the site.
+- **API** (`research-api/services/skymamba`): `vertical` (1-D, O/X ionogram) and `rays2d` (2-D fan), IRI or a Chapman layer. Not served: 3-D, full wave.
+- **Pages:** `/software/skymamba.html` (own page: 2-D and 3-D figures, limits of rays, need for full-wave solutions) and
+  `/explore/ray-paths.html` (calls the API from the browser; opens with stored answers in `public/data/ray-paths/start.json`).
+  Figures and start data: `tools/explorers/ray_paths.py`. The 3-D scenes in `public/assets/scenes/` load on a click.
+- **What's new** on the home page, under the hero: the three newest items, posts by themselves plus short updates from
+  `src/content/updates/*.json` (title, date, kind, text, link, image; also in the web admin). Set `hide` to take one out.
+- To do when a paper on the held-back solvers is out: extend the skymamba page.
 
 ### Step 3 status (2026-12-08)
 
@@ -270,7 +282,7 @@ package (XRAP and SCUBAS first), Caddy for HTTPS. Agreed 2026-12-06. **Step 1 do
 ## Open questions for Shibaji
 
 - FOX Weather screenshot in the `internet-apocalypse` essay: copyright; replace or keep with permission.
-- raidpy has no public repo: the D-region page says "not yet public". Link it when it is.
+- raidpy 2.0 is public since 2026-12-08 (https://github.com/shibaji7/raidpy); the site no longer calls it "not yet public".
 - raidpy README cites doi `10.1029/2021RS007256`; `papers.bib` has `10.1029/2021RS007285`. The bib is used.
 - XRAP and DRAP2 differ by about 10× at 10 MHz for the 2017 flare; the page shows both, unexplained.
 

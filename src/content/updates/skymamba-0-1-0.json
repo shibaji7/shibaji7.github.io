@@ -1,0 +1,9 @@
+{
+  "title": "skymamba: HF ray tracing in open-source Python",
+  "date": "2026-12-26",
+  "kind": "Software",
+  "text": "Follow shortwave rays through the ionosphere in one, two and three dimensions, try them in the browser or call the API, and see where rays stop being enough.",
+  "href": "/software/skymamba.html",
+  "image": "/assets/img/skymamba/fan_of_hops_in_3d.png",
+  "hide": false
+}

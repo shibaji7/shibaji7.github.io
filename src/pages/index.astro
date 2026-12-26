@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import PaperItem from '../components/PaperItem.astro';
 import PostItem from '../components/PostItem.astro';
+import WhatsNew from '../components/WhatsNew.astro';
 import LiveChip from '../components/LiveChip.tsx';
 import { THEMES } from '../data/themes';
 import { EXPLORERS } from '../data/explorers';
@@ -34,6 +35,7 @@ const liveExplorers = EXPLORERS.filter((e) => e.status === 'live').length;
         <p class="small" style="margin-top:6px;color:var(--accent)">Open the flare explorer →</p>
       </a>
     </div>
+    <WhatsNew />
     <div class="wrap" style="margin-top:clamp(28px,5vw,48px)">
       <div class="metrics">
         <div class="metric"><b>{s.papers}</b><span>peer-reviewed journal articles</span></div>
@@ -73,21 +75,21 @@ const liveExplorers = EXPLORERS.filter((e) => e.status === 'live').length;
       <div class="sec-intro">
         <p class="eyebrow">Services</p>
         <h2>The research, in a form you can use</h2>
-        <p>The models behind the papers are open source. They are also offered as interactive explorers and, from December 2026, as web APIs that anyone can call.</p>
+        <p>The models behind the papers are open source. They are also offered as interactive explorers and as web APIs that anyone can call.</p>
       </div>
       <div class="grid grid-3">
         <a class="card feature tone-blue" href="/services.html#apis">
           <span class="theme-icon"><Icon name="code" /></span>
-          <span class="badge soon"><i></i>Launching December 2026</span>
+          <span class="badge ok"><i></i>Live</span>
           <h3>Research APIs</h3>
-          <p>Flare-driven HF absorption (XRAP) for any time and place, with submarine-cable voltage (SCUBAS) and Earth conductivity models (GeoPulse) to follow. Free, rate-limited, and every answer cites its paper and code.</p>
+          <p>Flare-driven HF absorption (XRAP), HF ray paths (skymamba), submarine-cable voltage (SCUBAS) and Earth conductivity models (GeoPulse). Free, rate-limited, and every answer cites its paper and code.</p>
           <span class="more">See the APIs →</span>
         </a>
         <a class="card feature tone-teal" href="/explore.html">
           <span class="theme-icon"><Icon name="chart" /></span>
           <span class="badge ok"><i></i>Live</span>
           <h3>Interactive explorers</h3>
-          <p>Flare absorption maps, D-region profiles, induced voltage on the TAT-8 cable in March 1989, and the Sun's X-ray output right now, all computed with the published code on real data.</p>
+          <p>Flare absorption maps, HF ray paths, D-region profiles, induced voltage on the TAT-8 cable in March 1989, and the Sun's X-ray output right now, all computed with the published code on real data.</p>
           <span class="more">Open the explorers →</span>
         </a>
         <a class="card feature tone-violet" href="/contact.html">

@@ -25,4 +25,18 @@ const writing = defineCollection({
   }),
 });
 
-export const collections = { writing };
+// Short news for the "What's new" strip on the home page (posts appear there by themselves).
+const updates = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/updates' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    kind: z.string().default('Update'),
+    text: z.string().nullish().transform((v) => v ?? ''),
+    href: z.string(),
+    image: opt(),
+    hide: z.boolean().default(false),
+  }),
+});
+
+export const collections = { writing, updates };

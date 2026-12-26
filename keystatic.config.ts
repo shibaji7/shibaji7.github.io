@@ -17,7 +17,7 @@ export default config({
     : { kind: 'local' },
   ui: {
     brand: { name: 'shibajichakraborty.science' },
-    navigation: { Content: ['writing', 'papersInbox'], Site: ['software', 'themes', 'explorers'] },
+    navigation: { Content: ['writing', 'updates', 'papersInbox'], Site: ['software', 'themes', 'explorers'] },
   },
   collections: {
     writing: collection({
@@ -62,6 +62,23 @@ export default config({
           validation: { isRequired: true },
           description: 'Paste the full BibTeX (on the publisher page use "Cite" / "Export citation", or open https://www.doi2bib.org with the DOI). The paper appears on the site after the next deploy; `make merge-papers` later moves it into assets/pdf/papers.bib.',
         }),
+      },
+    }),
+
+    updates: collection({
+      label: "What's new (home page)",
+      path: 'src/content/updates/*',
+      slugField: 'title',
+      format: { data: 'json' },
+      columns: ['title', 'date'],
+      schema: {
+        title: fields.slug({ name: { label: 'Title' } }),
+        date: fields.date({ label: 'Date', validation: { isRequired: true } }),
+        kind: fields.text({ label: 'Kind', description: 'Small label, e.g. Software, Paper, Explorer, Talk', defaultValue: 'Update' }),
+        text: fields.text({ label: 'One or two sentences', multiline: true }),
+        href: fields.text({ label: 'Link', description: 'e.g. /software/skymamba.html', validation: { isRequired: true } }),
+        image: fields.text({ label: 'Image path (optional)' }),
+        hide: fields.checkbox({ label: 'Hide', defaultValue: false }),
       },
     }),
 

@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import RayExplorer from '../../components/RayExplorer.tsx';
+import '../../styles/explorer.css';
+---
+<Base title="HF ray paths through the ionosphere" description="Choose a place, a time and a frequency, and see where shortwave rays go through an IRI ionosphere, in a vertical plane and straight up. Computed on request with skymamba." image="/assets/img/skymamba/rays_iri_2d.png">
+  <div class="wrap">
+    <header class="page-head narrow" style="max-width:820px">
+      <div class="crumbs"><a href="/explore.html">Explore</a> /</div>
+      <h1>Where does a shortwave signal go?</h1>
+      <p class="lede">Below about 30 MHz the ionosphere bends radio waves back to the ground, and how far away they land depends on the frequency, the hour and the Sun. Move the controls: skymamba traces the rays through an IRI ionosphere on request.</p>
+    </header>
+    <RayExplorer client:visible />
+    <div class="narrow prose" style="margin-top:28px;max-width:820px">
+      <h2>How to read it</h2>
+      <p>In the 2-D view each line is one ray, launched every 2 degrees from 4 to 60 degrees above the horizon. Low rays travel far. Steeper rays land closer, until a ray is too steep to be turned and escapes. The ground nearer than the first landing hears nothing by this route: that is the skip zone.</p>
+      <p>In the 1-D view the wave goes straight up. The magnetic field splits it in two, O and X, and each comes back until its frequency exceeds what the densest layer can turn. An ionosonde measures this picture every few minutes.</p>
+      <h2>What it leaves out</h2>
+      <p>The 2-D rays ignore the magnetic field and the push across the plane, and any ray ignores what waves do in structure of their own size: partial reflection, tunnelling and focusing. <a href="/software/skymamba.html#full-wave">Why that needs a full-wave solution →</a></p>
+    </div>
+  </div>
+</Base>

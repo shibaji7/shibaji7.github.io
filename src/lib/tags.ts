@@ -4,7 +4,7 @@
 const TONES: Record<string, string[]> = {
   amber: ['flare', 'flares', 'solar flares', 'hf radio', 'hf', 'radio blackout', 'swf', 'absorption', 'd-region', 'xrap', 'raidpy'],
   violet: ['eclipse', 'eclipses', 'solar eclipse'],
-  blue: ['tid', 'tids', 'gravity waves', 'superdarn', 'ionosphere', 'hfpytrace'],
+  blue: ['tid', 'tids', 'gravity waves', 'superdarn', 'ionosphere', 'hfpytrace', 'skymamba', 'ray tracing'],
   red: ['gic', 'cables', 'submarine cables', 'scubas', 'storm', 'geomagnetic storm', 'geopulse'],
   teal: ['cme', 'sun', 'coronal holes', 'solar features', 'pychips'],
   green: ['python', 'open source', 'geospatial', 'history', 'data', 'data science', 'machine learning', 'ml'],

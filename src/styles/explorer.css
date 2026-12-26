@@ -101,3 +101,20 @@
 .amap-bar { width: 140px; height: 10px; border-radius: 5px; display: inline-block; }
 .amap-note { margin-left: auto; }
 .fm-chart { margin: 20px 0 0; max-width: 860px; }
+
+/* HF ray paths */
+.rp-ctls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 18px; margin-bottom: 16px; }
+.rp-ctl { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: var(--text-2); min-width: 0; }
+.rp-ctl b { color: var(--text); font-variant-numeric: tabular-nums; }
+.rp-ctl select, .rp-ctl input[type=date] { font: inherit; font-size: .92rem; height: 40px; padding: 0 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); width: 100%; min-width: 0; }
+.rp-ctl input[type=range] { width: 100%; accent-color: var(--accent); height: 28px; }
+.rp-stage { position: relative; }
+.rp-stage.busy svg { opacity: .55; }
+.rp-stage svg { transition: opacity .15s; }
+.rp-busy { position: absolute; top: 14px; right: 14px; }
+.rp-plot { width: 100%; height: auto; display: block; cursor: crosshair; touch-action: pan-y; }
+.rp-plot text { font-size: 12px; fill: var(--text-2); font-family: var(--sans); }
+.rp-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+.rp-dot.sq { border-radius: 1px; }
+@media (max-width: 767px) { .rp-ctls { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .rp-plot text { font-size: 22px; } .rp-plot .rp-z { display: none; } }

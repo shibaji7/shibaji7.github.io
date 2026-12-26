@@ -4,34 +4,40 @@ import Icon from '../components/Icon.astro';
 import { EXPLORERS } from '../data/explorers';
 
 const API = 'https://api.shibajichakraborty.science';
-const SERVICES = [
+const SERVICES: { id: string; name: string; icon: string; tone: string; status: string; label: string; text: string; endpoints: string[]; code: string | null; cite: string | null; doi: string | null; page?: string }[] = [
   {
-    id: 'xrap', name: 'XRAP: flare HF absorption', icon: 'wave', tone: 'blue', status: 'soon', label: 'Launching December 2026',
+    id: 'xrap', name: 'XRAP: flare HF absorption', icon: 'wave', tone: 'blue', status: 'live', label: 'Live',
     text: 'D-region (HF radio) absorption during solar flares, from GOES X-ray flux, for any time since GOES records began and any place, at 2 to 30 MHz. XRAP and NOAA D-RAP2 formulations.',
     endpoints: ['absorption: one place and time', 'timeseries: up to 3 days', 'map: global grid', 'now: current flux and map', 'flares: last 7 days'],
     code: 'https://github.com/shibaji7/XRAP', cite: 'Fiori, Chakraborty and Nikitina (2022), JASTP', doi: '10.1016/j.jastp.2022.105843',
   },
   {
-    id: 'scubas', name: 'SCUBAS: submarine-cable voltage', icon: 'bolt', tone: 'red', status: 'soon', label: 'Launching December 2026',
+    id: 'scubas', name: 'SCUBAS: submarine-cable voltage', icon: 'bolt', tone: 'red', status: 'live', label: 'Live',
     text: 'Electric fields and induced voltage along a submarine cable during geomagnetic storms, from magnetometer data and ocean-Earth conductivity profiles. Bundled event: the TAT-8 cable in the March 1989 storm.',
     endpoints: ['profiles: ocean-Earth conductivity', 'events: TAT-8, March 1989, run as published', 'cable: your own sections under that storm'],
     code: 'https://github.com/shibaji7/SCUBAS', cite: 'Chakraborty et al. (2022), Frontiers in Physics', doi: '10.3389/fphy.2022.1022475',
   },
   {
-    id: 'geopulse', name: 'GeoPulse: Earth conductivity and grid GIC', icon: 'compass', tone: 'teal', status: 'soon', label: 'Launching December 2026',
+    id: 'geopulse', name: 'GeoPulse: Earth conductivity and grid GIC', icon: 'compass', tone: 'teal', status: 'live', label: 'Live',
     text: 'Earth conductivity models and their surface impedance, and geomagnetically induced currents in the EPRI21 test grid for a field you choose, checked against the published benchmark.',
     endpoints: ['earth-models: built-in 1-D models', 'impedance: surface impedance and apparent resistivity', 'benchmarks/horton2012: substation GIC'],
     code: 'https://github.com/shibaji7/geopulse', cite: 'Benchmark: Horton et al. (2012), IEEE Trans. Power Delivery', doi: '10.1109/TPWRD.2012.2206407',
   },
   {
-    id: 'later', name: 'Ray tracing and D-region chemistry', icon: 'sun', tone: 'violet', status: 'later', label: '2027',
-    text: 'HF ray tracing (TRACE, pure-Python tracers) and flare-time D-region chemistry runs (raidpy) as queued jobs.',
+    id: 'skymamba', name: 'skymamba: HF ray tracing in 1-D and 2-D', icon: 'compass', tone: 'violet', status: 'live', label: 'Live',
+    text: 'Where a shortwave signal goes: ionograms straight up for the O and X waves, and fans of rays in a vertical plane, through an IRI ionosphere (any time from 1960 to 2029, up to 78° latitude) or a layer you describe.',
+    endpoints: ['vertical (1-D): ionogram and critical frequencies', 'rays2d (2-D): ray paths, landing ranges, turning heights'],
+    code: 'https://github.com/shibaji7/skymamba', cite: null, doi: null, page: '/software/skymamba.html',
+  },
+  {
+    id: 'later', name: 'D-region chemistry', icon: 'sun', tone: 'amber', status: 'later', label: '2027',
+    text: 'Flare-time D-region chemistry runs (raidpy) as queued jobs.',
     endpoints: [], code: null, cite: null, doi: null,
   },
 ];
 const live = EXPLORERS.filter((e) => e.status === 'live');
 ---
-<Base title="Services" description="Research APIs and interactive explorers built on Shibaji Chakraborty's open-source space-weather models: flare HF absorption (XRAP), submarine-cable voltage (SCUBAS) and geomagnetically induced currents (GeoPulse).">
+<Base title="Services" description="Research APIs and interactive explorers built on Shibaji Chakraborty's open-source space-weather models: flare HF absorption (XRAP), submarine-cable voltage (SCUBAS), HF ray paths (skymamba) and geomagnetically induced currents (GeoPulse).">
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">Services</p>
@@ -82,14 +88,15 @@ const live = EXPLORERS.filter((e) => e.status === 'live');
           <article class={`card feature tone-${x.tone}`} id={x.id}>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
               <span class="theme-icon"><Icon name={x.icon} /></span>
-              <span class={`badge ${x.status === 'soon' ? 'soon' : ''}`}><i></i>{x.label}</span>
+              <span class={`badge ${x.status === 'live' ? 'ok' : ''}`}><i></i>{x.label}</span>
             </div>
             <h3>{x.name}</h3>
             <p>{x.text}</p>
             {x.endpoints.length > 0 && <ul>{x.endpoints.map((e) => <li>{e}</li>)}</ul>}
             {(x.code || x.doi) && (
               <p class="small muted" style="margin-top:6px">
-                {x.code && <a href={x.code}>Code</a>}{x.code && x.doi && ' · '}
+                {x.code && <a href={x.code}>Code</a>}{x.code && (x.doi || x.page) && ' · '}
+                {x.page && <a href={x.page}>What it does and where it stops</a>}
                 {x.doi && <a href={`https://doi.org/${x.doi}`}>Cite: {x.cite}</a>}
               </p>
             )}

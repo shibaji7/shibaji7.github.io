@@ -1,0 +1,25 @@
+{
+  "order": 5,
+  "id": "skymamba",
+  "name": "skymamba",
+  "tagline": "HF radio propagation through a structured ionosphere",
+  "description": "HF ray tracing in one, two and three dimensions, absorption, ionograms and scintillation, all on one shared description of the ionosphere: IRI, model output, or layers with waves, sporadic E and plasma bubbles.",
+  "repo": "https://github.com/shibaji7/skymamba",
+  "docs": "https://skymamba.readthedocs.io/en/stable/",
+  "pypi": "https://pypi.org/project/skymamba/",
+  "role": "Author",
+  "tags": [
+    "Python",
+    "Ray tracing",
+    "HF propagation"
+  ],
+  "dois": [],
+  "themes": [
+    "gravity-waves-tids",
+    "flares-hf-radio"
+  ],
+  "figure": {
+    "src": "/assets/img/skymamba/fan_of_hops_in_3d.png",
+    "caption": "Ten rays at 12 MHz over three hops, from Puerto Rico over the Atlantic, under a travelling disturbance. Heights are drawn three times too large."
+  }
+}
