@@ -26,5 +26,6 @@
   "oldPages": [
     "Da01"
   ],
-  "patternFlags": "i"
+  "patternFlags": "i",
+  "explorers": []
 }

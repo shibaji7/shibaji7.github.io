@@ -44,6 +44,13 @@ Last updated: 2026-12-26.
   `src/content/updates/*.json` (title, date, kind, text, link, image; also in the web admin). Set `hide` to take one out.
 - To do when a paper on the held-back solvers is out: extend the skymamba page.
 
+### About and research pages (2026-12-27)
+
+- About: current projects, tools and API links. Theme pages: 2025-2026 papers, "Try it" links (`explorers` list in each theme file), three wrong captions fixed or removed.
+- TRACE is off the site; `/software/trace.html` redirects to skymamba.
+- **SCUBAS doubling notice** (fields from a magnetometer record are 2x too large up to 0.2.0) is on the GIC theme page, the SCUBAS software page (`note`), the cable explorer and the Services card.
+  Remove all four after a corrected SCUBAS release, once the API's `SCUBAS_COMMIT` and `public/data/cable-voltage` are updated.
+
 ### Step 3 status (2026-12-08)
 
 - [x] New public repo https://github.com/shibaji7/research-api (local copy `~/Research/Individual_Studies/research-api`).

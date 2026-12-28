@@ -105,6 +105,7 @@ export default config({
           src: fields.text({ label: 'Figure path (optional)', description: 'e.g. /assets/img/Thinsheet-Model.png' }),
           caption: fields.text({ label: 'Figure caption' }),
         }, { label: 'Figure' }),
+        note: fields.text({ label: 'Notice (HTML, optional)', multiline: true, description: 'Shown at the top of the software page, e.g. a known error.' }),
       },
     }),
 
@@ -132,6 +133,7 @@ export default config({
         pattern: fields.text({ label: 'Keyword pattern', description: 'Regular expression matched against paper titles/abstracts, e.g. flare|absorption' }),
         patternFlags: fields.text({ label: 'Pattern flags', defaultValue: 'i' }),
         software: list('Software id'),
+        explorers: list('Explorer id', 'e.g. ray-paths, cable-voltage'),
         oldPages: list('Old page id', 'Old projects/<id>.html pages that redirect here'),
       },
     }),

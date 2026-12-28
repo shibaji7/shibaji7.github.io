@@ -10,6 +10,9 @@ import '../../styles/explorer.css';
       <h1>Submarine cable voltage in a geomagnetic storm</h1>
       <p class="lede">A fibre-optic cable carries light, but a copper conductor along it powers the repeaters, and a geomagnetic storm induces a voltage along that conductor. This explorer shows the voltage SCUBAS computes for the TAT-8 trans-Atlantic cable during the storm of 13–14 March 1989, from three land magnetometers and a layered model of the Earth under each part of the route.</p>
     </header>
+    <p class="card narrow" role="note" style="max-width:820px;margin:0 0 20px">
+      <span><strong>Known error in the voltages.</strong> SCUBAS releases up to 0.2.0 double every electric field computed from a magnetometer record, so the voltages are about twice too large. This explorer still shows the doubled values: read its peak of 373 V as about 186 V. Timing, curve shapes and the ratios between sections are not affected. <a href="/blog/building-scubas.html">Correction of 24 December 2026</a>.</span>
+    </p>
     <CableExplorer client:visible />
     <div class="narrow prose" style="margin-top:28px;max-width:820px">
       <h2>How to read it</h2>

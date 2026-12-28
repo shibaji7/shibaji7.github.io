@@ -13,7 +13,7 @@ const SERVICES: { id: string; name: string; icon: string; tone: string; status: 
   },
   {
     id: 'scubas', name: 'SCUBAS: submarine-cable voltage', icon: 'bolt', tone: 'red', status: 'live', label: 'Live',
-    text: 'Electric fields and induced voltage along a submarine cable during geomagnetic storms, from magnetometer data and ocean-Earth conductivity profiles. Bundled event: the TAT-8 cable in the March 1989 storm.',
+    text: 'Electric fields and induced voltage along a submarine cable during geomagnetic storms, from magnetometer data and ocean-Earth conductivity profiles. Bundled event: the TAT-8 cable in the March 1989 storm. Known error: voltages computed from magnetometer records are about twice too large until the corrected release is installed.',
     endpoints: ['profiles: ocean-Earth conductivity', 'events: TAT-8, March 1989, run as published', 'cable: your own sections under that storm'],
     code: 'https://github.com/shibaji7/SCUBAS', cite: 'Chakraborty et al. (2022), Frontiers in Physics', doi: '10.3389/fphy.2022.1022475',
   },

@@ -25,7 +25,17 @@ const s = stats();
     <div class="wrap narrow">
       <div class="prose">
         <p>I study how solar flares, geomagnetic storms and solar eclipses reshape Earth's upper atmosphere, and I turn those observations into estimates of risk for the technology that depends on it: HF radio, satellite navigation, and the submarine fiber-optic cables that carry most transcontinental internet traffic.</p>
-        <p>At SAIL, Embry-Riddle Aeronautical University, I use SuperDARN HF radars, satellite observations, physics-based models (WACCM-X, TIE-GCM) and machine learning to characterize ionospheric disturbances. I also build the tools that make the science usable: <a href="/software/scubas.html">SCUBAS</a> estimates geomagnetically induced voltages in submarine cables, and <a href="/software/pynasonde.html">pynasonde</a> processes ionosonde data for the space weather community.</p>
+        <p>At SAIL, Embry-Riddle Aeronautical University, I use SuperDARN HF radars, ionosondes, satellite observations, physics-based models (WACCM-X, TIE-GCM) and machine learning to characterize ionospheric disturbances.</p>
+        <h2>What I am working on now</h2>
+        <ul>
+          <li><a href="/research/eclipses.html">Solar eclipses</a>: how the ionosphere responded to the 2023 and 2024 eclipses over North America (NSF, PI, 2024–2027).</li>
+          <li><a href="/research/gic-submarine-cables.html">Submarine cables</a>: how currents in the ionosphere and magnetosphere drive voltages in them (NSF GEM, PI, 2024–2027).</li>
+          <li><a href="/research/gravity-waves-tids.html">Thunderstorms and radio</a>: how waves from severe weather reach the ionosphere and move HF signals around (NASA Living With a Star, Co-I and institutional PI, 2022–2026).</li>
+          <li><a href="/research/flares-hf-radio.html">Solar flares</a>: how much HF signal a flare absorbs, and why models disagree about it.</li>
+        </ul>
+        <h2>Tools other people can use</h2>
+        <p>I release the code behind the papers. <a href="/software/skymamba.html">skymamba</a> traces HF radio rays through the ionosphere in one, two and three dimensions. <a href="/software/xrap.html">XRAP</a> estimates HF absorption during flares, <a href="/software/scubas.html">SCUBAS</a> the voltages that storms induce in submarine cables, and <a href="/software/geopulse.html">GeoPulse</a> the currents in power grids. <a href="/software/pynasonde.html">pynasonde</a> processes ionosonde data. The first four also run as <a href="/services.html">free web APIs</a>, and some have <a href="/explore.html">explorers</a> that need no code. I explain the work for a wider audience in <a href="/blog.html">short articles</a>.</p>
+        <h2>Background</h2>
         <p>I hold a Ph.D. in Electrical Engineering from <a href="https://vtechworks.lib.vt.edu/items/52e921bd-78e4-4bad-aaec-cd7aecacb862">Virginia Tech</a> (2021) and spent five years in software R&amp;D before academia.</p>
       </div>
     </div>
@@ -36,7 +46,10 @@ const s = stats();
       <div class="grid grid-3">
         <a class="card feature tone-blue" href="/publications.html"><span class="theme-icon"><Icon name="book" /></span><h3>Publications</h3><p>{s.papers} journal articles, {s.firstAuthor} as first author, searchable by theme and year.</p><span class="more">Browse →</span></a>
         <a class="card feature tone-teal" href="/teaching.html"><span class="theme-icon"><Icon name="compass" /></span><h3>Teaching</h3><p>Courses, mentoring and outreach.</p><span class="more">See teaching →</span></a>
-        <a class="card feature tone-violet" href="/projects.html"><span class="theme-icon"><Icon name="code" /></span><h3>Software</h3><p>{s.tools} open-source research tools, from HF absorption to cable induction.</p><span class="more">See software →</span></a>
+        <a class="card feature tone-violet" href="/projects.html"><span class="theme-icon"><Icon name="code" /></span><h3>Software</h3><p>{s.tools} open-source research tools, from HF ray tracing to cable induction.</p><span class="more">See software →</span></a>
+        <a class="card feature tone-amber" href="/services.html"><span class="theme-icon"><Icon name="bolt" /></span><h3>APIs and explorers</h3><p>Run the models on request, or try them in the browser.</p><span class="more">See services →</span></a>
+        <a class="card feature tone-red" href="/blog.html"><span class="theme-icon"><Icon name="book" /></span><h3>Writing</h3><p>Articles on flares, cables, eclipses and radio, with the data and code behind them.</p><span class="more">Read →</span></a>
+        <a class="card feature tone-green" href="/research.html"><span class="theme-icon"><Icon name="chart" /></span><h3>Research</h3><p>Six themes, each with its papers, software and articles.</p><span class="more">See research →</span></a>
       </div>
     </div>
   </section>

@@ -15,6 +15,7 @@ export interface Theme {
   dois: string[];
   pattern: RegExp;
   software: string[];    // ids from software.ts
+  explorers?: string[];  // ids from src/content/explorers
   oldPages: string[];    // old projects/*.html ids that redirect here
 }
 

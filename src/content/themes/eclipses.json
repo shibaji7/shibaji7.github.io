@@ -7,7 +7,7 @@
   "tone": "violet",
   "tools": "2017, 2023 and 2024 eclipses",
   "summary": "How the ionosphere responds when the Moon’s shadow switches off solar EUV over North America.",
-  "body": "<p>During a solar eclipse the drop in solar radiation reduces ionization, which changes the plasma density of the ionosphere. NSF award #2412294 (2024–2027, PI) studies the ionospheric response to the October 2023 and April 2024 eclipses observed by HF sounding, and compares it with the August 2017 eclipse.</p>\n<h2>Science questions</h2>\n<ul>\n<li>What is the relative importance of the reduced EUV flux, thermospheric winds, and photoelectron transport and heating for the variation of the F-region height hmF2?</li>\n<li>What controls the formation, magnitude and duration of the ionospheric G-condition (NmF1 ≥ NmF2), and how does it change with latitude, longitude, local time and magnetic field orientation?</li>\n<li>How do these changes affect HF propagation through the bottomside ionosphere, and how does that depend on frequency?</li>\n</ul>\n<h2>Observations and models</h2>\n<p>The campaign combines NSF-supported HF facilities (SuperDARN and the HamSCI citizen-science network) and ionosondes with numerical simulations used to interpret the observations.</p>",
+  "body": "<p>During a solar eclipse the drop in solar radiation reduces ionization, which changes the plasma density of the ionosphere. NSF award #2412294 (2024–2027, PI) studies the ionospheric response to the October 2023 and April 2024 eclipses observed by HF sounding, and compares it with the August 2017 eclipse.</p>\n<h2>Science questions</h2>\n<ul>\n<li>What is the relative importance of the reduced EUV flux, thermospheric winds, and photoelectron transport and heating for the variation of the F-region height hmF2?</li>\n<li>What controls the formation, magnitude and duration of the ionospheric G-condition (NmF1 ≥ NmF2), and how does it change with latitude, longitude, local time and magnetic field orientation?</li>\n<li>How do these changes affect HF propagation through the bottomside ionosphere, and how does that depend on frequency?</li>\n</ul>\n<h2>What the 2017 eclipse showed</h2>\n<p>At Lusk (Wyoming) and Boulder (Colorado), ionosondes under totality recorded a G-condition 20 minutes after totality: for a while the F1 layer was as dense as the F2 layer above it, or denser. WACCM-X simulations were used to work out which terms in the oxygen-ion balance produce it (<a href=\"https://doi.org/10.1029/2024EA004007\">Chakraborty et al., 2025</a>).</p>\n<h2>Observations and models</h2>\n<p>The campaign combines NSF-supported HF facilities (SuperDARN and the HamSCI citizen-science network) and ionosondes with numerical simulations used to interpret the observations. The ionosonde records are processed with <a href=\"/software/pynasonde.html\">pynasonde</a>, an open-source library written for this kind of data (<a href=\"https://doi.org/10.1016/j.softx.2026.102617\">Chakraborty et al., 2026</a>).</p>",
   "figures": [
     {
       "src": "/assets/img/TSEGAE.png",
@@ -29,5 +29,6 @@
   "oldPages": [
     "R03"
   ],
-  "patternFlags": "i"
+  "patternFlags": "i",
+  "explorers": []
 }

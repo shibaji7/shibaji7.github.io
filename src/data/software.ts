@@ -12,6 +12,7 @@ export interface Software {
   tags: string[];
   dois: string[];         // papers that describe or use it
   themes: string[];       // theme ids
+  note?: string;          // HTML, shown as a notice at the top of the page
   figure?: { src: string; caption: string };
 }
 

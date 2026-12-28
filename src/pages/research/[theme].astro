@@ -5,6 +5,7 @@ import PaperItem from '../../components/PaperItem.astro';
 import PostItem from '../../components/PostItem.astro';
 import { THEMES, papersFor, type Theme } from '../../data/themes';
 import { SOFTWARE } from '../../data/software';
+import { EXPLORERS } from '../../data/explorers';
 import { loadPapers } from '../../lib/bib';
 import { getPosts } from '../../lib/site';
 
@@ -14,6 +15,7 @@ export function getStaticPaths() {
 const { t } = Astro.props as { t: Theme };
 const papers = papersFor(t, loadPapers());
 const software = SOFTWARE.filter((s) => t.software.includes(s.id));
+const explorers = EXPLORERS.filter((e) => e.status === 'live' && t.explorers?.includes(e.id));
 const words = new RegExp(t.pattern.source, 'i');
 const posts = (await getPosts()).filter((p) => words.test(`${p.data.title} ${p.data.tags.join(' ')} ${p.data.dek}`));
 ---
@@ -43,6 +45,12 @@ const posts = (await getPosts()).filter((p) => words.test(`${p.data.title} ${p.d
           <h2>Software</h2>
           <div class="list" style="margin-bottom:28px">
             {software.map((s) => <a class="list-item" href={`/software/${s.id}.html`}><div class="li-title">{s.name}</div><div class="li-meta">{s.tagline}</div></a>)}
+          </div>
+        </>}
+        {explorers.length > 0 && <>
+          <h2>Try it</h2>
+          <div class="list" style="margin-bottom:28px">
+            {explorers.map((e) => <a class="list-item" href={e.href}><div class="li-title">{e.title}</div><div class="li-meta">{e.summary}</div></a>)}
           </div>
         </>}
         {posts.length > 0 && <>

@@ -27,6 +27,7 @@ const themes = THEMES.filter((t) => s.themes.includes(t.id));
         {s.pypi && <a class="btn" href={s.pypi}><Icon name="code" size={17} />PyPI</a>}
       </div>
     </header>
+    {s.note && <p class="card" role="note" style="margin:0 0 20px"><span set:html={s.note} /></p>}
     {s.figure && <figure class="figures" style="grid-template-columns:1fr"><figure><img src={s.figure.src} alt={s.figure.caption} /><figcaption>{s.figure.caption}</figcaption></figure></figure>}
     {papers.length > 0 && <section><h2>Papers</h2><div class="list">{papers.map((p) => <PaperItem paper={p!} />)}</div></section>}
     {themes.length > 0 && <section style="margin-top:28px"><h2>Used in</h2><div class="list">{themes.map((t) => <a class="list-item" href={`/research/${t.id}.html`}><div class="li-title">{t.title}</div><div class="li-meta">{t.summary}</div></a>)}</div></section>}

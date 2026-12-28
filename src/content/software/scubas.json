@@ -22,5 +22,6 @@
   "figure": {
     "src": "/assets/img/Thinsheet-Model.png",
     "caption": "Thin-sheet seafloor model used in SCUBAS."
-  }
+  },
+  "note": "<strong>Known error in the voltages.</strong> SCUBAS releases up to 0.2.0 double every electric field computed from a magnetometer record, so the voltages are about twice too large. The fix is on GitHub and not yet released. <a href=\"/blog/building-scubas.html\">Correction of 24 December 2026</a>."
 }

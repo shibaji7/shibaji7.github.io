@@ -7,15 +7,19 @@
   "tone": "amber",
   "tools": "SuperDARN · XRAP · raidpy",
   "summary": "Shortwave fadeout, the Doppler flash and ionospheric sluggishness driven by solar X-ray and EUV radiation.",
-  "body": "<p>Solar flares disrupt High Frequency (HF, 3–30 MHz) radio propagation. The best-known effect is enhanced absorption of HF signals in the D region, called shortwave fadeout (SWF). Using SuperDARN HF radar observations and first-principles modeling, this work characterizes and models flare-induced HF absorption.</p>\n<h2>The Doppler flash</h2>\n<p>Before the absorption sets in, flares cause sudden phase and frequency shifts in HF signals, the \"Doppler flash\". Its sources were investigated with the NCAR WACCM-X model and HF ray tracing.</p>\n<h2>Ionospheric sluggishness</h2>\n<p>Sluggishness is the characteristic time lag of the ionospheric response to a flare. This work examined how it varies with flare intensity and what it says about D-region ion chemistry.</p>\n<h2>Ionospheric electrodynamics</h2>\n<p>HF radars observed decameter-scale field-aligned irregularities appearing near the dawn terminator shortly after the X9.3 flare of 6 September 2017, with line-of-sight Doppler velocities near 300 m/s aligned with equatorward reverse convection. Follow-up work in Japan was supported by a JSPS Postdoctoral Fellowship (short-term) and an ISEE International Joint Research Fellowship (Nagoya University).</p>\n<h2>Detection and monitoring</h2>\n<p>Two probabilistic anomaly-detection schemes (modified Z-score and a nonlinear energy operator) identify SWF events in SuperDARN backscatter counts; the monthly flare and SWF counts correlate at about 0.73 (IEEE WiSEE 2021 Best Paper). The methods feed a monitoring tool that summarizes flare-driven SWF across the North American SuperDARN radars, with modeled absorption maps at flare peak.</p>",
+  "body": "<p>Solar flares disrupt High Frequency (HF, 3–30 MHz) radio propagation. The best-known effect is enhanced absorption of HF signals in the D region, called shortwave fadeout (SWF). Using SuperDARN HF radar observations and first-principles modeling, this work characterizes and models flare-induced HF absorption.</p>\n<h2>The Doppler flash</h2>\n<p>Before the absorption sets in, flares cause sudden phase and frequency shifts in HF signals, the \"Doppler flash\". Its sources were investigated with the NCAR WACCM-X model and HF ray tracing.</p>\n<h2>Ionospheric sluggishness</h2>\n<p>Sluggishness is the characteristic time lag of the ionospheric response to a flare. This work examined how it varies with flare intensity and what it says about D-region ion chemistry.</p>\n<h2>How much absorption? Comparing models</h2>\n<p>Models disagree on how much HF signal a flare removes. For the X8.2 flare of 10 September 2017, the riometer-calibrated XRAP model and NOAA's D-RAP X-ray formula <a href=\"/blog/flare-radio-blackout-models.html\">differ by a factor of 17</a> at 30 MHz over Ottawa. For the X2.1 flare of 11 March 2015, XRAP falls inside the range of a <a href=\"/blog/flare-physics-model.html\">first-principles D-region calculation</a> made with <a href=\"https://github.com/shibaji7/raidpy\">raidpy</a>, while the D-RAP formula is about six times lower. XRAP runs on request through the <a href=\"/services.html\">research APIs</a>, including the current state of the Sun.</p>\n<h2>Ionospheric electrodynamics</h2>\n<p>Shortly after the X9.3 flare of 6 September 2017, SuperDARN radars saw irregularities appear near the dawn terminator, with line-of-sight Doppler velocities near 300 m/s. The flare had made the eastward gradient in total electron content there about 2–3 times steeper than on a quiet day, which favors the gradient-drift instability (<a href=\"https://doi.org/10.1029/2025JA033824\">Chakraborty et al., 2025</a>). Follow-up work in Japan was supported by a JSPS Postdoctoral Fellowship (short-term) and an ISEE International Joint Research Fellowship (Nagoya University).</p>\n<h2>Detection and monitoring</h2>\n<p>Two probabilistic anomaly-detection schemes (modified Z-score and a nonlinear energy operator) identify SWF events in SuperDARN backscatter counts; the monthly flare and SWF counts correlate at about 0.73 (IEEE WiSEE 2021 Best Paper). The methods feed a monitoring tool that summarizes flare-driven SWF across the North American SuperDARN radars, with modeled absorption maps at flare peak.</p>",
   "figures": [
     {
       "src": "/assets/img/SWF.png",
-      "caption": "Shortwave fadeout (SWF) event in SuperDARN observations."
+      "caption": "How a flare causes shortwave fadeout: extra ionization in the D region absorbs the HF signal on its way up and down."
     },
     {
       "src": "/assets/img/DF.png",
       "caption": "Doppler flash: modeled (a) and observed (b) Doppler velocity at the Blackstone radar at 22:08 UT."
+    },
+    {
+      "src": "/assets/img/blog/flare-radio-blackout-models/figure.png",
+      "caption": "X8.2 flare of 10 September 2017: GOES X-ray flux and the 30 MHz absorption over Ottawa from XRAP and the D-RAP X-ray formula."
     },
     {
       "src": "/assets/img/Slugg.png",
@@ -51,5 +55,11 @@
     "Da02",
     "Da03"
   ],
-  "patternFlags": "i"
+  "patternFlags": "i",
+  "explorers": [
+    "live",
+    "flare-absorption",
+    "d-region",
+    "ray-paths"
+  ]
 }

@@ -26,5 +26,6 @@
   "oldPages": [
     "R04"
   ],
-  "patternFlags": "i"
+  "patternFlags": "i",
+  "explorers": []
 }
