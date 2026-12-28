@@ -24,8 +24,7 @@
   ],
   "pattern": "eclipse",
   "software": [
-    "pynasonde",
-    "trace"
+    "pynasonde"
   ],
   "oldPages": [
     "R03"

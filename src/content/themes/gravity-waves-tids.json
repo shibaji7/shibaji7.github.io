@@ -27,7 +27,6 @@
   "pattern": "gravity wave|travel+ing ionospheric|\\bTIDs?\\b|MSTID|acoustic",
   "software": [
     "skymamba",
-    "trace",
     "pydarn"
   ],
   "oldPages": [
