@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="en" data-theme="light" data-palette="paper"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The ionosphere is sluggish: how long the D-region takes to notice a flare — Shibaji Chakraborty</title><meta name="description" content="Shortwave absorption peaks after a flare's X-rays do. For one X2.1 flare the lag ran from about zero to almost three minutes, depending on the site, the method and which X-rays start the clock."><link rel="canonical" href="https://shibajichakraborty.science/blog/ionospheric-sluggishness.html"><link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml"><meta property="og:type" content="article"><meta property="og:title" content="The ionosphere is sluggish: how long the D-region takes to notice a flare"><meta property="og:description" content="Shortwave absorption peaks after a flare's X-rays do. For one X2.1 flare the lag ran from about zero to almost three minutes, depending on the site, the method and which X-rays start the clock."><meta property="og:url" content="https://shibajichakraborty.science/blog/ionospheric-sluggishness.html"><meta property="og:site_name" content="Shibaji Chakraborty"><meta property="og:image" content="https://shibajichakraborty.science/assets/img/blog/ionospheric-sluggishness/figure.png"><meta property="og:image:alt" content="Three panels for the X2.1 solar flare of 11 March 2015. Top, 16:12 to 16:36 UT. GOES-15 hard X-rays peak at 16:21:02, soft X-rays at 16:21:57, and 30 MHz radio absorption at Rankin Inlet, Canada, at 16:22:02, about 1.4 decibels above its pre-flare level. Bottom left, delay of the absorption peak at seven sites. Behind the hard X-ray peak it is 60 to 172 seconds; behind the soft X-ray peak 6 to 117 seconds, with error bars of 12 to 48 seconds. Bottom right, delay from shifting the whole curve, 33 to 112 seconds behind hard X-rays and -3 to 80 behind soft. Published Ottawa values are 91 and 46 seconds for the peaks and 80 seconds for the soft X-ray curve."><meta name="twitter:card" content="summary_large_image"><meta name="author" content="Shibaji Chakraborty"><meta property="article:published_time" content="2026-12-29"><meta name="generator" content="scicomm-studio"><link rel="sitemap" href="/sitemap-index.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><script defer src="/stats.js"></script><script defer src="/assets/js/em.js"></script><script>
+    // Default: Paper, light (set on <html>). A visitor's own choice is remembered; 'ionosphere' = the base palette.
+    try { const d = document.documentElement, t = localStorage.getItem('theme'), p = localStorage.getItem('palette');
+      if (t) d.dataset.theme = t;
+      if (p === 'ionosphere') delete d.dataset.palette; else if (p) d.dataset.palette = p; } catch (e) {}
+  </script><link rel="stylesheet" href="/_astro/Base.DrJEVt-w.css"></head><body><a class="sr-only" href="#content">Skip to content</a><header class="site-header"><div class="wrap"><nav class="nav" aria-label="Main"><a class="brand" href="/"><img src="/assets/img/headshot.png" alt="" width="30" height="30"><span class="brand-text">Shibaji Chakraborty<small>Space weather research</small></span></a><div class="nav-links"><a href="/research.html">Research</a><a href="/services.html">Services</a><a href="/publications.html">Publications</a><a href="/projects.html">Software</a><a href="/blog.html" aria-current="page">Writing</a><a href="/about.html">About</a></div><div class="nav-tools"><button class="icon-btn" id="search-open" type="button" aria-label="Search"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="search-label kbd">⌘K</span></button><button class="icon-btn" id="palette-open" type="button" aria-label="Colour theme" popovertarget="palette-menu"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1-.1-2.2 1.1-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15.5" cy="7.5" r="1.2"/></svg></button><div id="palette-menu" class="palette-menu" popover role="menu" aria-label="Colour theme"><p class="palette-head">Colour theme</p><button type="button" role="menuitemradio" class="palette-opt" data-palette-id><span class="palette-sw" style="background: linear-gradient(135deg, #0f1a2a 50%, #7ea8ff 50%)"></span>Ionosphere</button><button type="button" role="menuitemradio" class="palette-opt" data-palette-id="aurora"><span class="palette-sw" style="background: linear-gradient(135deg, #0c1c17 50%, #5fd3b5 50%)"></span>Aurora</button><button type="button" role="menuitemradio" class="palette-opt" data-palette-id="solar"><span class="palette-sw" style="background: linear-gradient(135deg, #1c160e 50%, #f6a75a 50%)"></span>Solar</button><button type="button" role="menuitemradio" class="palette-opt" data-palette-id="plasma"><span class="palette-sw" style="background: linear-gradient(135deg, #141128 50%, #b3a2ff 50%)"></span>Plasma</button><button type="button" role="menuitemradio" class="palette-opt" data-palette-id="paper"><span class="palette-sw" style="background: linear-gradient(135deg, #f6f4ee 50%, #97300f 50%)"></span>Paper</button></div><button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></button><a class="btn btn-primary btn-sm nav-cta" href="/contact.html">Contact</a><button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></nav><div class="mobile-nav" id="mobile-nav" data-open="false"><a href="/research.html">Research</a><a href="/services.html">Services</a><a href="/publications.html">Publications</a><a href="/projects.html">Software</a><a href="/blog.html" aria-current="page">Writing</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></div></header><main id="content" data-pagefind-body><article class="wrap narrow"><header class="page-head"><div class="crumbs"><a href="/blog.html">Writing</a> /</div><div class="li-meta" style="margin-bottom:12px"><span class="chip plain">space weather</span><span class="chip tone tone-blue">ionosphere</span><span class="chip tone tone-amber">HF radio</span><span class="chip tone tone-amber">solar flares</span></div><h1 class="serif" style="font-weight:600">The ionosphere is sluggish: how long the D-region takes to notice a flare</h1><p class="lede">Shortwave absorption peaks after a flare&#39;s X-rays do. For one X2.1 flare the lag ran from about zero to almost three minutes, depending on the site, the method and which X-rays start the clock.</p><div class="li-meta" style="margin-top:14px;font-size:.9rem"><img src="/assets/img/headshot.png" alt="" width="28" height="28" style="border-radius:50%;width:28px;height:28px;object-fit:cover"><strong style="color:var(--text)">Shibaji Chakraborty</strong><span>· December 29, 2026</span><span>· 12 min read</span></div></header><div class="thread-box"><span class="thread-label">Series · Flares and HF radio</span><ol><li><a href="/blog/flare-radio-blackout-models.html">One flare, two models: how much shortwave radio did the Sun take on 10 Sept 2017?</a></li><li><a href="/blog/flare-physics-model.html">A third route to flare radio absorption: computing it from first principles</a></li><li><span class="here">The ionosphere is sluggish: how long the D-region takes to notice a flare (this article)</span></li></ol></div><div class="prose"><p><a href="https://shibajichakraborty.science/blog/flare-physics-model.html">Part 2</a> of this series built flare absorption from physics
+and ended on a loose thread: timing. X-rays from a flare reach the Earth’s upper atmosphere, free
+electrons, and those electrons absorb shortwave radio. Does the absorption follow the X-rays
+exactly, or does it trail behind?</p>
+<p>It trails. In 1953 Edward Appleton published a note on the “sluggishness” of the ionosphere: over a day, the
+electron density peaks a little after the sunlight that produces it. A flare does the same thing in minutes. This post
+measures that lag for one flare, and shows why a single number for it can mislead.</p>
+<h2 id="why-there-is-a-lag">Why there is a lag</h2>
+<p>Think of a bath with the tap on and the plug out. The water keeps rising as long as the tap adds
+more than the drain removes. If you start closing the tap, the level does not turn around at once.
+It turns around when the drain wins.</p>
+<p>In the D-region, roughly 60 to 90 km up, X-rays are the tap and recombination is the drain:
+electrons are lost as they meet positive ions, directly or after attaching to other molecules. So
+the electron density should peak after the X-rays do. Appleton showed that the delay is inversely
+proportional to the electron density and to the recombination coefficient, the number that says
+how fast the drain works. That is why the lag is worth measuring: it carries information about
+chemistry at an altitude too high for balloons and too low for satellites.</p>
+<h2 id="what-the-paper-did">What the paper did</h2>
+<p>In 2021, J. M. Ruohoniemi, J. B. H. Baker, R. A. D. Fiori, S. M. Bailey, K. A. Zawdie and I published
+a study of this lag using high-frequency radio instruments
+(<a href="https://doi.org/10.1029/2020JA028813">Chakraborty et al., 2021</a>). Riometers listen to the
+radio noise of the galaxy at 30 MHz and record how much of it the ionosphere absorbs. SuperDARN radars lose
+their ground echoes when absorption is strong.</p>
+<p>The worked example was the X2.1 flare of 11 March 2015 (NOAA’s class; the explorers label it X2.2 on XRAP’s scale), the same flare as Part 2, recorded by the
+riometer in Ottawa. Timed in different ways, it gave different lags:</p>
+<table>
+<thead>
+<tr>
+<th>How the lag is defined (Ottawa, soft X-rays)</th>
+<th style="text-align: right">Lag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peak of absorption after peak of X-rays</td>
+<td style="text-align: right">46 s</td>
+</tr>
+<tr>
+<td>Shift that best lines up the two curves</td>
+<td style="text-align: right">80 s</td>
+</tr>
+<tr>
+<td>Steepest rise after steepest rise</td>
+<td style="text-align: right">139 s</td>
+</tr>
+</tbody>
+</table>
+<p>Change the reference from soft X-rays (0.1–0.8 nm) to hard X-rays (0.05–0.4 nm), and the first one goes from 46 s to
+91 s. Hard X-rays peak earlier in a flare and ionize lower in the D-region.</p>
+<h2 id="the-same-flare-seven-more-sites">The same flare, seven more sites</h2>
+<p>The University of Calgary publishes riometer data from several other Canadian sites, so for this post I timed the
+same flare there. This is new analysis, not in the paper.</p>
+<p><img src="/assets/img/blog/ionospheric-sluggishness/figure.png" alt="X-rays, absorption and delays for the flare of 11 March 2015"></p>
+<p><strong>Panel (a)</strong> shows Rankin Inlet, on Hudson Bay. The blue line is GOES-15 hard X-ray flux and the
+orange line soft X-ray flux, each divided by its own peak. The black dots are radio absorption
+above the pre-flare level. Hard X-rays peak at 16:21:02 UT, soft X-rays at 16:21:57, and
+absorption at 16:22:02.</p>
+<p><strong>Panel (b)</strong> shows how long after each X-ray peak the absorption peaked, with one-sigma error bars. <strong>Panel (c)</strong> uses
+the whole flare instead: slide the X-ray curve in time until it best matches the absorption. Its markers are the median and its bars the range over
+four versions of that fit; they do not include noise in the data. Open symbols are the published Ottawa values.</p>
+<table>
+<thead>
+<tr>
+<th>Site (Sun above horizon)</th>
+<th style="text-align: right">Peak, behind hard</th>
+<th style="text-align: right">Peak, behind soft</th>
+<th style="text-align: right">Uncertainty</th>
+<th style="text-align: right">Curve, behind hard</th>
+<th style="text-align: right">Curve, behind soft</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Island Lake (27°)</td>
+<td style="text-align: right">92 s</td>
+<td style="text-align: right">38 s</td>
+<td style="text-align: right">±42 s</td>
+<td style="text-align: right">112 s</td>
+<td style="text-align: right">80 s</td>
+</tr>
+<tr>
+<td>Gillam (25°)</td>
+<td style="text-align: right">70 s</td>
+<td style="text-align: right">15 s</td>
+<td style="text-align: right">±12 s</td>
+<td style="text-align: right">56 s</td>
+<td style="text-align: right">15 s</td>
+</tr>
+<tr>
+<td>Rabbit Lake (20°)</td>
+<td style="text-align: right">99 s</td>
+<td style="text-align: right">44 s</td>
+<td style="text-align: right">±25 s</td>
+<td style="text-align: right">49 s</td>
+<td style="text-align: right">14 s</td>
+</tr>
+<tr>
+<td>Rankin Inlet (20°)</td>
+<td style="text-align: right">60 s</td>
+<td style="text-align: right">6 s</td>
+<td style="text-align: right">±15 s</td>
+<td style="text-align: right">46 s</td>
+<td style="text-align: right">8 s</td>
+</tr>
+<tr>
+<td>Fort McMurray (18°)</td>
+<td style="text-align: right">87 s</td>
+<td style="text-align: right">32 s</td>
+<td style="text-align: right">±18 s</td>
+<td style="text-align: right">33 s</td>
+<td style="text-align: right">−3 s</td>
+</tr>
+<tr>
+<td>Fort Smith (16°)</td>
+<td style="text-align: right">172 s</td>
+<td style="text-align: right">117 s</td>
+<td style="text-align: right">±48 s</td>
+<td style="text-align: right">52 s</td>
+<td style="text-align: right">14 s</td>
+</tr>
+<tr>
+<td>Fort Simpson (11°)</td>
+<td style="text-align: right">152 s</td>
+<td style="text-align: right">97 s</td>
+<td style="text-align: right">±22 s</td>
+<td style="text-align: right">60 s</td>
+<td style="text-align: right">27 s</td>
+</tr>
+</tbody>
+</table>
+<p>Three things stand out.</p>
+<p><strong>Absorption trails the hard X-rays at every site, by both methods.</strong> The soft X-ray lag is less certain. Timed by the
+peak, it is within two sigma of zero at five of the seven sites.</p>
+<p><strong>The clock can matter more than the lag.</strong> The two X-ray bands peak 55 seconds apart. That is larger than the soft X-ray
+peak lag at five of the seven sites. Quoting a sluggishness without naming the
+reference band leaves out much of the answer.</p>
+<p><strong>So does the method.</strong> Fort Smith and Fort Simpson have the longest peak lags, 117 and 97 s behind the soft X-rays. They also
+have the lowest Sun, which should lengthen the lag, and the paper reported that trend across many flares. But their signals are the weakest,
+0.67 and 0.57 dB, and the whole curve does not back it up: four versions of the fit gave 1 to 21 s at Fort Smith and 10 to 59 s at Fort Simpson.
+The longest whole-curve lag is at Island Lake, where the Sun was highest and the interference worst.</p>
+<h2 id="what-are-we-actually-measuring">What are we actually measuring?</h2>
+<p>So far I have written “the lag” as if the ionosphere had one. It does not. Appleton’s sluggishness is local: the delay between peak
+ionization and peak electron density at one point. Chemistry and density change with height, so each height has its own.
+Sayak Chakraborty (a different S. Chakraborty), Paul and Basak (2022) modelled it height by height. For the X2.2 flare of 15 February 2011, at 60°N, they
+found about 61 s at 60 km, 29 s at 70 km and 82 s at 80 km: one flare, one place, and nearly a factor of three within 20 km.</p>
+<p>Our instruments do not see a point. Each adds up whatever its signal meets along the way:</p>
+<table>
+<thead>
+<tr>
+<th>Instrument</th>
+<th>Where the signal goes</th>
+<th>What its lag describes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VLF receiver (3–30 kHz)</td>
+<td>Bounces between ground and lower ionosphere, meeting it over about 50–75 km</td>
+<td>The reflecting layers, smeared along a long path</td>
+</tr>
+<tr>
+<td>Riometer (30 MHz)</td>
+<td>Down through the whole ionosphere, roughly overhead</td>
+<td>Absorption summed over height, mostly D-region</td>
+</tr>
+<tr>
+<td>SuperDARN (8–18 MHz)</td>
+<td>Out at a slant, bent back to the ground, and home the same way</td>
+<td>Loss of ground echoes, from absorption summed over several D-region crossings far apart</td>
+</tr>
+<tr>
+<td>GNSS total electron content (TEC)</td>
+<td>Satellite to ground</td>
+<td>All electrons on the line, most of them in the F-region</td>
+</tr>
+<tr>
+<td>Incoherent scatter radar</td>
+<td>Along a beam, sorted by range</td>
+<td>Electron density by height: the closest to a local lag</td>
+</tr>
+</tbody>
+</table>
+<p>These are different quantities that share a name. The 2021 paper makes the distinction: a riometer gives a height-integrated
+sluggishness, a SuperDARN radar a cumulative one along the raypath. For this flare, timed by steepest rise against the soft X-rays, the Ottawa riometer gave
+139 s and the SuperDARN radar at Blackstone, Virginia, gave 38 s. The paper put that down mostly to the sounding technique. The gap is smaller by the correlation
+method, 80 s against 50 s. The two are also in different places, a radar sweep takes one or two minutes, and the radar lag is timed on lost echoes, not on
+absorption in decibels. Geometry is not the only reason they differ.</p>
+<p>The clock changes with height as well. X-rays ionize the D-region, while extreme ultraviolet light does much of the work in the F-region. O’Hare
+et al. (2025) therefore timed TEC against a helium line at 30.4 nm and found lags under one minute for ten strong flares. That number
+and a riometer lag behind X-rays cannot simply be compared: a different region, and a different clock.</p>
+<p><strong>A thought experiment.</strong> Take two of those layers: 70 km, peaking 29 s after the X-rays, and 80 km, peaking 82 s after. Add their absorption together
+and the total peaks somewhere in between. Where depends on how much each layer counts. Now lower the frequency until the ray turns
+back below the upper layer, or let it cross the two layers in different places, under a different Sun. The balance shifts and the measured
+lag moves, although neither layer has changed. Tilt alone does much less: a straight, slanted ray crosses more of both layers in nearly the
+same proportion, so the signal grows but the lag hardly moves. What counts is which heights the ray reaches.</p>
+<p>The same thing could happen without touching the instrument. During a flare the ionization profile itself changes, so the heights
+that dominate the signal can change too. Then the lag mixes chemistry with a moving point of view.</p>
+<p>This does not explain the spread among my seven sites, which use the same kind of instrument looking up. It is a warning about
+what any of these numbers means. An observed lag behaves like a weighted average, and the weights belong partly to the instrument. To get back to the
+ionosphere’s own sluggishness, you need a model of the ray and of the chemistry at each height, or several instruments watching the same flare over the same place.</p>
+<p>Perhaps “how sluggish is the ionosphere?” is the wrong question. A better one: how sluggish, at which height, and seen by what?</p>
+<h2 id="how-i-timed-the-peaks">How I timed the peaks</h2>
+<p>Near its maximum a flare is nearly flat, so the highest single sample says little. For each site I smoothed the record, fitted a
+polynomial around the maximum and took its top, then repeated that 800 times with resampled noise and randomly chosen
+smoothing, window and polynomial order. The delay is the middle of those results. No result was dropped for having the wrong sign.</p>
+<p>As a test, I delayed the real soft X-ray curve by 0 and by 60 s and added each site’s own noise with leftover interference spikes removed. The
+answers averaged within 6 s of the truth at all seven sites and scattered by 9 to 21 s. Where that was larger than the first error estimate, I used it instead.</p>
+<p>Dawson, with the Sun near the horizon, showed no clear flare signal, and Churchill and Pinawa had no data file for that day.</p>
+<h2 id="caveats">Caveats</h2>
+<ul>
+<li><strong>One flare.</strong> Several sites watching one flare share the same X-ray curve. They do not say how the lag
+changes from flare to flare.</li>
+<li><strong>Unchecked data.</strong> The riometer files carry the note “Summary data has not been checked for errors”. They
+sample every 5 seconds, and I have not independently checked their clocks.</li>
+<li><strong>The paper’s statistics.</strong> The paper also covered 173 flares from 2006 to 2017 and reported longer lags with
+lower Sun and higher latitude, and shorter ones for stronger flares. I am not quoting its typical lags here: the released
+riometer table for the peak-to-peak method holds only positive delays, in one-minute steps, so it cannot show how
+often the measured lag was zero or negative. That needs a fresh look before I lean on it.</li>
+</ul>
+<h2 id="what-it-means">What it means</h2>
+<p>For someone on an HF radio link, a lag of a minute or two changes little: the blackout still arrives with
+the flare. Its value is in the science. The lag is a handle on D-region recombination, and the paper used it to estimate
+that this rate changes by orders of magnitude with flare strength. To use the handle well, you have to say which X-rays
+started the clock, which definition you used, which heights your signal passed through, and how uncertain the peak is.</p>
+<h2 id="try-it-yourself">Try it yourself</h2>
+<ul>
+<li><strong>Inside this flare’s D-region:</strong> <a href="https://shibajichakraborty.science/explore/d-region.html">https://shibajichakraborty.science/explore/d-region.html</a>.
+Altitude profiles over Ottawa for this flare, from the physics model in Part 2.</li>
+<li><strong>This flare on a map:</strong> <a href="https://shibajichakraborty.science/explore/flare-map.html?time=2015-03-11T16:21Z&amp;freq=30&amp;model=xrap">https://shibajichakraborty.science/explore/flare-map.html?time=2015-03-11T16:21Z&amp;freq=30&amp;model=xrap</a>.
+Modelled absorption at the flare’s peak. XRAP follows the soft X-rays with no lag, so it will not show sluggishness.</li>
+<li><strong>API documentation:</strong> <a href="https://api.shibajichakraborty.science/xrap/docs">https://api.shibajichakraborty.science/xrap/docs</a>.</li>
+<li><strong>Code:</strong> the <a href="/assets/img/blog/ionospheric-sluggishness/_work/measure.py">timing script</a> and <a href="/assets/img/blog/ionospheric-sluggishness/_work/make_fig.py">figure script</a> for this post, with the
+addresses of the public data. The paper’s code is at
+<a href="https://doi.org/10.5281/zenodo.4085833">doi:10.5281/zenodo.4085833</a>.</li>
+</ul>
+<h2 id="in-this-series">In this series</h2>
+<p>Part 3 of <em>Flares and HF radio</em>. It builds on
+<a href="https://shibajichakraborty.science/blog/flare-physics-model.html">Part 2: a third route to flare radio absorption</a> and
+<a href="https://shibajichakraborty.science/blog/flare-radio-blackout-models.html">Part 1: One flare, two models</a>. Later parts
+appear in the series box at the top as they are published.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>Chakraborty, S., Paul, R., &amp; Basak, T. (2022). On the altitude profile of lower ionospheric D-region response
+time delay during solar flares. <em>Frontiers in Environmental Science</em>, 10, 1020137. <a href="https://doi.org/10.3389/fenvs.2022.1020137">https://doi.org/10.3389/fenvs.2022.1020137</a></li>
+<li>O’Hare, A. N., Bekker, S., Greatorex, H. J., &amp; Milligan, R. O. (2025). Investigating a characteristic time lag in the ionospheric
+F-region’s response to solar flares. <em>Atmosphere</em>, 16(8), 937. <a href="https://doi.org/10.3390/atmos16080937">https://doi.org/10.3390/atmos16080937</a></li>
+<li>Appleton, E. V. (1953). A note on the “sluggishness” of the ionosphere. <em>Journal of Atmospheric and
+Terrestrial Physics</em>, 3(5), 282–284. <a href="https://doi.org/10.1016/0021-9169(53)90129-9">https://doi.org/10.1016/0021-9169(53)90129-9</a></li>
+<li>Chakraborty, S., Ruohoniemi, J. M., Baker, J. B. H., Fiori, R. A. D., Bailey, S. M., &amp; Zawdie, K. A. (2021).
+Ionospheric sluggishness: A characteristic time-lag of the ionospheric response to solar flares.
+<em>Journal of Geophysical Research: Space Physics</em>, 126, e2020JA028813. <a href="https://doi.org/10.1029/2020JA028813">https://doi.org/10.1029/2020JA028813</a></li>
+<li>Spanswick, E., Wallis, D., Donovan, E., &amp; Jackel, B. (2024). NORSTAR Single Frequency Single Beam
+Riometers Dataset [Data set]. University of Calgary. <a href="https://doi.org/10.11575/AFYX-M516">https://doi.org/10.11575/AFYX-M516</a></li>
+</ul>
+<h2 id="acknowledgments">Acknowledgments</h2>
+<p><strong>Co-authors.</strong> The 2021 paper is joint work with J. M. Ruohoniemi, J. B. H. Baker, R. A. D. Fiori, S. M. Bailey and
+K. A. Zawdie. The seven-site timing in this post is mine and has not been peer reviewed.</p>
+<p><strong>Data.</strong> GOES-15 XRS science-quality data (2 s) from NOAA NCEI; flare class from the NOAA SWPC event list. The GO-Canada La Jolla
+riometer array is operated and maintained by Space Environment Canada with the support of the Canadian Space
+Agency (CSA) [23SUGOSEC]. The GO-Canada La Jolla Riometer data is available using the UCalgary SRS Open Science
+Platform at <a href="https://data.phys.ucalgary.ca">https://data.phys.ucalgary.ca</a>. The Ottawa values are quoted from the paper, which used riometer data provided by NRCan.</p>
+<p><strong>Funding (2021 paper).</strong> S. Chakraborty: National Science Foundation grant AGS-1341918. K. A. Zawdie: Chief of
+Naval Research (CNR) under the NRL 6.1 Base Program.</p>
+<p>Drafted, and website tools built, with help from Claude (Anthropic); I reviewed and edited it.
+The science, data choices and final wording are mine.</p>
+</div><div class="thread-box" style="margin-top:36px"><span class="thread-label">This builds on</span><ul><li><a href="/blog/flare-physics-model.html">A third route to flare radio absorption: computing it from first principles</a></li></ul></div><p style="margin-top:36px"><a href="/blog.html">← All writing</a></p></article></main><footer class="site-footer"><div class="wrap"><div class="footer-top"><div class="footer-brand"><a class="brand" href="/"><img src="/assets/img/headshot.png" alt="" width="30" height="30" loading="lazy"><span class="brand-text">Shibaji Chakraborty<small>Space weather research</small></span></a><p>Research Scientist at the Space and Atmospheric Instrumentation Lab (SAIL), Embry-Riddle Aeronautical University, Daytona Beach, Florida.</p><a class="btn btn-sm" href="/contact.html">Start a conversation</a></div><nav class="footer-col" aria-label="Research"><h2>Research</h2><a href="/research/flares-hf-radio.html">Flares and HF radio</a><a href="/research/eclipses.html">Eclipses</a><a href="/research/gravity-waves-tids.html">Gravity waves and TIDs</a><a href="/research/gic-submarine-cables.html">GIC and submarine cables</a><a href="/research/solar-features.html">Solar features</a><a href="/research/data-science.html">Data science and ML</a></nav><nav class="footer-col" aria-label="Services"><h2>Services</h2><a href="/services.html#apis">Research APIs</a><a href="/explore.html">Interactive explorers</a><a href="/explore/live.html">Sun now</a><a href="/projects.html">Open-source software</a><a href="/contact.html">Collaborate</a></nav><nav class="footer-col" aria-label="Publications"><h2>Publications</h2><a href="/publications.html">All publications</a><a href="/blog.html">Writing</a><button type="button" class="linklike" data-open-search>Search</button></nav><nav class="footer-col" aria-label="About"><h2>About</h2><a href="/about.html">About</a><a href="/cv.html">CV</a><a href="/teaching.html">Teaching</a><a href="/contact.html">Contact</a></nav></div><div class="footer-bottom"><span>© 2026 Shibaji Chakraborty. Code on this site is open source; figures are from published work or generated from open code and data.</span><div class="socials"><a href="https://github.com/shibaji7">GitHub</a><a href="https://orcid.org/0000-0001-6792-0037">ORCID</a><a href="https://www.linkedin.com/in/shibaji-chakraborty-48bb4065">LinkedIn</a><a href="https://x.com/shibaji22">X</a></div></div></div></footer><dialog class="search" id="search-dialog" aria-label="Search the site"><div id="search-ui"><p class="muted small">Loading search…</p></div></dialog><script type="module">var e=document.documentElement,t=()=>e.dataset.theme?e.dataset.theme===`dark`:matchMedia(`(prefers-color-scheme: dark)`).matches;document.getElementById(`theme-toggle`)?.addEventListener(`click`,()=>{let n=t()?`light`:`dark`;e.dataset.theme=n;try{localStorage.setItem(`theme`,n)}catch{}window.dispatchEvent(new Event(`themechange`))});var n=document.getElementById(`palette-menu`),r=document.getElementById(`palette-open`),i=()=>n?.querySelectorAll(`.palette-opt`).forEach(t=>t.setAttribute(`aria-checked`,String((t.dataset.paletteId||``)===(e.dataset.palette||``))));i(),n?.addEventListener(`toggle`,()=>{let e=r.getBoundingClientRect();n.style.top=`${e.bottom+6}px`,n.style.left=`${Math.max(8,Math.min(e.right-n.offsetWidth,innerWidth-n.offsetWidth-8))}px`}),n?.querySelectorAll(`.palette-opt`).forEach(t=>t.addEventListener(`click`,()=>{let r=t.dataset.paletteId||``;r?e.dataset.palette=r:delete e.dataset.palette;try{localStorage.setItem(`palette`,r||`ionosphere`)}catch{}i(),n.hidePopover?.(),window.dispatchEvent(new Event(`themechange`))}));var a=document.getElementById(`menu-toggle`),o=document.getElementById(`mobile-nav`);a?.addEventListener(`click`,()=>{let e=o.dataset.open!==`true`;o.dataset.open=String(e),a.setAttribute(`aria-expanded`,String(e))});var s=document.getElementById(`search-dialog`),c=!1;async function l(){if(s.showModal(),c){s.querySelector(`input`)?.focus();return}c=!0;let e=document.getElementById(`search-ui`);try{let t=document.createElement(`link`);t.rel=`stylesheet`,t.href=`/pagefind/pagefind-ui.css`,document.head.appendChild(t),await new Promise((e,t)=>{let n=document.createElement(`script`);n.src=`/pagefind/pagefind-ui.js`,n.onload=()=>e(),n.onerror=()=>t(),document.head.appendChild(n)}),e.innerHTML=``,new PagefindUI({element:`#search-ui`,showSubResults:!0,autofocus:!0})}catch{e.innerHTML=`<p class="muted small">Search is built with the site (npm run build). It is not available in dev mode.</p>`}}document.getElementById(`search-open`)?.addEventListener(`click`,l),document.querySelectorAll(`[data-open-search]`).forEach(e=>e.addEventListener(`click`,l)),window.addEventListener(`keydown`,e=>{(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()===`k`&&(e.preventDefault(),l()),e.key===`/`&&!e.target.closest(`input,textarea`)&&(e.preventDefault(),l())}),s?.addEventListener(`click`,e=>{e.target===s&&s.close()});</script></body></html>
