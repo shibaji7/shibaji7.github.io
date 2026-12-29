@@ -8,6 +8,7 @@ builds_on: ["flare-radio-blackout-models"]
 related: []
 image: "/assets/img/blog/flare-physics-model/figure.png"
 image_alt: "Three panels for the X2.1 solar flare of 11 March 2015. Top: GOES X-ray flux peaking at 16:21 UT. Middle: 30 MHz one-way radio absorption over Ottawa; a physics-based model (four formulations, shown as a band) and the riometer-fitted XRAP model peak between 1.2 and 2.0 dB and at 1.7 dB respectively, while the D-RAP X-ray formula peaks at 0.28 dB. Bottom: bar chart of the six peak values, 1.22 to 2.04 dB for the physics formulations, 1.71 dB for XRAP and 0.28 dB for D-RAP."
+linkedin_url: "https://www.linkedin.com/feed/update/urn:li:activity:7538321643853688832/"
 generator: scicomm-studio
 ---
 
