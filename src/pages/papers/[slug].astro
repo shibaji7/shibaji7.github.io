@@ -36,7 +36,7 @@ const pdf = p.pdf && /^https?:/.test(p.pdf) ? p.pdf : undefined;
       <div class="crumbs"><a href="/publications.html">Publications</a> / {p.year}</div>
       <h1 style="font-size:clamp(1.5rem,3.2vw,2.1rem)">{p.title}</h1>
       <p class="authors" style="color:var(--text-2);margin:8px 0">{p.authors.map((a, i) => <>{i > 0 && ', '}<span class={isMe(a) ? 'me' : undefined}>{a}</span></>)}</p>
-      <div class="li-meta" style="font-size:.9rem"><span class="chip plain">{p.venue}{p.volume ? `, ${p.volume}` : ''}{p.pages ? `, ${p.pages}` : ''} · {p.year}</span>{p.firstAuthor && <span class="chip">First author</span>}</div>
+      <div class="li-meta" style="font-size:.9rem"><span class="chip plain" style="white-space:normal">{p.venue}{p.volume ? `, ${p.volume}` : ''}{p.pages ? `, ${p.pages}` : ''} · {p.year}</span>{p.firstAuthor && <span class="chip">First author</span>}</div>
       <div class="hero-actions" style="margin-top:20px">
         {p.doi && <a class="btn btn-primary" href={`https://doi.org/${p.doi}`}><Icon name="external" size={17} />Read at the journal</a>}
         {!p.doi && p.url && <a class="btn btn-primary" href={p.url}><Icon name="external" size={17} />Read</a>}
@@ -45,8 +45,8 @@ const pdf = p.pdf && /^https?:/.test(p.pdf) ? p.pdf : undefined;
       </div>
     </header>
 
-    {p.abstract && <section><h2>Abstract</h2><div class="prose"><p>{p.abstract}</p></div></section>}
-    {p.keywords.length > 0 && <p class="li-meta">{p.keywords.map((k) => <span class="chip plain">{k}</span>)}</p>}
+    {p.abstract && <section><h2>Abstract</h2><div class="prose" style="overflow-wrap:anywhere"><p>{p.abstract}</p></div></section>}
+    {p.keywords.length > 0 && <p class="li-meta">{p.keywords.map((k) => <span class="chip plain" style="white-space:normal">{k}</span>)}</p>}
 
     {(themes.length > 0 || software.length > 0) && (
       <section style="margin-top:28px">
@@ -60,7 +60,7 @@ const pdf = p.pdf && /^https?:/.test(p.pdf) ? p.pdf : undefined;
 
     <section style="margin-top:28px">
       <h2>Cite</h2>
-      <p class="small" style="color:var(--text-2)">{cite}</p>
+      <p class="small" style="color:var(--text-2);overflow-wrap:anywhere">{cite}</p>
       <details><summary class="small" style="cursor:pointer">BibTeX</summary><pre class="small" style="overflow-x:auto;background:var(--surface-2);padding:12px;border-radius:10px;border:1px solid var(--border)"><code id="bib">{p.raw.trim()}</code></pre></details>
     </section>
   </div>
