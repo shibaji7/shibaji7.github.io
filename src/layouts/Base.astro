@@ -42,7 +42,7 @@ const FOOTER: [string, [string, string][]][] = [
   ['Research', THEMES.map((t) => [t.short, `/research/${t.id}.html`] as [string, string])],
   ['Services', [['Research APIs', '/services.html#apis'], ['Interactive explorers', '/explore.html'], ['Sun now', '/explore/live.html'], ['Open-source software', '/projects.html'], ['Collaborate', '/contact.html']]],
   ['Publications', [['All publications', '/publications.html'], ['Writing', '/blog.html'], ['Search', '#search']]],
-  ['About', [['About', '/about.html'], ['CV', '/cv.html'], ['Teaching', '/teaching.html'], ['Contact', '/contact.html']]],
+  ['About', [['About', '/about.html'], ['CV', '/cv.html'], ['Talks', '/talks.html'], ['Teaching', '/teaching.html'], ['Contact', '/contact.html']]],
 ];
 const section = '/' + (path.split('/')[1] || '');
 const current = (href: string) => {
@@ -51,7 +51,7 @@ const current = (href: string) => {
     '/publications.html': ['/publications.html', '/papers'],
     '/projects.html': ['/projects.html', '/software'],
     '/services.html': ['/services.html', '/explore.html', '/explore'],
-    '/about.html': ['/about.html', '/cv.html', '/teaching.html', '/contact.html'],
+    '/about.html': ['/about.html', '/cv.html', '/talks.html', '/teaching.html', '/contact.html'],
     '/blog.html': ['/blog.html', '/blog'],
   };
   return (map[href] ?? [href]).some((p) => section === p || path === p);

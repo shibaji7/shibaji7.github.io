@@ -50,6 +50,9 @@ Last updated: 2026-12-26.
 - Colours (2027-01-01): each new visitor gets one of the five themes at random and keeps it; their own pick wins (`src/layouts/Base.astro`).
 - Dissertation: official title and abstract in `papers.bib`, card on Publications, links on About and the flares page.
 - Paper pages (2027-01-01): Google Scholar `citation_*` tags (`src/pages/papers/[slug].astro`); all 40 entries have an abstract, checked against Crossref. `slug = {…}` in a bib entry keeps an old page address.
+- 2017 eclipse explorer (2027-01-01): `/explore/eclipse-2017.html`, data from `tools/explorers/eclipse_2017.py` (Lusk and Boulder from the published paper's repository; Alpena, Austin, Millstone Hill from GIRO, CC BY-NC-SA 4.0, credit required).
+- Talks (`/talks.html`) come from `talks` in `src/data/cv.ts`; add `slides` or `video` links there. About has a "Work with me" section.
+- CV DOCX/PDF: corrected three references, added open-source software. "Internet Apocalypse" now shows the TAT-8 route (`tools/tat8_map.py`) instead of the garbled map.
 - TRACE is off the site; `/software/trace.html` redirects to skymamba.
 - **SCUBAS doubling notice** (fields from a magnetometer record are 2x too large up to 0.2.0) is on the GIC theme page, the SCUBAS software page (`note`), the cable explorer and the Services card.
   Remove all four after a corrected SCUBAS release, once the API's `SCUBAS_COMMIT` and `public/data/cable-voltage` are updated.

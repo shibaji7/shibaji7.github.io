@@ -11,7 +11,7 @@ export const person = {
   emailEncoded: 'dWRlLnVhcmVANHNhcmthaGM=',
   site: 'shibajichakraborty.science',
   orcid: '0000-0001-6792-0037',
-  updated: 'August 2026',
+  updated: 'January 2027',
 };
 
 export interface Entry {
@@ -75,18 +75,31 @@ export const interests = [
 export const skills = [
   { area: 'Languages', items: 'Python, R, MATLAB, Julia, C/C++, Java, SQL' },
   { area: 'Data science / ML', items: 'TensorFlow, scikit-learn, Pandas, NumPy, Dask' },
-  { area: 'Space physics models', items: 'SAMI3, WACCM-X, TIEGCM, IRI, pyDARN, SCUBAS' },
+  { area: 'Space physics models', items: 'SAMI3, WACCM-X, TIEGCM, IRI, PHaRLAP, skymamba, pyDARN, SCUBAS' },
   { area: 'Tools', items: 'Git, Docker, LaTeX, Flask, JavaScript, HPC/SLURM' },
 ];
 
 // Counts that are not in papers.bib (journal articles are counted from it).
 export const pubStats = { conference: 6, invited: 3, citations: '500+' };
 
-export const invitedTalks = [
-  'HAO Colloquium (Invited), Online, July 2023',
-  'CEDAR Workshop (Invited), Austin, June 2022',
-  'CEDAR Workshop (Invited), Keystone, June 2017',
+export interface Talk { title: string; where: string; when: string; authors?: string; invited?: boolean; slides?: string; video?: string }
+// Shown on /talks.html; the invited ones also on the CV. Same list as the DOCX/PDF CV. Add `slides` or `video` links here.
+export const talks: Talk[] = [
+  { invited: true, title: 'Characterization of Solar Flare Effects Observed by High Frequency Radar', where: 'HAO Colloquium, online', when: 'July 2023' },
+  { invited: true, title: 'Coordinated Investigation of Antarctic Total Solar Eclipse (TSE) using SuperDARN HF Radars', where: 'CEDAR Workshop, Austin', when: 'June 2022', authors: 'with X. Shi, G. Chisham, J. M. Ruohoniemi, J. B. H. Baker, K. Stern and E. G. Thomas' },
+  { invited: true, title: 'SuperDARN Radars in Space Science Research', where: 'CEDAR Workshop, Keystone', when: 'June 2017', authors: 'with M. Maimaiti' },
+  { title: 'Solar flare-induced gradient drift instability observed by SuperDARN HF radars', where: 'AGU Fall Meeting, SA31B-2861', when: 'December 2023', authors: 'with N. Nishitani, J. M. Ruohoniemi, X. Shi, J. B. H. Baker and P. V. Ponomarenko' },
+  { title: 'Quantifying Energy Deposition through Joule Heating from Ionospheric Ultra-Low-Frequency Perturbations using SuperDARN Data', where: 'AGU Fall Meeting, SA34A-07', when: 'December 2023', authors: 'led by X. Shi' },
+  { title: 'Solar Flare effects on High Latitude Electrodynamics', where: 'AGU Fall Meeting, Chicago', when: 'December 2022', authors: 'with N. Nishitani, J. M. Ruohoniemi, J. B. H. Baker, X. Shi and B. Kunduri' },
+  { title: 'Modeling Geomagnetic Induction in Submarine Cable', where: 'AGU Fall Meeting, Chicago', when: 'December 2022', authors: 'led by D. Boteler' },
+  { title: 'The Role of Flare-Driven Ionospheric Electron Density Changes on the Doppler Flash Observed by SuperDARN HF Radars', where: 'STE, Nagoya University, Japan', when: 'September 2022', authors: 'with N. Nishitani, L. Qian, J. Ruohoniemi, J. Baker and J. McInerney' },
+  { title: 'Origination of Ionospheric G-condition following a Total solar eclipse', where: 'TESS, Bellevue', when: 'August 2022', authors: 'with L. Qian, J. Mabie, J. M. McInerney, S. Mark, P. J. Erickson and G. Earle' },
+  { title: 'Ionospheric Response to Solar Flares Observed in SuperDARN HF Radars', where: 'SoSpIM, online', when: 'June 2022', authors: 'with N. Nishitani, J. M. Ruohoniemi and J. B. H. Baker' },
+  { title: 'The effects of solar flare-driven ionospheric electron density change on Doppler Flash', where: 'SuperDARN Workshop', when: '2021', authors: 'with L. Qian, J. M. Ruohoniemi, J. Baker and J. McInerney' },
+  { title: 'Testing the role of Dispersion Relation & Collision Frequency Formulations on Estimation of Shortwave-Fadeout (SWF)', where: 'URSI GASS, Rome', when: '2021', authors: 'with J. B. H. Baker, R. A. D. Fiori, J. M. Ruohoniemi and K. A. Zawdie' },
+  { title: 'A Study of Solar Flare Effects on Mid and High Latitude Radio Wave Propagation using SuperDARN HF Radar', where: 'AGU Fall Meeting, Washington DC', when: 'December 2018', authors: 'with J. B. H. Baker, J. M. Ruohoniemi, S. Bailey, R. A. D. Fiori and N. Nishitani' },
 ];
+export const invitedTalks = talks.filter((t) => t.invited).map((t) => `${t.where.replace(',', ' (Invited),').replace(/^(.*), online$/, '$1, Online')}, ${t.when}`);
 
 // Selected publications (DOIs in papers.bib), newest first.
 export const selectedDois = [

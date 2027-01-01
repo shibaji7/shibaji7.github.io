@@ -1,4 +1,5 @@
 ---
+import { SOFTWARE } from '../data/software';
 import Base from '../layouts/Base.astro';
 import CvTop from '../components/cv/CvTop.astro';
 import Timeline from '../components/cv/Timeline.astro';
@@ -11,7 +12,7 @@ const s = stats();
 const arts = numberedArticles();
 const sections = [
   ['appointments', 'Appointments'], ['education', 'Education'], ['funding', 'Funding'], ['awards', 'Fellowships & awards'],
-  ['interests', 'Research interests'], ['skills', 'Skills'], ['publications', 'Publications'], ['service', 'Service'],
+  ['interests', 'Research interests'], ['skills', 'Skills'], ['software', 'Software'], ['publications', 'Publications'], ['service', 'Service'],
   ['outreach', 'Outreach & teaching']
 ];
 ---
@@ -47,12 +48,17 @@ const sections = [
           <div class="cv-skills">{cv.skills.map((k) => <div class="card"><h3>{k.area}</h3><p>{k.items}</p></div>)}</div>
         </section>
 
+        <section id="software">
+          <h2>Open-source software</h2>
+          <ul class="cites">{SOFTWARE.map((w) => <li class="cite"><span><a href={`/software/${w.id}.html`}><b>{w.name}</b></a>, {w.tagline.replace(/^(?!HF|X-ray)./, (c) => c.toLowerCase())} ({w.role.toLowerCase()}).</span></li>)}</ul>
+        </section>
+
         <section id="publications">
           <h2>Publications</h2>
           <p class="muted small">{s.papers} journal articles ({s.firstAuthor} first-author), {cv.pubStats.conference} conference papers, {cv.pubStats.invited} invited talks, {cv.pubStats.citations} citations. Searchable with abstracts on the <a href="/publications.html">Publications</a> page.</p>
           <h3 class="cv-sub">Journal articles</h3>
           <ol class="cites numbered" reversed>{arts.map(({ n, p }) => <Cite paper={p} n={n} />)}</ol>
-          <h3 class="cv-sub">Invited presentations</h3>
+          <h3 class="cv-sub">Invited presentations (<a href="/talks.html">all talks</a>)</h3>
           <ol class="cites plainlist">{cv.invitedTalks.map((t, i) => <li class="cite"><span class="cite-n">I{cv.invitedTalks.length - i}</span><span>{t}</span></li>)}</ol>
         </section>
 

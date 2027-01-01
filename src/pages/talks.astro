@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { talks, type Talk } from '../data/cv';
+const groups: [string, Talk[]][] = [['Invited talks', talks.filter((t) => t.invited)], ['Selected conference talks', talks.filter((t) => !t.invited)]];
+---
+<Base title="Talks" description="Invited and selected conference talks by Shibaji Chakraborty on solar flares, eclipses, HF radar and submarine cables.">
+  <div class="wrap narrow">
+    <header class="page-head">
+      <p class="eyebrow">Talks</p>
+      <h1>Talks</h1>
+      <p class="lede">Solar flares, eclipses, HF radar and submarine cables, at workshops and conferences.</p>
+      <div class="hero-actions" style="margin-top:20px"><a class="btn btn-primary" href="/contact.html">Invite me to speak <Icon name="arrow" size={18} /></a></div>
+    </header>
+    {groups.map(([h, list]) => (
+      <section style="margin-bottom:32px">
+        <h2>{h}</h2>
+        <div class="list">
+          {list.map((t) => (
+            <div class="list-item">
+              <div class="li-title">{t.title}</div>
+              <div class="li-meta"><span>{t.where}</span><span>{t.when}</span>{t.authors && <span>{t.authors}</span>}
+                {t.slides && <a href={t.slides}>Slides</a>}{t.video && <a href={t.video}>Recording</a>}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>

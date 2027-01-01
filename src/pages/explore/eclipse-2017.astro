@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import EclipseExplorer from '../../components/EclipseExplorer.tsx';
+import '../../styles/explorer.css';
+---
+<Base title="The ionosphere during the 2017 eclipse" description="Ionosonde measurements of the F1 and F2 layers during the total solar eclipse of 21 August 2017, at Lusk and Boulder near totality and at three stations under a partial eclipse.">
+  <div class="wrap">
+    <header class="page-head narrow" style="max-width:820px">
+      <div class="crumbs"><a href="/explore.html">Explore</a> /</div>
+      <h1>The ionosphere during the 2017 eclipse</h1>
+      <p class="lede">On 21 August 2017 the Moon's shadow crossed the United States and switched off most of the sunlight that makes the ionosphere. Ionosondes, radars that look straight up, measured what happened. Move through the eclipse and compare five of them.</p>
+    </header>
+    <EclipseExplorer client:visible />
+    <div class="narrow prose" style="margin-top:28px;max-width:820px">
+      <h2>What to look for</h2>
+      <p>Start with Lusk, Wyoming, which was inside totality. The lower F1 layer follows the Sun closely: it is weakest at totality and recovers as soon as light returns. The F2 layer above it is slower and keeps falling for about 20 minutes more.</p>
+      <p>That delay has an odd result. For a while the recovering F1 layer is denser than the F2 layer above it, and an ionosonde can no longer see F2, because its signal is reflected lower down. This is called a G-condition. In the chart, the F2 points meet the F1 points and then stop.</p>
+      <p>At Alpena, Austin and Millstone Hill the Moon covered 63 to 72 percent of the Sun, seen from the ground. Both layers still weaken, by less.</p>
+      <h2>What this does not show</h2>
+      <p>The ionosphere also changes through any normal day, so not all of each curve is the eclipse. Separating the two needs a model or quiet-day records. The paper used WACCM-X simulations to work out why F2 lags: slower loss and transport of oxygen ions at those heights (<a href="/papers/2024ea004007.html">Chakraborty et al., 2025</a>). More on the <a href="/research/eclipses.html">eclipse research page</a>.</p>
+    </div>
+  </div>
+</Base>

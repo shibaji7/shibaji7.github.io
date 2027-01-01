@@ -4,8 +4,8 @@ dek: "Ninety-five percent of international internet traffic flows through unders
 date: 2024-04-28
 tags: ["GIC", "Cables", "SCUBAS"]
 category: "Infrastructure"
-image: "/assets/img/submarine_cables.png"
-image_alt: "Submarine Cables"
+image: "/assets/img/tat8_route.png"
+image_alt: "Map of the North Atlantic with the modelled route of the TAT-8 cable from New Jersey to Britain, split into nine sections by water depth."
 ---
 
 <blockquote>

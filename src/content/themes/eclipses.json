@@ -30,5 +30,7 @@
     "R03"
   ],
   "patternFlags": "i",
-  "explorers": []
+  "explorers": [
+    "eclipse-2017"
+  ]
 }

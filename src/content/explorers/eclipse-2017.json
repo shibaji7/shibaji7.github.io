@@ -1,0 +1,11 @@
+{
+  "order": 45,
+  "id": "eclipse-2017",
+  "title": "The 2017 solar eclipse",
+  "icon": "moon",
+  "tone": "violet",
+  "status": "live",
+  "summary": "Ionosondes under the August 2017 eclipse: how the F1 and F2 layers weakened as the Moon covered the Sun, at Lusk, Boulder and three other stations.",
+  "href": "/explore/eclipse-2017.html",
+  "source": "Data: published ionosonde values and GIRO"
+}
