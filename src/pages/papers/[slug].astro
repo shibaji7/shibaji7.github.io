@@ -12,9 +12,25 @@ const { p } = Astro.props as { p: Paper };
 const themes = themesFor(p);
 const software = SOFTWARE.filter((s) => p.doi && s.dois.some((d) => d.toLowerCase() === p.doi!.toLowerCase()));
 const cite = `${p.authors.length > 3 ? p.authors[0] + ' et al.' : p.authors.join(', ')} (${p.year}). ${p.title}. ${p.venue}${p.volume ? ', ' + p.volume : ''}${p.pages ? ', ' + p.pages : ''}.${p.doi ? ' https://doi.org/' + p.doi : ''}`;
+// Google Scholar reads these tags (scholar.google.com/intl/en/scholar/inclusion.html). No citation_pdf_url:
+// it must point to a PDF on this site, and the PDFs are at the publishers.
+const [first, last] = (p.pages ?? '').split(/\s*[–-]+\s*/);
+const scholar: [string, string | undefined][] = [
+  ['citation_title', p.title],
+  ...p.authors.filter((a) => a !== 'others').map((a): [string, string] => ['citation_author', a]),
+  ['citation_publication_date', String(p.year)],
+  [p.type === 'phdthesis' ? 'citation_dissertation_institution' : p.type === 'inproceedings' ? 'citation_conference_title' : 'citation_journal_title', p.venue],
+  ['citation_volume', p.volume],
+  ['citation_issue', p.issue],
+  ['citation_firstpage', first],
+  ['citation_lastpage', last],
+  ['citation_doi', p.doi],
+];
+const esc = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const scholarTags = scholar.filter(([, v]) => v).map(([k, v]) => `<meta name="${k}" content="${esc(v!)}" />`).join('\n  ');
 const pdf = p.pdf && /^https?:/.test(p.pdf) ? p.pdf : undefined;
 ---
-<Base title={p.title} description={p.abstract ? p.abstract.slice(0, 200) + (p.abstract.length > 200 ? '…' : '') : `${p.venue}, ${p.year}.`} type="article">
+<Base title={p.title} description={p.abstract ? p.abstract.slice(0, 200) + (p.abstract.length > 200 ? '…' : '') : `${p.venue}, ${p.year}.`} type="article" extraHead={scholarTags}>
   <div class="wrap narrow">
     <header class="page-head">
       <div class="crumbs"><a href="/publications.html">Publications</a> / {p.year}</div>

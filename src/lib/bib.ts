@@ -16,6 +16,7 @@ export interface Paper {
   year: number;
   venue: string;
   volume?: string;
+  issue?: string;
   pages?: string;
   doi?: string;
   url?: string;
@@ -115,17 +116,18 @@ export function parseBib(text: string): Paper[] {
       k = next;
       while (k < body.length && /[\s,]/.test(body[k])) k++;
     }
-    const authors = (fields.author || '').split(/\s+and\s+/i).map(delatex).filter(Boolean);
+    const authors = (fields.author || '').split(/\s+and\s+/i).map((a) => delatex(a.replace(/~/g, ' '))).filter(Boolean);
     const doi = fields.doi?.replace(/^https?:\/\/(dx\.)?doi\.org\//, '').trim() || undefined;
     papers.push({
       key,
-      slug: slugify(key, doi),
+      slug: fields.slug || slugify(key, doi)  /* slug = {…} keeps an old page address */,
       type,
       title: delatex(fields.title || key),
       authors,
       year: parseInt(fields.year || '0', 10),
       venue: delatex(fields.journal || fields.booktitle || fields.school || fields.publisher || ''),
       volume: fields.volume,
+      issue: /^\d{1,3}$/.test(fields.number || '') ? fields.number : undefined,
       pages: fields.pages ? delatex(fields.pages) : undefined,
       doi,
       url: fields.url || fields.html || (doi ? `https://doi.org/${doi}` : undefined),
@@ -135,7 +137,7 @@ export function parseBib(text: string): Paper[] {
       selected: /true/i.test(fields.selected || ''),
       note: fields.note ? delatex(fields.note) : undefined,
       firstAuthor: authors.length > 0 && ME.test(authors[0]),
-      raw: raw.replace(/\n\s*(preview|bibtex_show|selected|dimensions|abbr)\s*=\s*\{[^}]*\},?/gi, ''),
+      raw: raw.replace(/\n\s*(slug|preview|bibtex_show|selected|dimensions|abbr)\s*=\s*\{[^}]*\},?/gi, ''),
     });
   }
   // de-duplicate slugs
