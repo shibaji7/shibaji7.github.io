@@ -47,7 +47,7 @@ Last updated: 2026-12-26.
 ### About and research pages (2026-12-27)
 
 - About: current projects, tools and API links. Theme pages: 2025-2026 papers, "Try it" links (`explorers` list in each theme file), three wrong captions fixed or removed.
-- Colours (2027-01-01): each new visitor gets one of the five themes at random and keeps it; their own pick wins (`src/layouts/Base.astro`).
+- Colours (2027-01-01): each visit (browser tab session) gets a random theme, never the last visit's, and keeps it from page to page; a theme picked in the menu wins; "Surprise me" returns to random (`src/layouts/Base.astro`).
 - Dissertation: official title and abstract in `papers.bib`, card on Publications, links on About and the flares page.
 - Paper pages (2027-01-01): Google Scholar `citation_*` tags (`src/pages/papers/[slug].astro`); all 40 entries have an abstract, checked against Crossref. `slug = {…}` in a bib entry keeps an old page address.
 - 2017 eclipse explorer (2027-01-01): `/explore/eclipse-2017.html`, data from `tools/explorers/eclipse_2017.py` (Lusk and Boulder from the published paper's repository; Alpena, Austin, Millstone Hill from GIRO, CC BY-NC-SA 4.0, credit required).

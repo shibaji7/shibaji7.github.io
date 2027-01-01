@@ -85,11 +85,16 @@ const current = (href: string) => {
   <script is:inline defer src="/stats.js"></script>
     <script is:inline defer src="/assets/js/em.js"></script>
   <script is:inline>
-    // Each new visitor gets one of the colour themes at random and keeps it ('palette-auto'); a theme picked in the
-    // menu ('palette') always wins. Without JavaScript or storage: Paper, light (set on <html>). 'ionosphere' = the base palette.
+    // Each visit (browser tab session) gets a random colour theme, never the last visit's; it stays the same from page to
+    // page. A theme picked in the menu ('palette') always wins; "Surprise me" goes back to random. Without JavaScript or storage: Paper, light (set on <html>). 'ionosphere' = the base palette.
     try { const d = document.documentElement, t = localStorage.getItem('theme'), all = ['ionosphere', 'aurora', 'solar', 'plasma', 'paper'];
-      let p = localStorage.getItem('palette') || localStorage.getItem('palette-auto');
-      if (!all.includes(p)) { p = all[Math.floor(Math.random() * all.length)]; localStorage.setItem('palette-auto', p); }
+      let p = localStorage.getItem('palette');
+      if (!all.includes(p)) p = sessionStorage.getItem('palette-visit');
+      if (!all.includes(p)) {
+        const rest = all.filter((x) => x !== localStorage.getItem('palette-auto'));
+        p = rest[Math.floor(Math.random() * rest.length)];
+        localStorage.setItem('palette-auto', p); sessionStorage.setItem('palette-visit', p);
+      }
       if (t) d.dataset.theme = t;
       if (p === 'ionosphere') delete d.dataset.palette; else d.dataset.palette = p; } catch (e) {}
   </script>
@@ -113,6 +118,9 @@ const current = (href: string) => {
                 <span class="palette-sw" style={`background: linear-gradient(135deg, ${a} 50%, ${b} 50%)`}></span>{label}
               </button>
             ))}
+            <button type="button" role="menuitem" class="palette-opt" id="palette-surprise">
+              <span class="palette-sw" style="background: conic-gradient(#7ea8ff 0 20%, #5fd3b5 0 40%, #f6a75a 0 60%, #b3a2ff 0 80%, #97300f 0)"></span>Surprise me
+            </button>
           </div>
           <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode"><Icon name="moon" size={17} /></button>
           <a class="btn btn-primary btn-sm nav-cta" href="/contact.html">Contact</a>
@@ -176,7 +184,7 @@ const current = (href: string) => {
     // colour theme picker
     const menu = document.getElementById('palette-menu');
     const opener = document.getElementById('palette-open');
-    const mark = () => menu?.querySelectorAll<HTMLElement>('.palette-opt').forEach((b) =>
+    const mark = () => menu?.querySelectorAll<HTMLElement>('[data-palette-id]').forEach((b) =>
       b.setAttribute('aria-checked', String((b.dataset.paletteId || '') === (root.dataset.palette || ''))));
     mark();
     menu?.addEventListener('toggle', () => {
@@ -185,14 +193,28 @@ const current = (href: string) => {
       menu.style.top = `${r.bottom + 6}px`;
       menu.style.left = `${Math.max(8, Math.min(r.right - menu.offsetWidth, innerWidth - menu.offsetWidth - 8))}px`;
     });
-    menu?.querySelectorAll<HTMLElement>('.palette-opt').forEach((b) => b.addEventListener('click', () => {
-      const id = b.dataset.paletteId || '';
+    const show = (id: string) => {
       if (id) root.dataset.palette = id; else delete root.dataset.palette;
-      try { localStorage.setItem('palette', id || 'ionosphere'); } catch (e) {}
       mark();
       (menu as any).hidePopover?.();
       window.dispatchEvent(new Event('themechange'));
+    };
+    const options = [...(menu?.querySelectorAll<HTMLElement>('[data-palette-id]') ?? [])];
+    options.forEach((b) => b.addEventListener('click', () => {
+      const id = b.dataset.paletteId || '';
+      try { localStorage.setItem('palette', id || 'ionosphere'); } catch (e) {}
+      show(id);
     }));
+    // forget the saved pick: another random theme now, and a new one on each later visit
+    document.getElementById('palette-surprise')?.addEventListener('click', () => {
+      const rest = options.map((b) => b.dataset.paletteId || '').filter((id) => id !== (root.dataset.palette || ''));
+      const id = rest[Math.floor(Math.random() * rest.length)];
+      try {
+        localStorage.removeItem('palette');
+        localStorage.setItem('palette-auto', id || 'ionosphere'); sessionStorage.setItem('palette-visit', id || 'ionosphere');
+      } catch (e) {}
+      show(id);
+    });
 
     const menuBtn = document.getElementById('menu-toggle');
     const mobile = document.getElementById('mobile-nav');
