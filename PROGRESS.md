@@ -3,7 +3,7 @@
 Read this first when picking the work back up. It records what is done, what is next,
 and the backlog of explorers, software pages and posts to add later.
 
-Last updated: 2026-12-26.
+Last updated: 2027-01-01.
 
 ## Where things stand
 
@@ -56,6 +56,16 @@ Last updated: 2026-12-26.
 - TRACE is off the site; `/software/trace.html` redirects to skymamba.
 - **SCUBAS doubling notice** (fields from a magnetometer record are 2x too large up to 0.2.0) is on the GIC theme page, the SCUBAS software page (`note`), the cable explorer and the Services card.
   Remove all four after a corrected SCUBAS release, once the API's `SCUBAS_COMMIT` and `public/data/cable-voltage` are updated.
+
+### Server and domain (2027-01-01)
+
+- **Weekly restart:** the server restarts every Sunday at 00:00 US Eastern time (`weekly-restart.timer`, in
+  `research-api/ops/bootstrap.sh`; `377b75f`). Security updates install daily; those that need a restart wait for it.
+  A restart on 2027-01-01 was tested: site back within 40 s, all containers healthy.
+- **Email spoofing:** the domain sends no email. TXT records `@` `v=spf1 -all`, `_dmarc` `v=DMARC1; p=reject`,
+  `*._domainkey` `v=DKIM1; p=` are live. Change them before ever sending mail from this domain.
+- **IPv6 fragments:** Hetzner blocks them for now (CVE-2026-157642); the site is not affected. The Ubuntu kernel fix
+  installs by itself and takes effect at the next Sunday restart.
 
 ### Step 3 status (2026-12-08)
 
@@ -220,19 +230,14 @@ Last updated: 2026-12-26.
 
 ## Resume here
 
-Live and pushed: the new site with the redesign, four explorers plus the live GOES panel, the web admin (local only,
-`npm run dev` then `/keystatic`), five colour themes. Platform steps 1–3 are done; step 4 is done and pushed (see above).
+Everything up to 2027-01-01 is live and pushed: the site and four APIs (XRAP, SCUBAS, GeoPulse, skymamba) on the Helsinki
+server, which deploys a push to either repository by itself. Seven explorers, 40 paper pages, talks, CV, "What's new".
 
-**Next:** steps 6–7 are Shibaji's (below). The step 8 scripts and runbook are ready in `research-api/ops/`.
+**On hold:** SCUBAS 0.3.0 (https://github.com/shibaji7/SCUBAS/pull/36). After its release, update the API and the cable
+explorer, then remove the four doubling notices (see "About and research pages").
 
-**For Shibaji (steps 6–7, about 30–45 minutes, by 18 December):**
-1. Hetzner account and payment method.
-2. Server: CPX12 (1 vCPU / 2 GB, $10.99/mo) or CPX22 (2 vCPU / 4 GB, $19.49/mo), Ashburn, Ubuntu 24.04, with your SSH key;
-   send Claude the IP. (Resize up when raidpy is added.)
-2b. ~~Cloudflare Web Analytics token~~ done 2026-12-08.
-3. ~~Resend or Postmark account~~ not needed (no contact form, decided 2026-12-09).
-4. ~~Cloudflare Turnstile site key~~ not needed (same).
-5. GitHub OAuth app (sign in to the admin on the live site).
+**Optional:** talk slides or recordings (`slides`, `video` in `src/data/cv.ts`); raidpy as an API (needs a larger server);
+a GitHub OAuth app, to sign in to the web admin on the live site (it works locally: `npm run dev`, then `/keystatic`).
 
 **Decided 2026-12-08 (contact part replaced 2026-12-09 by email only, no form):** contact mail goes to Shibaji's ERAU inbox (`CONTACT_TO` in the server `.env`, never in
 the repo); the server Contact page shows only the form. Every email address on the site (Shibaji's and the six
@@ -249,8 +254,7 @@ GitHub Pages from the repository variable `CF_BEACON_TOKEN` at build time. Empty
 Token created 2026-12-08 (Cloudflare > Web Analytics, "Enable with JS Snippet installation") and set as the
 repository variable; copy the same value into the server `.env` at step 8.
 
-**Answers still needed:** contact-form email service and receiving inbox; check the FRD/STJ/HAD station coordinates in the cable explorer (the SCUBAS API uses the same ones);
-how to present XRAP's flare-class scale against NOAA's official classes.
+**Answer still needed:** how to present XRAP's flare-class scale against NOAA's official classes.
 
 
 ## Done
@@ -307,7 +311,6 @@ and keep its export script in `tools/explorers/`. Ideas, not yet checked in deta
 | Idea | Code | Where to start | Notes |
 |---|---|---|---|
 | Ionogram viewer: step through ionograms, scaled foF2/hmF2, electron density profile | pynasonde (public; SoftwareX 2026) | `~/Research/CodeBase/pynasonde/examples/digisonde/` (`sao.py`, `edp.py`, `rsf.py`) and `examples/vipir/` | Pick an event from a published paper; check the station data licence |
-| HF ray paths: change frequency and elevation, see rays through an IRI ionosphere | TRACE / hfpytrace (public, PHaRLAP wrapper) | `~/Research/CodeBase/trace/examples/rtmodel_nvis_ox_iri_1d.py`, FDTD figures in `examples/` | PHaRLAP itself is not redistributable: precompute rays, ship only results |
 | GIC case studies: pick a historic storm, see geoelectric field and transformer GIC | GeoPulse (public) | `~/Research/CodeBase/GeoPulse/examples/case_studies/` (Hydro-Québec 1989, Halloween 2003, Gannon 2024, …) | Cite the source study of each case |
 | Coronal-hole boundaries: choose a date, see CHIPS boundaries on the EUV disk | pyCHIPS (public) | `~/Research/CodeBase/pyCHIPS` | SDO/AIA images are public domain |
 | TIDs in SuperDARN: wave fronts over time | LWS_AGW_TID (public) | `~/Research/Individual_Studies/LWS_AGW_TID_Analysis` | Use only published intervals |
