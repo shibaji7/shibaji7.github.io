@@ -18,6 +18,11 @@ const rows = loadPapers().map((p) => ({
       <h1>{s.papers} journal articles</h1>
       <p class="lede">{s.firstAuthor} as first author. Search, filter by theme, or click a year. Each paper has its own page with the abstract, links and BibTeX. Full list as <a href="/assets/pdf/papers.bib">BibTeX</a> or in the <a href="/assets/pdf/Chakraborty.pdf">CV (PDF)</a>; also on <a href="https://orcid.org/0000-0001-6792-0037">ORCID</a>.</p>
     </header>
+    <a class="card" href="/papers/chakraborty2021phd.html" style="display:block;margin-bottom:20px">
+      <span class="chip plain">Ph.D. dissertation · Virginia Tech · 2021</span>
+      <h3 style="margin:8px 0 4px">Characterization and Modeling of Solar Flare Effects in the Ionosphere Observed by HF Instruments</h3>
+      <p style="margin:0">How solar flares absorb HF radio signals and shift their frequency, from SuperDARN radars, riometers and spacecraft. Open to read at the university library.</p>
+    </a>
     <PubExplorer client:load papers={rows} themes={THEMES.map((t) => ({ id: t.id, short: t.short }))} />
   </div>
 </Base>

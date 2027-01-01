@@ -36,7 +36,7 @@ export const appointments: Entry[] = [
 ];
 
 export const education: Entry[] = [
-  { when: '2015 – 2021', whenShort: '2021', role: 'Ph.D., Electrical Engineering', org: 'Virginia Polytechnic Institute and State University (Virginia Tech)', orgShort: 'Virginia Tech · Advisors: Baker & Ruohoniemi', href: 'https://vtechworks.lib.vt.edu/items/52e921bd-78e4-4bad-aaec-cd7aecacb862', note: 'Dissertation: Characterization and Modeling of Solar Flare Impacts on the Ionosphere Observed by SuperDARN HF Radars. Advisors: Prof. J. B. H. Baker & Prof. J. M. Ruohoniemi' },
+  { when: '2015 – 2021', whenShort: '2021', role: 'Ph.D., Electrical Engineering', org: 'Virginia Polytechnic Institute and State University (Virginia Tech)', orgShort: 'Virginia Tech · Advisors: Baker & Ruohoniemi', href: 'https://vtechworks.lib.vt.edu/items/52e921bd-78e4-4bad-aaec-cd7aecacb862', note: 'Dissertation: Characterization and Modeling of Solar Flare Effects in the Ionosphere Observed by HF Instruments. Advisors: Prof. J. B. H. Baker & Prof. J. M. Ruohoniemi' },
   { when: '2019 – 2020', whenShort: '2020', role: 'M.A., Data Analytics and Applied Statistics', roleShort: 'M.A., Data Analytics & Applied Statistics', org: 'Virginia Polytechnic Institute and State University (Virginia Tech)', orgShort: 'Virginia Tech' },
   { when: '2015 – 2017', whenShort: '2017', role: 'M.S., Electrical Engineering', org: 'Virginia Polytechnic Institute and State University (Virginia Tech)', orgShort: 'Virginia Tech' },
   { when: '2006 – 2010', whenShort: '2010', role: 'B.Tech., Electronics and Communication Engineering', roleShort: 'B.Tech., Electronics & Communication', org: 'West Bengal University of Technology (WBUT) · Kolkata, India', orgShort: 'WBUT, Kolkata, India' },

@@ -47,6 +47,8 @@ Last updated: 2026-12-26.
 ### About and research pages (2026-12-27)
 
 - About: current projects, tools and API links. Theme pages: 2025-2026 papers, "Try it" links (`explorers` list in each theme file), three wrong captions fixed or removed.
+- Colours (2027-01-01): each new visitor gets one of the five themes at random and keeps it; their own pick wins (`src/layouts/Base.astro`).
+- Dissertation: official title and abstract in `papers.bib`, card on Publications, links on About and the flares page.
 - TRACE is off the site; `/software/trace.html` redirects to skymamba.
 - **SCUBAS doubling notice** (fields from a magnetometer record are 2x too large up to 0.2.0) is on the GIC theme page, the SCUBAS software page (`note`), the cable explorer and the Services card.
   Remove all four after a corrected SCUBAS release, once the API's `SCUBAS_COMMIT` and `public/data/cable-voltage` are updated.

@@ -85,10 +85,13 @@ const current = (href: string) => {
   <script is:inline defer src="/stats.js"></script>
     <script is:inline defer src="/assets/js/em.js"></script>
   <script is:inline>
-    // Default: Paper, light (set on <html>). A visitor's own choice is remembered; 'ionosphere' = the base palette.
-    try { const d = document.documentElement, t = localStorage.getItem('theme'), p = localStorage.getItem('palette');
+    // Each new visitor gets one of the colour themes at random and keeps it ('palette-auto'); a theme picked in the
+    // menu ('palette') always wins. Without JavaScript or storage: Paper, light (set on <html>). 'ionosphere' = the base palette.
+    try { const d = document.documentElement, t = localStorage.getItem('theme'), all = ['ionosphere', 'aurora', 'solar', 'plasma', 'paper'];
+      let p = localStorage.getItem('palette') || localStorage.getItem('palette-auto');
+      if (!all.includes(p)) { p = all[Math.floor(Math.random() * all.length)]; localStorage.setItem('palette-auto', p); }
       if (t) d.dataset.theme = t;
-      if (p === 'ionosphere') delete d.dataset.palette; else if (p) d.dataset.palette = p; } catch (e) {}
+      if (p === 'ionosphere') delete d.dataset.palette; else d.dataset.palette = p; } catch (e) {}
   </script>
 </head>
 <body>
